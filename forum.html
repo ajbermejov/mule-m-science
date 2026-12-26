@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific discussion and research proposals | MULE-M</title><meta name="description" content="Search the project notes, prepare a question for GitHub Discussions, or contact Alejandro Bermejo privately about a study.">
+<meta name="author" content="Alejandro Jesús Bermejo Valdés">
+<meta property="og:title" content="Scientific discussion and research proposals | MULE-M">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mule-m.org/forum.html">
+<meta property="og:description" content="Search the project notes, prepare a question for GitHub Discussions, or contact Alejandro Bermejo privately about a study.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MULE-M">
+<meta property="og:image" content="https://mule-m.org/mule-m.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MULE-M computational electrocardiology. Einthoven’s triangle shows the three limb leads and the relation I + III = II.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://mule-m.org/forum.html"><meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="m.svg" type="image/svg+xml"><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="science.css">
+<script defer src="legacy.js"></script><script defer src="ui.js"></script><script defer src="find.js"></script><script defer src="page.js"></script>
+</head><body class="p-forum"><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="index.html"><img width="34" height="34" src="m.svg" alt="">MULE-M</a>
+ <span class="fullname">Multiscale Laboratory<br>for Electrocardiology – Modeling</span><nav aria-label="Primary"><a href="education.html">Education</a><a href="research.html">Research</a><a href="forum.html" aria-current="page">Forum</a><a href="licenses.html">Licenses</a><a href="index.html#contact">Contact</a><button id="openFinder" type="button" aria-expanded="false" aria-controls="finder" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</button></nav><a class="lab" href="https://ajbermejov.github.io/MULE-M/">Open laboratory <span aria-hidden="true">↗</span></a></div></header><section class="wrap" id="finder" hidden aria-label="Site search">
+<div class="findrow"><label for="find">Search MULE-M</label><input id="find" type="search" maxlength="96" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Try ST segment, LBBB, or worksheet"><button type="button" id="closeFind">Close</button></div>
+<p class="findStatus" id="findStatus" role="status"></p><ul id="findList"></ul></section><main class="wrap " id="main" tabindex="-1"><div class="intro"><span class="label">Forum</span><h1>Questions and research ideas</h1><p class="lead">Search the project notes on this page. GitHub hosts public discussions and requires an account to post. Opening an external search shares its keywords with GitHub.</p></div><div class="row"><a href="#answers">Find an answer</a><a href="#forum">Browse topics</a><a href="#post">Draft a question</a><a href="#contact">Private permissions</a></div><section class="split" id="answers">
+<div><p class="eyebrow">Forum guide</p><h2>Find an answer</h2>
+<p>Search the project notes here. To read replies or post a question, open the relevant GitHub discussion. Posting requires a GitHub account.</p>
+<label for="query">Search topics</label><input id="query" type="search" maxlength="96" placeholder="e.g. lead weights, teaching, permissions" autocomplete="off" spellcheck="false">
+<p class="fine" id="found" role="status">Your search stays on this page.</p>
+<a class="primary" id="searchGH" href="https://github.com/ajbermejov/MULE-M/discussions">Browse discussions on GitHub ↗</a>
+<p class="fine">Only use public keywords. Following the search link shares those words with GitHub.</p></div>
+<div><div id="faqs"><details class="faq" data-tags="electrodes leads Einthoven polarity RA LA LL ECG II negative Wilson"><summary>How is the voltage in lead II calculated?</summary><p>At 202 ms, the voltage in lead II equals the potential at the left leg electrode minus the potential at the right arm electrode. The voltage is negative when the potential at the left leg electrode is lower than the potential at the right arm electrode. Select III to keep the left leg and change the reference to the left arm. <a rel="noopener noreferrer" href="index.html#thorax">Try the three leads</a></p></details><details class="faq" data-tags="course teaching education resources problem book manual students support"><summary>How can I teach an ECG class with MULE-M?</summary><p>Start with the three limb leads. Ask the class to predict II by adding I and III. Compare the voltages at the same instant, then open the thorax and change an electrode position. <a rel="noopener noreferrer" href="https://ajbermejov.github.io/MULE-M/guia.html#reading-en">Exercise guide</a></p></details><details class="faq" data-tags="RMSE Gerach KCL PTB-XL statistics errors fit research weights influence"><summary>How do lead weights affect the root mean square error (RMSE)?</summary><p>The model predictions stay fixed. Increasing the weight of III, aVR, aVL, and aVF changes their contribution to the pooled mean squared error. I, II, and V1–V6 retain weight 1. The errors differ across leads. The lower error applies to this sample and this metric. <a rel="noopener noreferrer" href="experiment.html?mode=free">Try the weighting exercise</a></p></details><details class="faq" data-tags="concern feedback disagreement science unexpected result improvement bug validation"><summary>How do I question an assumption or report a discrepancy?</summary><p>Give the version and module, the starting settings, the steps you took, what you measured, and what you expected. Use a built-in or synthetic example. For a question about a method, use Science. For changes to a feature, use Ideas. <a rel="noopener noreferrer" href="https://github.com/ajbermejov/MULE-M/discussions/categories/ciencia-science">Science discussions</a></p></details><details class="faq" data-tags="VT arrhythmia HUCA x108 QRS J point physiological pilots diagrams real signals"><summary>Are the Brugada and ventricular tachycardia examples clinical recordings?</summary><p>The initial examples are geometric teaching diagrams. You can open files on your device if you have permission to use them. The public package does not include HUCA or Leipzig waveforms. The eight Leipzig episodes in the pilot come from one recording. <a rel="noopener noreferrer" href="https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md">Pilot methods</a></p></details><details class="faq" data-tags="project partnerships collaboration protocol hypotheses contributions modules new experiments"><summary>How can I propose a joint study?</summary><p>Describe the research question, the relevant module, your contribution, and how you would evaluate the results. Share only a public description. Obtain written approval before starting a code contribution. <a rel="noopener noreferrer" href="https://github.com/ajbermejov/MULE-M/discussions/categories/colaboraciones-collaborations">Collaborations</a></p></details><details class="faq" data-tags="license rights noncommercial publisher permissions hosting copyright contacts commercial use permission publication"><summary>Can I use a figure in a paper or reuse the software?</summary><p>Check the MULE-M version and the material used in the figure. Terms for an anatomical mesh, a database, and the original software can differ. For a use outside the stated permission, ask privately before proceeding. <a rel="noopener noreferrer" href="licenses.html#uses">Check permissions</a></p></details></div><p id="nomatch" hidden>No matching project note. Try a shorter term or search GitHub Discussions.</p>
+<details id="post"><summary>Draft a question, concern or idea</summary>
+<div class="notice"><p><strong>Public descriptions only.</strong> Use a built-in or synthetic example. Omit clinical cases, files, screenshots, personal information, contact details, private links, code, and patches. Use <a href="#contact">private contact</a> for permissions.</p>
+<label for="topic">Choose a public discussion</label>
+<select id="topic">
+<option value="0">Questions &amp; answers</option>
+<option value="1">Question a result in Science</option>
+<option value="2">Suggest a change in Ideas</option>
+<option value="3">Propose an experiment in Modules</option>
+<option value="4">Outline a study in Collaborations</option></select>
+<p class="fine" id="tip" aria-live="polite"></p>
+<label for="question">Copy your draft before leaving this page</label>
+<textarea id="question" rows="8" maxlength="3000" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="draftinfo">Module and MULE-M version:
+Question or concern:
+Hypothesis and method:&#10;Settings and steps:
+Expected result:
+Observed result and units:
+Evaluation criterion:&#10;Proposed contribution:</textarea>
+<div class="tools"><button class="copy" data-target="question" type="button">Copy text</button><button type="button" class="reset" id="empty">Clear</button><a id="topicLink" href="https://github.com/ajbermejov/MULE-M/discussions/categories/preguntas-q-a">Open Q&amp;A ↗</a></div><p class="fine" role="status" id="draftinfo">Review your text, copy it, and open the discussion to post it yourself. Drafts stay on this page until you leave.</p></div></details>
+</div></section>
+<section id="forum" class="forumindex"><div class="id">Topic index</div>
+<h2>Discussion topics</h2><p class="fine">Public discussions on GitHub</p>
+<div class="topics"><a href="https://github.com/ajbermejov/MULE-M/discussions/categories/preguntas-q-a"><strong>Questions &amp; answers <span aria-hidden="true">↗</span></strong><span>Ask how to use the laboratory</span></a><a href="https://github.com/ajbermejov/MULE-M/discussions/categories/ciencia-science"><strong>Science <span aria-hidden="true">↗</span></strong><span>Question a method or a result</span></a><a href="https://github.com/ajbermejov/MULE-M/discussions/categories/ideas"><strong>Ideas <span aria-hidden="true">↗</span></strong><span>Suggest a change to an existing feature</span></a><a href="https://github.com/ajbermejov/MULE-M/discussions/categories/m%C3%B3dulos-modules"><strong>Modules <span aria-hidden="true">↗</span></strong><span>Propose a new experiment or tool</span></a><a href="https://github.com/ajbermejov/MULE-M/discussions/categories/colaboraciones-collaborations"><strong>Collaborations <span aria-hidden="true">↗</span></strong><span>Find a partner for a study</span></a><a href="https://github.com/ajbermejov/MULE-M/discussions/categories/anuncios-announcements"><strong>Announcements <span aria-hidden="true">↗</span></strong><span>Read release notes and notices</span></a></div>
+
+<div class="links"><a rel="noopener noreferrer" href="https://github.com/ajbermejov/MULE-M/discussions/1">Posting rules</a><a rel="noopener noreferrer" href="https://github.com/ajbermejov/MULE-M/discussions?discussions_q=is%3Aanswered">Answered threads ↗</a></div>
+</section></main>
+<nav class="wrap directory" aria-label="All sections"><a href="about.html">About</a><a href="laboratory.html">Laboratory</a><a href="education.html">Education</a><a href="research.html">Research</a><a href="reproducibility.html">Reproducibility</a><a href="publications.html">Publications</a><a href="contribute.html">Contribute</a><a href="updates.html">Updates</a><a href="forum.html" aria-current="page">Forum</a><a href="licenses.html">Licenses and disclosures</a></nav><footer id="contact"><div class="wrap foot">
+<div><p class="eyebrow">MULE-M by Alejandro Bermejo</p>
+<h2>Contact &amp; permissions</h2>
+<p><a class="contactEmail" href="mailto:bermejo@mule-m.org">bermejo@mule-m.org</a></p>
+<p>Email Alejandro Bermejo about a course, a research collaboration, or a problem with the site. For permission to reuse material, check the <a href="licenses.html#uses">terms of use</a> first.</p>
+<p>Keep private inquiries out of the public forum. Omit patient information, passwords, private links, and attachments.</p>
+<p class="fine">A request does not grant permission. Only the relevant rights holders can authorize additional uses of their material.</p>
+</div>
+<div class="composer" hidden><label for="intent">Prepare a private inquiry</label>
+<select id="intent">
+<option value="confirm">Check a permitted use</option>
+<option value="teaching">Plan a course</option>
+<option value="research">Propose a collaboration</option>
+<option value="paper">Reuse a figure or dataset</option>
+<option value="request">Request permission</option>
+<option value="web">Reuse website material</option>
+<option value="issue">Report a problem privately</option></select>
+<p id="decision" aria-live="polite"></p>
+<details id="draft"><summary>View the draft</summary><label class="sr" for="letter">Inquiry template</label><textarea id="letter" rows="8" readonly></textarea></details>
+<div class="tools"><button type="button" class="copy" data-target="letter">Copy draft</button><a id="openEmail" href="mailto:bermejo@mule-m.org">Open email draft</a></div>
+<p class="fine" role="status">Replace the bracketed text in your email app before sending. If the link does not open a draft, copy the text and address.</p></div>
+</div>
+<div class="wrap legal"><span>MULE-M has not been validated for clinical use.</span>
+<a href="licenses.html">Licenses &amp; disclosures</a><a href="licenses.html#privacy">Privacy</a><a href="forum.html">Forum</a><a href="#main">Back to top ↑</a></div><div class="wrap releaseLine"><span><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0">MULE-M Laboratory v1.8.0</a> · <a href="https://github.com/ajbermejov/mule-m-science/releases/tag/v1.0.0">Scientific Website v1.0.0</a></span> <a class="releaseHistory" href="updates.html#website">Website history</a></div></footer></body></html>

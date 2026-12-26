@@ -1,0 +1,45 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Cardiac pacing and conduction system capture
+
+Proposed research question
+
+When can the paced ECG distinguish conduction system capture from septal myocardial capture?
+
+Pair surface ECGs with intracardiac electrograms and documented transitions during standard clinical testing. Compare QRS morphology and R-wave peak time in lead V6 against a reference assessment independent of the feature under test.
+
+Estimate classification error, interobserver agreement, and the frequency of inconclusive recordings. Test robustness across underlying conduction disorders, lead locations, and centers.
+
+A dedicated collection of paired recordings is needed. A narrow paced QRS alone would not establish which tissue was captured.
+
+Reproducible preliminary check
+
+Is a pacing experiment sensitive to discretization?
+
+Simulation. In ord-checks.csv, contrast −X minus +X, then I minus B. Use beat 1, pacing at −X, runs u and v, and a time step of 0.00625 ms.
+
+The threshold contrast changes by +0.012 and −0.009 ms. The change in Gx is positive on both meshes. Check displayed times within 0.001 ms. Two meshes do not establish convergence.
+
+Independent contribution
+
+Repeat the mesh comparison at a second pacing site. A sign reversal in Gx would challenge its apparent stability. This test precedes any comparison of capture mechanisms.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=mesh&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/ord-methods.md
+
+Sources
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10105878/
+
+https://www.heartrhythmjournal.com/article/S1547-5271%2823%2902026-X/fulltext

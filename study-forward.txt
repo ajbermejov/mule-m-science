@@ -1,0 +1,47 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+The forward problem of electrocardiography
+
+Proposed research question
+
+Which source of error has the largest effect on the predicted ECG?
+
+Start with a fixed source and vary one modeling choice at a time. Test convergence as the mesh and time step are refined before comparing simulated signals with independently measured potentials. Evaluate interactions in a second experiment.
+
+Measure amplitude error in µV, timing error in ms, waveform agreement, and computational cost. Test whether improvements persist in independent heart and torso geometries.
+
+The torso examples and published error tables support a first sensitivity analysis. Testing new solvers requires access to the relevant implementations and independent measurements.
+
+Reproducible preliminary check
+
+Test whether a shift in electrode position changes lead II at a fixed time.
+
+Simulation. Use kcl01-08.csv and kcl-ll-4466.csv. Compare t = 202 ms at LL nodes 3569 and 4466.
+
+II changes by approximately −0.074 mV. Match the displayed change within 0.001 mV. RA is unchanged.
+
+Independent contribution
+
+Measure the paired difference at a second time and check the other electrodes. A change in the source would invalidate the comparison.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=position&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/TORSO.md
+
+Sources
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6160576/
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6718559/
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/GUIA.md

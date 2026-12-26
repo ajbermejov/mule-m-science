@@ -1,0 +1,45 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Left bundle branch block and cardiac resynchronization
+
+Proposed research question
+
+Which ECG features identify proximal conduction block, and which predict the response to resynchronization?
+
+Compare existing ECG definitions with septal conduction mapping in a mechanistic study. In a separate longitudinal cohort, test whether the electrical phenotype adds information beyond QRS duration, ventricular function, and scar burden.
+
+Measure agreement with mapping. Predefine the follow-up interval for changes in left ventricular end-systolic volume and report clinical outcomes separately. Estimating treatment benefit requires a valid comparator.
+
+This project requires an electrophysiology and heart failure collaboration with paired recordings, imaging and follow-up. An ECG pattern alone cannot establish treatment benefit.
+
+Reproducible preliminary check
+
+Do two protocols produce the same QRS voltage?
+
+Simulation. Compare kcl01-08.csv and kcl01-3mm.csv at 202 ms. Grid spacing for module 10 is 3 mm.
+
+II measures −0.440 and +0.266 mV respectively, within 0.001 mV. These protocols differ in more than one respect.
+
+Independent contribution
+
+Match activation and geometry before comparing conduction changes. A residual after matching would prompt a search for additional sources. This check cannot establish bundle branch block or predict response to pacing.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=protocol&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/CONVERGENCIA.md
+
+Sources
+
+https://pubmed.ncbi.nlm.nih.gov/30704273/
+
+https://www.heartrhythmjournal.com/article/S1547-5271%2823%2902026-X/fulltext

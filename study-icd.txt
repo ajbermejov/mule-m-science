@@ -1,0 +1,45 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Arrhythmia detection in implantable cardioverter-defibrillators
+
+Proposed research question
+
+Which sensing errors lead to inappropriate detection, and which delay recognition of ventricular arrhythmia?
+
+Review stored electrograms, marker channels, and device settings against independent episode adjudication. Include recordings from independent monitoring to investigate missed events that the device never stored.
+
+Measure missed and delayed detections, time to detection, and false detections. Report inappropriate antitachycardia pacing and shocks separately, with observation time and clustering by patient.
+
+This study requires data from device clinics. A surface ECG alone cannot reconstruct sensing behavior. The proposed analyses are retrospective and do not prescribe device settings.
+
+Reproducible preliminary check
+
+What changes when the sensing marker shifts?
+
+Teaching diagram. Use the synthetic V1 example at 500 Hz. Count beats beginning at 2,068 ms, 280 ms apart, in [2,000, 5,360) ms.
+
+Twelve markers define 11 intervals. The episode lasts 3,360 ms and the mean cycle length is 280 ms. Check timestamps within one sample (2 ms).
+
+Independent contribution
+
+Implement an independent event counter and document discrepant intervals. This diagram has no intracardiac electrograms, device settings, or therapy labels. It cannot test device performance.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=vt&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md
+
+Sources
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4759125/
+
+https://pubmed.ncbi.nlm.nih.gov/22519674/

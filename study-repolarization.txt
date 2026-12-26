@@ -1,0 +1,45 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Ventricular repolarization and ion channel effects
+
+Proposed research question
+
+Can similar QT intervals conceal different effects on ionic currents?
+
+Compare matched cellular models at the same pacing rate. Document how the tissue model generates each ECG. Test the chosen features against independent recordings with characterized drug exposure.
+
+Compare QT duration alone with additional measures of T-wave morphology and early repolarization. Report discrimination and uncertainty in new data.
+
+The existing cellular examples motivate the comparison. Predicting clinical arrhythmia risk would require separate evidence and a defined clinical endpoint.
+
+Reproducible preliminary check
+
+Does the shorter regional duration determine the sign of Gx?
+
+Simulation. Use svg-reference.csv, ball, no shell, pacing at −X, λ = 0 and 1, dx = 1 mm and dt = 0.1 ms. Contrast +X minus −X.
+
+The APD90 contrast changes sign. Gx remains negative (−14.786 and −5.337 mV·ms, within 0.001 mV·ms). Changes in waveform shape are not isolated.
+
+Independent contribution
+
+Repeat the calculation with a smaller time step. A reversal of Gx would warrant further numerical checks before drawing a physiological inference.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=apd&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/svg-protocol.md
+
+Sources
+
+https://pubmed.ncbi.nlm.nih.gov/25054430/
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/GUIA.md

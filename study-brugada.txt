@@ -1,0 +1,45 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Reproducibility of the Brugada ECG pattern
+
+Proposed research question
+
+How much does the observed pattern depend on lead position and the choice of reference?
+
+Compare paired recordings at documented electrode positions with blinded repeat measurements. Keep spontaneous and provoked patterns separate when that information is known.
+
+Measure within-person variability and agreement between readers. Report missing provocation status explicitly.
+
+The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. An ECG pattern alone is not a diagnosis of a syndrome.
+
+Reproducible preliminary check
+
+How sensitive is the J voltage to a single sample?
+
+Teaching diagram. Use the first V1 and V2 example at 100 Hz with reference at 180 ms. Read J at 230, 240 and 250 ms.
+
+At 240 ms, V1 is 0.4600 mV above reference. V2 is 0.5796 mV by construction. Check within 0.0001 mV. This is a geometric diagram.
+
+Independent contribution
+
+Replicate the marker test. In an independent series, test whether repeated lead placement changes the estimate beyond the sampling effect.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=brugada&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md
+
+Sources
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12018878/
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md

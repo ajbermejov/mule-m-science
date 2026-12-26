@@ -1,0 +1,49 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Acute myocardial ischemia
+
+Proposed research question
+
+Can serial ECG changes reveal acute ischemia earlier than a single tracing?
+
+First examine sensitivity to the ST reference, alignment, lead placement, and baseline drift in controlled occlusions. Then compare a single ECG with serial recordings in consecutive patients assessed for suspected acute coronary syndromes.
+
+Measure detection time and sensitivity at a prespecified false-positive rate. Use independent clinical adjudication for ischemia and a prespecified angiographic definition for occlusion. Report verification bias when angiography is selective.
+
+The laboratory provides a measurement framework and aggregate STAFF III results. A separate clinical cohort is required to assess performance in emergency care.
+
+Reproducible preliminary check
+
+Does the reference choice change the ST measurement?
+
+Teaching diagram. Use synthetic lead II during inflation, amplitude 260 µV, θ 65°, β 20°, fractions 0% and 40%. Subtract the median over −80 to −61 ms from the median over 75 to 85 ms.
+
+The displacements agree within 0.001 µV. The cancellation assumes a constant additive offset. A discrepancy above tolerance would challenge this implementation.
+
+Independent contribution
+
+Recalculate the displacement with drift added to one window. Test sensitivity to onset timing before using independently adjudicated transient ischemia recordings.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+compare.html?case=st&mode=free
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/segmento-st.js
+
+Sources
+
+https://physionet.org/content/staffiii/1.0.0/
+
+https://academic.oup.com/ehjacc/article/13/1/55/7280662
+
+https://doi.org/10.1016/j.jacc.2024.11.009
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/DATOS.md

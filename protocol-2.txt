@@ -1,0 +1,22 @@
+MULE-M 1.8.0
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+Resolution of a regional duration contrast
+Does the sign of a duration contrast survive mesh refinement?
+
+Protocol
+For beat 1 paced at −X, pair B and I on runs u and v. Repeat the subtraction with each marker, holding the time step at 0.00625 ms. Compare dmean in ms and gx in mV·ms.
+
+Evidence and decision
+The I minus B contrast changes sign for both markers while the integral difference stays positive. A retained sign would contradict the duration result. Match table arithmetic within 10⁻⁸ in the reported units.
+
+Contribution and limitations
+A simulation group could check the marker conventions and run a further refinement. The archived tables cannot establish the limiting sign.
+
+Input and methods
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/ord-checks.csv
+
+Local exercise
+compare.html?case=mesh&mode=free
+
+Use the source terms for each component. The archive supports recalculation only. Regenerating simulations requires additional resources.

@@ -1,0 +1,104 @@
+'use strict'
+;(()=>{
+const catalog=[
+ ['ECG leads and electrode potentials','index.html#thorax','Module 08 8 twelve leads 12 derivations lead II chest precordial Figure 1 KCL 01 Einthoven voltage 08 torso thorax electrodes Wilson terminal QRS I II III aVR aVL aVF V1 V2 V3 V4 V5 V6 ECG EKG'],
+ ['Classroom activities and worksheets','education.html#activities','Exercise activity student teacher worksheet answer solutions Teachers students worksheet handout printed activities practice answer keys instructor guides education'],
+ ['Research objectives','research-objectives.html','Open clinical research questions collaboration studies methods'],
+ ['Study protocols','research.html#projects','P1 P2 P3 protocols Research proposals three pilot studies priorities methods'],
+ ['Licenses and disclosures','licenses.html#uses','license terms conditions copyright reuse rights Permissions copyright reuse fair use commercial noncommercial images figures software license'],
+ ['Contact and permissions','index.html#contact','Contact permissions rights email reuse Contact Alejandro Bermejo author write request license permission private use email bermejo@mule-m.org course teaching research collaboration issue problem report contact address'],
+ ['Follow a beat in 3D','index.html#model10','Module 10 simulation ECG animation Rotate mesh KCL ECG playback rhythm 10 electrode V6'],
+ ['Laboratory modules','laboratory.html','Module 01 1 05 5 idealized torso cell guide Simulation modules models profiles heart thorax choose laboratory'],
+ ['Lead II and rounding','lesson.html','Figure 1B Module 08 8 Einthoven sum leads I III limb precision decimals practice'],
+ ['Electrode position','compare.html?case=position','Figure 1C Module 08 8 LL location move electrode limb torso chest practice'],
+ ['Activation and the surface ECG','compare.html?case=protocol','Figure 1D Module 08 8 09 9 10 Cell potential depolarization conduction 08 09 10 comparison'],
+ ['ST displacement and reference','compare.html?case=st','Figure 2 The ST segment and its reference ST elevation ST segment exercise study reference ischemia injury baseline fraction'],
+ ['Mesh resolution and ventricular gradient','compare.html?case=mesh','Figure 3 Resolution and the ventricular gradient O’Hara Rudy ORd regional APD90 integral bipolar change practice mesh'],
+ ['Regional action potential duration','compare.html?case=apd','Figure 4 APD APD90 bipolar integral Gx repolarization spheres practice'],
+ ['J marker placement','compare.html?case=brugada','Figure 5 Placement of the J marker Brugada V1 V2 segment measurement markers practice'],
+ ['Ventricular tachycardia intervals','compare.html?case=vt','Figure 6 VT tachycardia episode R-R wide QRS markers cycle practice'],
+ ['Lead weighting and model selection','experiment.html','Figure 7 Module 12 model comparison twelve leads root mean square error KCL Gerach PTB-XL compare models ranking error RMSE pooled w weight practice'],
+ ['30-minute class on lead weights','education.html#class','Module 12 lead weighting model selection class plan Class instructor lesson students worksheet teacher handout teach weights RMSE'],
+ ['Membrane voltage and propagation','education.html#beat','Module 09 9 lead II Potential cell transmembrane activation 319 ms Beeler Reuter'],
+ ['Textbook, workbook and appendix','education.html#books','Manual worked problems reading exercises books chapters PDF textbook anexo'],
+ ['Chapters 25 and 26','education.html#pilots','Exercises problems 55 56 57 58 59 60 pilots Brugada ventricular tachycardia VT appendix handouts'],
+ ['Research experiments','research.html','Open questions model limits data research'],
+ ['Forward problem of electrocardiography','research-objectives.html#forward','Research computational ECG direct source conductivity anatomy'],
+ ['Inverse problem of electrocardiography','research-objectives.html#inverse','Research ECG imaging ECGI recovery bounds identifiability'],
+ ['Acute myocardial ischemia','research-objectives.html#ischemia','Research ischemia coronary artery ST segment'],
+ ['Wide QRS complex tachycardia','research-objectives.html#wide-qrs','Differential diagnosis wide complex ventricular tachycardia SVT VT research'],
+ ['Left bundle branch block','research-objectives.html#lbbb','LBBB CRT cardiac resynchronization therapy research'],
+ ['Cardiac pacing and conduction system capture','research-objectives.html#pacing','Pacemaker conduction system CSP research'],
+ ['Arrhythmia detection in defibrillators','research-objectives.html#icd','ICD implantable cardioverter defibrillator device sensing arrhythmia research'],
+ ['Reproducibility of the Brugada pattern','research-objectives.html#brugada','Research J point ECG'],
+ ['Ventricular scar and electrical substrate','research-objectives.html#scar','Research scar MRI mapping fibrosis'],
+ ['Activation patterns in atrial fibrillation','research-objectives.html#af','AF AFib research atrial mapping'],
+ ['Repolarization and ion channels','research-objectives.html#repolarization','Research currents ion APD action potential duration'],
+ ['Reproduce the model comparison','reproducibility.html','Module 12 model weighting RMSE protocol Reproducibility tables data formula tolerance metric root mean square errors'],
+ ['Reconstruct all 12 leads','reproducibility.html#thorax','Module 08 8 voltage lead calculation Einthoven Wilson electrode reference central terminal reproduction'],
+ ['Papers, data and citations','publications.html','Cite MULE-M manuscript publications bibliography literature references textbook software'],
+ ['Check the calculation independently','contribute.html#replication','Replication reuse contribution calculation model evaluation'],
+ ['Propose a study','contribute.html#study','Contribution collaboration research team hypothesis method authorship'],
+ ['Forum and project notes','forum.html#answers','Questions answers help common FAQ support search'],
+ ['Prepare a discussion','forum.html#post','GitHub discussions ideas problem issue Forum ideas suggestions improvement post github collaboration comment proposal'],
+ ['Datasets, models and credits','licenses.html#data','Source third party licensing PTB-XL KCL Glasgow BodyParts3D Gerach STAFF III HUCA Leipzig data rights attribution'],
+ ['Software and fonts','licenses.html#software','Copyright dependencies license font typefaces'],
+ ['Privacy and clinical limits','licenses.html#disclosures','Disclosures privacy clinical limits Disclosure privacy disclaimer health data clinical use limitations'],
+ ['About MULE-M','about.html','Author Alejandro Bermejo Valdes name project scope licenses'],
+ ['Release history','updates.html','Versions updates changelog GitHub changes new features 1.8.0 1.0.0 scientific website history release laboratory']
+]
+const button=get('openFinder'),box=get('finder'),input=get('find'),list=get('findList')
+if(!button)return
+button.hidden=false
+const fold=s=>s.toLowerCase().replace(/\bmodules\b/g,'module').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+function update(){
+ const term=fold(input.value),tokens=term.split(' ').filter(Boolean)
+ let found=catalog.filter(([label,url,tags])=>{
+ const index=fold(label+' '+tags).split(' ')
+ return tokens.every(token=>index.some(k=>k===token||(token.length>2&&k.startsWith(token))))
+ })
+ const query=term.match(/^(?:modules? ?)?(0?[1-9]|1\d|20)$/)
+ if(query){
+ const number=Number(query[1])
+ const isMatch=item=>new RegExp('\\bmodules? (?:0?\\d+ )*0?'+number+'\\b').test(fold(item[2]))
+ const directory=catalog.find(item=>item[1]==='laboratory.html')
+ const matching=catalog.filter(item=>item!==directory&&isMatch(item))
+ found=matching
+ if(number===9)found.sort((a,b)=>Number(b[1]==='education.html#beat')-Number(a[1]==='education.html#beat'))
+ found.push(directory)
+ }else if(term)found.sort((a,b)=>Number(fold(b[0]).includes(term))-Number(fold(a[0]).includes(term)))
+ else found=found.slice(0,6)
+ list.replaceChildren()
+ for(const [label,url] of found){
+ let a=document.createElement('a'),li=document.createElement('li')
+ a.href=url;a.textContent=label
+ a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ let u=new URL(url,location.href)
+ close(false)
+ if(u.pathname!==location.pathname||u.search!==location.search||!u.hash)return
+ let dest=get(u.hash.slice(1));if(!dest)return
+ requestAnimationFrame(()=>{anchorTo();dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView()})
+ })
+ li.append(a);list.append(li)
+ }
+ get('findStatus').textContent=!term?'Common destinations':!found.length?'No matches. Try a lead, a clinical term, or a module number.':found.length+(found.length===1?' result':' results')
+}
+function close(refocus=true){
+ box.hidden=true;button.setAttribute('aria-expanded','false')
+ input.value='';list.replaceChildren()
+ if(refocus)button.focus()
+}
+button.onclick=()=>{
+ if(!box.hidden){close();return}
+ box.hidden=false;button.setAttribute('aria-expanded','true');update();input.focus()
+}
+get('closeFind').onclick=()=>close()
+input.oninput=update
+input.onkeydown=e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('a')?.focus()}
+ if(e.key==='Enter'&&list.children.length===1){e.preventDefault();list.querySelector('a').click()}
+}
+box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}})
+window.addEventListener('pagehide',()=>close(false))
+})()

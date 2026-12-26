@@ -1,0 +1,47 @@
+MULE-M 1.8.0
+
+10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+The inverse problem of electrocardiography
+
+Proposed research question
+
+Which features of cardiac activation can the surface ECG identify?
+
+Compare standard 12-lead ECGs with denser body surface recordings under matched conditions. Vary noise, geometry, and regularization. Test the methods on independent meshes and source models. Compare the reconstructions with invasive measurements when available.
+
+Report localization error in mm, activation time error in ms, and uncertainty interval coverage. Retain competing solutions when they fit the observations equally well. Test whether extra electrodes separate them.
+
+Forward simulations can define test cases. Validation requires paired electrical recordings, geometry, and a reference map with documented spatial and temporal uncertainty.
+
+Reproducible preliminary check
+
+How much can two recovery maps differ under a per-lead voltage constraint?
+
+Archived sensitivity analysis I11-A. KCL 01 with shared activation. Apply the RMS limit to each of 12 leads at 161 samples over 180 to 500 ms. Compare 50 and 75 µV.
+
+At 50 µV the upper bound on the maximum integral recovery RMS is 9.42284 ms. At 75 µV the lower bound is 14.15010 ms. Check the printed bounds at 0.00001 ms precision. At a 60 µV limit the illustrative pair passes eight leads (57.05 µV) and fails twelve (63.23 µV). Rounded tolerances are for transcription checks. They do not relax the electrical cutoff. These bounds apply to a finite family.
+
+Independent contribution
+
+Check the bounds using an independent implementation. A compatible pair above the archived upper bound would contradict that bound under identical assumptions.
+
+Scope
+
+The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+
+Experiment
+
+https://ajbermejov.github.io/MULE-M/identificabilidad.html
+
+Protocol
+
+https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/SENSIBILIDAD.md
+
+Sources
+
+https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1295103/full
+
+https://epubs.siam.org/doi/full/10.1137/24M1685055
+
+https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.01305/full
