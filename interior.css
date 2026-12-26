@@ -1,0 +1,89 @@
+@media screen{
+main.prosepage,main.agenda,main.rights,body:not(.present) main.workspace,.p-forum main{
+ font:400 1.035rem/1.53 var(--sans);min-width:0;
+}
+main .intro,main.agenda #start,main.rights .mast,body:not(.present) main.workspace .workhead{
+ padding-block:clamp(20px,2.1vw,32px) 9px;
+}
+main .intro h1,main.agenda h1,main.rights .mast h1,body:not(.present) main.workspace .workhead h1{
+ font:630 clamp(1.63rem,2.25vw,2rem)/1.16 var(--sans);letter-spacing:-.03em;max-width:42ch;
+}
+main.prosepage h2,main.agenda h2,main.rights h2,.p-forum main h2,body:not(.present) main.workspace h2{
+ font:615 clamp(1.27rem,1.66vw,1.49rem)/1.25 var(--sans);letter-spacing:-.015em;
+}
+main .intro p.lead,main.agenda #start p,main.rights .mast p{
+ font-size:1.07rem;max-width:75ch;line-height:1.53;margin:10px 0;
+}
+main.prosepage .intro .label,main .intro .label>.labEdition{
+ display:inline-flex;align-items:baseline;gap:6px 15px;flex-wrap:wrap;
+}
+main.prosepage .reading p,main.prosepage .reading li,main .brief p{
+ font-size:1.03rem;line-height:1.55;max-width:74ch;
+}
+main.prosepage .reading h3,main.prosepage .block h3{font-size:1.12rem;line-height:1.35}
+main.prosepage .reading>section,main.prosepage>.block:not(#activities),main.prosepage .brief,main.prosepage .reading .brief{
+ padding-left:0;margin-top:22px;padding-top:20px;
+}
+main.prosepage .reading section>.label:first-child,main.prosepage .brief>.tag:first-child{
+ position:static;max-width:none;line-height:1.45;margin-bottom:5px;
+}
+main.prosepage .reading,.p-research main.prosepage .brief,
+main.prosepage>.block:not(#activities,.research-map,#projects){max-width:85ch}
+main.prosepage .reading>h2,main.prosepage .reading>section{margin-top:20px}
+main.prosepage .reading>h2{padding-top:18px}
+main .intro+.row,main .intro+.actions{gap:4px 20px}
+main .intro+.row a,main .intro+.actions a,main .reading .actions a{font:560 .99rem/1.4 var(--sans)}
+main.prosepage .reading .book-index{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--line)}
+main.prosepage .reading .book-index li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;padding:5px 0;margin:0;border-bottom:1px solid var(--line)}
+.book-index li a{display:inline-flex;align-items:center;min-height:44px;font-weight:580}
+.book-index li span{color:var(--muted);font-size:.94rem}
+main .reading .view-steps{padding-left:1.5rem}
+main .reading .view-steps li::marker{font:600 .94rem var(--sans);color:var(--blue)}
+main.prosepage .course{grid-template-columns:minmax(178px,1fr) 2fr;padding:12px 0;gap:8px 24px}
+.p-education main.prosepage .course h3{margin-top:0}
+main.workspace .workfoot nav.row{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.p-research .field-list{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:14px 24px;margin-top:20px}
+.p-research .field-list section{border-top:1px solid var(--rule);padding-block:12px 0}
+.p-research .field-list section h3{margin:0 0 7px;font-size:1.045rem}
+.p-research .field-list a{display:block;width:fit-content;max-width:100%;padding-block:6px;font-size:1rem;font-weight:510;line-height:1.32}
+.p-research main.prosepage .brief{display:block}
+main.agenda .grid{grid-template-columns:minmax(220px,25%) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+main.agenda .grid aside,main.agenda .grid article{margin-top:16px;padding-top:16px}
+main.agenda #index h2{margin-bottom:6px;font:630 1.07rem/1.3 var(--sans)}
+main.agenda #index a+h2{margin-top:22px}
+main.agenda #index a{font-size:.94rem;line-height:1.35;text-decoration:none;padding:9px 0;gap:8px}
+main.agenda #index a:is(:hover,:focus-visible){text-decoration:underline}
+main.agenda #index a span{font: .84rem/1.4 var(--mono);color:var(--muted)}
+main.agenda .question{font-size:1.13rem;line-height:1.35}
+main.agenda #start p.agenda-note{font-size:.96rem;color:var(--muted);max-width:78ch}
+main.agenda .item{gap:15px;grid-template-columns:minmax(112px,20%) minmax(0,1fr)}
+main.agenda .item .row{gap:5px 12px}
+main.agenda .item .row a{max-width:100%}
+main.agenda .item h3{font:615 1rem/1.5 var(--sans)}
+main.agenda article>h2,main.agenda .item p,main.agenda .question{max-width:72ch}
+.p-forum main .split,.p-licenses main .split{gap:clamp(20px,3vw,50px)}
+.p-forum main #answers,.p-licenses main #uses{margin-top:14px}
+.p-forum main .faq summary,.p-licenses main .material summary{line-height:1.4;font-size:1.04rem}
+.p-reproducibility main .math{margin:14px 0;padding:14px 16px;font:1rem/1.75 var(--mono);background:#f1f6fc;border-left:3px solid var(--teal);white-space:normal}
+.p-education main .reading .trace figure,.p-education main .reading .trace svg{display:block}
+}
+@media screen and (max-width:990px){
+ main.agenda .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ main.agenda #index a{min-height:43px;align-items:center}
+ main.agenda .item{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+@media screen and (max-width:760px){
+ main.prosepage .course,.p-research .field-list{grid-template-columns:minmax(0,1fr)}
+ .p-research .field-list a{padding:10px 0;min-height:44px}
+ main.agenda .item h3{font-size:1.05rem}
+ main.prosepage .reading .book-index li{display:block;padding-bottom:9px}
+ .book-index li span{display:block}
+ .p-reproducibility main .math{padding:10px;font-size:.92rem}
+ main.prosepage .reading p,main.prosepage .reading li,main .brief p,main .intro p.lead,main.agenda #start p{font-size:1rem}
+}
+@media print{
+ main .intro+.row,main nav.row,.p-research .field-list a::after{display:none!important}
+ .p-research .field-list section,.book-index li,.agenda .item{break-inside:avoid}
+ .book-index li span{display:block}
+}
+

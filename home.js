@@ -1,212 +1,442 @@
-'use strict'
-const coordinates={RA:[364,180],LA:[769,174],RL:[372,582],LL:[758,589],C1:[528,309],C2:[602,308],C3:[671,351],C4:[715,394],C5:[801,394],C6:[866,394]}
-const poles={I:['LA','RA'],II:['LL','RA'],III:['LL','LA'],aVR:['RA','LA','LL'],aVL:['LA','RA','LL'],aVF:['LL','RA','LA']}
-for(let i=1;i<=6;i++)poles['V'+i]=['C'+i,'RA','LA','LL']
-const names={RA:'right arm',LA:'left arm',LL:'left leg'}
-const mini=allNodes('[data-channel]')
-const chosen=()=>get('channel').value
-let boot=true
+'use strict';
+let boot=true, reader08
+function chosen(){return get('channel').value}
+function selectTrace(k){reader08.choose(k)}
 function homeState(){
  const mode=document.querySelector('[data-angle][aria-pressed=true]')
- return {thorax:chosen(),scale:get('fixedScale').checked?'fixed':'fit',lead:get('lead').value,ms:get('instant').value,rotate:get('turn').value,mesh:get('wire').getAttribute('aria-pressed')==='true'?1:0,view:mode?.dataset.angle||1}
+ return {...reader08.state(),lead:get('lead').value,ms:get('instant').value,rotate:get('turn').value,mesh:get('wire').getAttribute('aria-pressed')==='true'?1:0,view:mode?.dataset.angle||1}
 }
+let restoring=false;
 function storeState(){
- if(boot)return
+ if(boot||restoring||!reader08)return
  let id=location.hash.slice(1).split('?')[0];if(!get(id))id=''
  remember(localLink(homeState(),id))
 }
-const saveReader=storeState
-const presentation=get('projection')
-const projecting=()=>!presentation.hidden
-const leadButtons=[]
-function syncPresentation(key){
- if(!projecting())return
- for(const b of leadButtons)b.setAttribute('aria-pressed',String(b.value===key))
- get('predictLead').textContent='At 202 ms, how would you calculate the voltage in lead '+key+'?'
+const saveReader=storeState;
+(()=>{
+ const by=id=>get(({lead:'channel',fixed:'fixedScale',equation:'equation',predictLead:'predictLead'})[id]||'m8-'+id)
+ const panel=get('case08'),all=s=>allNodes(s,panel)
+ const data=torso,cols=Object.keys(data),leads=cols.slice(-12),sites=cols.slice(0,10),ids=[13526,13632,3569,3757,10400,10393,9351,8311,8303,8295]
+ const projectKeys=[],projection=get('projection'),projecting=()=>!projection.hidden
+ const pauseTen=()=>document.dispatchEvent(new Event('m8play'))
+ function explain(){
+  const [p,...r]=pairs[lead],limbs={LL:'left leg',RA:'right arm',LA:'left arm'}
+  if(r.length===1)return 'The positive electrode is on the '+limbs[p]+'. The reference is the '+limbs[r[0]]+'.'
+  if(r.length===2)return 'The reference is the mean of the other two limb potentials.'
+  return p+' is the chest electrode. The Wilson central terminal (WCT) is the mean of RA, LA and LL.'
+ }
+ let prevKey='',tableData
+ function save(){
+  if(!reader08)return
+  const [p,...r]=pairs[lead]
+  if(lead!==prevKey){
+   prevKey=lead
+   tableData=[['Time (ms)',...[p,...r].map(j=>j+' (mV)'),'Reference (mV)',lead+' (mV)'],...data[lead].map((v,i)=>[i,...[p,...r].map(j=>data[j][i]),r.reduce((s,j)=>s+data[j][i],0)/r.length,v])]
+  }
+  const limit=by('fixed').checked?3:Math.ceil(Math.max(...data[lead].map(Math.abs))*10)/10
+  const desc='Sinus rhythm with lungs, 1 ms sampling. '+by('eq').textContent+' = '+signed(data[lead][t])+' mV at '+t+' ms. '+explain()+' Range ±'+limit.toFixed(1)+' mV. Standard electrode sites. Values are rounded for display.'
+  if(currentFigure?.desc!==desc)setFigure({id:'MULE-M-F1-'+lead,title:'Figure 1. Simulated lead '+lead,origin:'Simulation. MULE-M module 08, KCL 01, Qian and Bishop (CC BY 4.0), adapted by MULE-M.',desc,svg:curve({a:data[lead],range:limit,pos:t,wide:760,name:desc}),link:()=>localLink(homeState(),'thorax'),data:tableData})
+  storeState()
+ }
+const pairs={I:['LA','RA'],II:['LL','RA'],III:['LL','LA'],aVR:['RA','LA','LL'],aVL:['LA','RA','LL'],aVF:['LL','RA','LA']};
+for(let i=1;i<=6;i++)pairs['V'+i]=['C'+i,'RA','LA','LL'];
+const dpr=()=>Math.max(1.5,Math.min(window.devicePixelRatio||1,2.5));
+const cap=(v,l,h)=>Math.max(l,Math.min(v,h));
+const formatSignal=(a,p=3)=>(Math.abs(a)<.5*Math.pow(.1,p)?0:a).toFixed(p).replace(/^-/,'−').replace(/^(?=[0-9])/,a>=.5*Math.pow(.1,p)?'+':'');
+let lead='II',t=202,playFrame=0,yaw=0,pitch=0,drag=null,spinFrame=0,fieldScale,tab=[];
+
+let engine,frame,lastMap='',zoom=1,mode='fusion'
+const scene=by('scene'), surface=by('surface'), label=by('labels')
+const options=all('[data-y],[data-m8],.magnify button,.tools button,.layers input,.optics input')
+const power=on=>{by('download').disabled=!on;for(let b of options)b.disabled=!on}
+function unavailable(){
+ engine=frame=null;lastMap='';power(false)
+ by('failure').hidden=false;by('stagebox').hidden=true
+ by('skinkey').hidden=by('myokey').hidden=true
 }
-function setAnswer(visible){
- get('equation').hidden=!visible
- get('predictLead').hidden=visible
- get('answerToggle').textContent=visible?'Hide calculation':'Show calculation'
- get('answerToggle').setAttribute('aria-expanded',String(visible))
+async function loadModel(){
+ power(false);by('failure').hidden=true;by('stagebox').hidden=false;by('loading').hidden=false
+ try{
+  if(!window.prepareThorax)await new Promise((ok,no)=>{
+   const script=document.createElement('script')
+   script.src='geometry.js';script.onerror=no;script.onload=ok;document.head.appendChild(script)
+  })
+  const scale=1.5
+  engine=await window.prepareThorax({scale})
+  if(engine.nodes.join()!==ids.join())throw new Error('Unrecognized electrode positions')
+  surface.width=engine.width;surface.height=engine.height
+  label.width=engine.width*2;label.height=engine.height*2
+  by('loading').hidden=true;power(true);drawSurface()
+ }catch{unavailable()}
 }
-function renderLead(){
- const signal=get('large'),active=projecting()
- const width=signal.clientWidth
- return active?Math.min(570,width):width
+by('retry').onclick=loadModel
+function drawSurface(){
+ const integrated=mode==='fusion',skinMode=mode==='skin'
+ for(let b of all('[data-m8]'))b.setAttribute('aria-pressed',String(b.dataset.m8===mode))
+ by('alpha').hidden=!integrated;by('percent').textContent=by('opacity').value+'%'
+ by('overlay').hidden=!engine||skinMode;by('isolines').hidden=!skinMode
+ by('uniform').hidden=mode==='inside'
+ by('myokey').hidden=!engine||skinMode;by('skinkey').hidden=!engine||mode==='inside'
+ const side=({0:'Anterior',90:'Left lateral',180:'Posterior',270:'Right lateral'})[yaw]
+ const pose=side&&!pitch?side:yaw+'° / '+pitch+'°'
+ by('view').textContent=pose+(zoom===1?'':' '+Math.round(100*zoom)+'%')
+ scene.setAttribute('aria-label',by('view').textContent+'. Rotate with the arrow keys. Use plus or minus to zoom. Home resets the view.')
+ for(let b of all('[data-y]'))b.setAttribute('aria-pressed',String((Number(b.dataset.y)+360)%360===yaw&&pitch===0))
+ if(!engine)return
+ const params={preview:!!drag,yaw:yaw*Math.PI/180,pitch:pitch*Math.PI/180,zoom,mode,limit:by('constant').checked?2.5:0,opacity:by('opacity').valueAsNumber/100,contours:by('lines').checked,time:t,atlas:by('atlas').checked}
+ const k=JSON.stringify(params)
+ if(k!==lastMap){
+  const next=engine.draw(params)
+  if(next.time!==t||!next.sample.leads.every((v,i)=>Math.abs(v-data[leads[i]][t])<1e-8))throw new Error('Sample mismatch')
+  frame=next
+  if(frame.width!==surface.width){
+   surface.width=frame.width;surface.height=frame.height
+   label.width=frame.width*2;label.height=frame.height*2
+  }
+  surface.getContext('2d').putImageData(new ImageData(frame.pixels,frame.width,frame.height),0,0)
+  by('negative').textContent='−'+frame.limit.toFixed(2)
+  by('limit').textContent='+'+frame.limit.toFixed(2)+' mV'
+  surface.dataset.time=t
+  lastMap=k
+ }
+ by('closer').disabled=zoom>=2.1;by('farther').disabled=zoom<=.7
+ fieldScale=Math.max(50,Math.min(scene.clientWidth*650/800,scene.clientHeight))
+ drawPins()
 }
-function preparePresentation(){
- const enter=get('project'),panel=get('case08'),home=panel.parentNode,after=panel.nextSibling
- const full=get('screenToggle'),leave=get('leaveProject'),stage=get('projectDisplay')
- const fullNow=()=>document.fullscreenElement===presentation
+function drawPins(){
+ if(!frame)return
+ const masked=by('equation').hidden,selected=masked?[]:pairs[lead]
+ const {width:w,height:h,x,y,visible}=frame
+ const g=label.getContext('2d')
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h)
+ if(!by('pins').checked)return
+ const r=w*(fieldScale<260?.026:.024)
+ g.textAlign='center';g.textBaseline='middle'
+ for(let i=0;i<ids.length;i++){
+  const n=ids[i],s=sites[i],j=selected.indexOf(s)
+  if(!visible(n))continue
+  const tag=i<4?s:String(i-3)
+  g.beginPath();g.arc(x[n],y[n],r,0,Math.PI*2)
+  g.fillStyle=j===0?'#006862':j>0?'#673e90':'#282623';g.fill()
+  g.strokeStyle=j===0?'#ffcd58':'#fff';g.lineWidth=r*(j===0?.23:.12);g.stroke()
+  g.fillStyle='white';g.font='600 '+(r*1.10)+'px Plex,Arial'
+  g.fillText(tag,x[n],y[n]+.04*r)
+  if(j>=0){
+   const X=x[n]-r*.78,Y=y[n]-r*.86
+   g.beginPath();g.arc(X,Y,r*.465,0,Math.PI*2);g.fill()
+   g.strokeStyle='#07182c';g.lineWidth=r*.11;g.stroke()
+   g.beginPath();g.moveTo(X-r*.28,Y);g.lineTo(X+r*.28,Y)
+   if(j===0){g.moveTo(X,Y-r*.28);g.lineTo(X,Y+r*.28)}g.stroke()
+  }
+ }
+}
+function refreshSurface(){try{drawSurface()}catch{unavailable()}}
+function spin(angle,tilt=0){
+ yaw=(Math.round(angle)%360+360)%360;pitch=cap(Math.round(tilt),-85,85)
+ if(!drag)storeState()
+ if(!spinFrame)spinFrame=requestAnimationFrame(()=>{spinFrame=0;refreshSurface()})
+}
+function magnify(amount){zoom=cap(Math.round(100*(zoom+amount))/100,.7,2.1);spin(yaw,pitch)}
+function standard(y=0){zoom=1;spin(y)}
+scene.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||!engine||!fieldScale)return
+ drag=[e.clientX,e.clientY,yaw,pitch,e.pointerId];scene.setPointerCapture(e.pointerId)
+}
+scene.onpointermove=e=>{if(drag&&drag[4]===e.pointerId)spin(drag[2]+(drag[0]-e.clientX)*226/fieldScale,drag[3]+(e.pointerType==='touch'?0:(e.clientY-drag[1])*140/fieldScale))}
+scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>{if(drag){drag=null;spin(yaw,pitch)}}
+scene.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ let a={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-7],ArrowDown:[0,7]}[e.key]
+ if(a){e.preventDefault();spin(yaw+a[0],pitch+a[1])}
+ else if(e.key==='Home'){e.preventDefault();standard()}
+ else if(['+','=','-'].includes(e.key)){e.preventDefault();magnify(e.key==='-'?-.15:.15)}
+}
+by('home').onclick=()=>standard()
+by('closer').onclick=()=>magnify(.15)
+by('farther').onclick=()=>magnify(-.15)
+for(let b of all('[data-y]'))b.onclick=()=>standard(Number(b.dataset.y))
+for(let b of all('[data-m8]'))b.onclick=()=>{mode=b.dataset.m8;spin(yaw,pitch)}
+for(const [id,x,y] of [['left',-15,0],['right',15,0],['up',0,-7],['down',0,7]])by(id).onclick=()=>spin(yaw+x,pitch+y)
+for(const id of ['constant','atlas','lines','opacity','pins'])by(id).oninput=()=>spin(yaw,pitch)
+
+by('download').onclick=()=>{
+ stopBeat();drag=null;refreshSurface()
+ if(!frame||!engine)return
+ const name='MULE-M-KCL01-08-'+lead+'-'+t+'ms-'+mode+'.png'
+ const dest=document.createElement('canvas'),ctx=dest.getContext('2d')
+ const integrated=mode==='fusion',inSkin=mode==='skin'
+ dest.width=1200;dest.height=integrated?1384:1332
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,dest.width,dest.height)
+ ctx.fillStyle='#191919';ctx.fillRect(0,96,1200,975)
+ ctx.drawImage(surface,0,96,1200,975);ctx.drawImage(label,0,96,1200,975)
+ ctx.fillStyle='#07182c';ctx.font='600 34px Plex,Arial'
+ ctx.fillText('KCL 01     '+t+' ms     '+by('eq').textContent+'     '+by('reading').textContent,36,45)
+ ctx.font='25px Plex,Arial'
+ const optics=(integrated?'Integrated view, '+by('opacity').value+'% skin opacity':inSkin?'Skin, contours '+(by('lines').checked?'on':'off'):'Organs')
+ ctx.fillText(optics+(!inSkin?', atlas '+(by('atlas').checked?'on':'off'):'')+'     Yaw '+yaw+'°     Pitch '+pitch+'°     Zoom '+Math.round(100*zoom)+'%',36,80)
+ let y=1113
+ function bar(title,lo,hi,palette){
+  ctx.fillStyle='#07182c';ctx.font='600 29px Plex,Arial';ctx.fillText(title,36,y)
+  ctx.font='28px Plex,Arial';ctx.textAlign='right';ctx.fillText(lo,310,y);ctx.textAlign='left';ctx.fillText(hi+' mV',1022,y)
+  let g=ctx.createLinearGradient(333,0,1000,0)
+  palette.forEach((v,i)=>g.addColorStop(i/(palette.length-1),v))
+  ctx.fillStyle=g;ctx.fillRect(333,y-23,667,24);y+=52
+ }
+ if(!inSkin)bar('Myocardium','−85','+25',['#3854b6','#348cec','#26c3d6','#59e4b7','#f7ec75','#ffab48','#fa5147','#bd224b'])
+ if(mode!=='inside')bar('Skin','−'+frame.limit.toFixed(2),'+'+frame.limit.toFixed(2),['#302378','#2d54c6','#129add','#61d1da','#d5edeb','#ffdb93','#ff904a','#db3845','#851439'])
+ ctx.fillStyle='#07182c';ctx.font='25px Plex,Arial'
+ ctx.fillText('Simulated sinus rhythm with lungs. '+(inSkin?'The skin range is '+(by('constant').checked?'fixed.':'set for this sample.'):'Shading and depth affect the displayed colors.'),36,y)
+ ctx.fillText('MULE-M 1.8.0, module 08. Alejandro Bermejo. Revision 10e2f5a. https://mule-m.org/',36,y+36)
+ ctx.fillText('Adapted from Qian and Bishop, Whole Torso Computational Models, case 01 (2022).',36,y+72)
+ ctx.fillText('https://doi.org/10.5281/zenodo.7253863     https://creativecommons.org/licenses/by/4.0/',36,y+108)
+ dest.toBlob(b=>{if(b)download(name,b,'image/png');else document.querySelector('#thorax .feedback').textContent='The browser could not save the image.'},'image/png')
+}
+
+
+function plot(c,k,big){
+ const w=c.clientWidth,h=c.clientHeight,d=dpr();
+ if(w<5||h<5)return;
+ c.width=w*d;c.height=h*d;
+ const ct=c.getContext('2d');ct.scale(d,d);
+ const l=big?(projecting()&&w>440?51:43):1,r=big?w-8:w-1,top=big?13:1,bt=big?h-26:h-1;
+ const lim=big&&!by('fixed').checked?Math.ceil(Math.max(...data[k].map(Math.abs))*10)/10:3;
+ const x=i=>l+(r-l)*i/700,y=v=>(bt+top)*.5-v*(bt-top)/(lim*2);
+ c._plot={x,y,l,r,top,bt,lim,k};
+ ct.font=(projecting()&&w>440?'16px':'12px')+' Meter,monospace';ct.lineWidth=.8;
+ const line=(x,y,x2,y2,clr)=>{ct.beginPath();ct.moveTo(x,y);ct.lineTo(x2,y2);ct.strokeStyle=clr;ct.stroke()};
+ for(let j=0;j<=700;j+=100)line(x(j),top,x(j),bt,'#d7e6f7');
+ for(let i=-2;i<=2;i++){let p=y(i*lim/2);line(l,p,r,p,i===0?'#889db4':'#d7e6f7')}
+ if(big){
+  ct.fillStyle='#374d65';ct.textAlign='right';
+  for(let i of [lim,0,-lim])ct.fillText(String(i).replace('-','−'),l-7,y(i)+4);
+  ct.fillText('mV',l-7,top+18);
+  for(let i of (w<540||projecting())?[0,350,700]:[0,100,200,300,400,500,600,700]){ct.textAlign=i===700?'right':i===0?'left':'center';ct.fillText(i===700?'700 ms':String(i),x(i),h-4)}
+ }
+ ct.beginPath();ct.moveTo(x(0),y(data[k][0]));
+ for(let i=1;i<=700;i++)ct.lineTo(x(i),y(data[k][i]));
+ ct.strokeStyle='#0047d7';ct.lineWidth=big?2.45:1.55;ct.lineJoin='round';ct.stroke();
+ const base=document.createElement('canvas');base.width=c.width;base.height=c.height;base.getContext('2d').drawImage(c,0,0);
+ Object.assign(c._plot,{ct,base,w,h,d,big});
+}
+function cursor(c){
+ const o=c._plot;if(!o||!c.offsetWidth)return;
+ const {ct,base,x,y,top,bt,w,h,d,k,big}=o;
+ ct.clearRect(0,0,w,h);ct.drawImage(base,0,0,base.width/d,base.height/d);
+ ct.strokeStyle='#c43d00';ct.lineWidth=big?1.55:1;
+ ct.beginPath();ct.moveTo(x(t),top);ct.lineTo(x(t),bt);ct.stroke();
+ ct.beginPath();ct.fillStyle='#c43d00';ct.arc(x(t),y(data[k][t]),big?5.3:2.9,0,Math.PI*2);ct.fill();ct.strokeStyle='white';ct.stroke();
+}
+function draw(){
+ plot(by('chart'),lead,true);
+ tab.forEach(v=>plot(v.c,v.k,false));update();
+}
+function update(){
+ if(engine&&frame?.time!==t)refreshSurface()
+ if(document.activeElement!==by('timeBox')||by('timeBox').valueAsNumber!==t)by('timeBox').value=t;by('track').value=t;
+ by('back').disabled=t===0;by('forward').disabled=t===700;
+ const v=formatSignal(data[lead][t])+' mV';
+ by('reading').textContent=v;
+ const blind=by('equation').hidden;
+ by('predictLead').textContent='How would you calculate lead '+lead+' at '+t+' ms?';
+ if(blind){
+  const list=['RA','LA','LL'];
+  if(lead[0]==='V')list.push('C'+lead[1]);
+  by('operands').innerHTML=list.map(k=>'<span><strong>'+k+'</strong>'+formatSignal(data[k][t],4)+' mV</span>').join('');
+ }
+ const pair=pairs[lead],ref=pair.slice(1),pos=pair[0];
+ by('track').setAttribute('aria-valuetext',t+' milliseconds, lead '+lead+(blind?'':', '+v));
+ by('chart').setAttribute('aria-label','Simulated lead '+lead+(blind?'':', '+v)+' at '+t+' ms. Main range ±'+(by('chart')._plot?.lim||3)+' mV. Select the sample using the time control.');
+ const tokens=pair.map(x=>x+' '+formatSignal(data[x][t],4));
+ if(ref.length>1)tokens.push((ref.length===3?'WCT':'Mean')+' '+formatSignal(ref.reduce((n,k)=>n+data[k][t],0)/ref.length,4));
+ by('terms').innerHTML=tokens.map(x=>'<span>'+x+' mV</span>').join('');
+ cursor(by('chart'));
+ for(const v of tab){const a=formatSignal(data[v.k][t]);v.num.textContent=a;v.b.setAttribute('aria-label','Lead '+v.k+(blind?'':', '+a+' mV'));cursor(v.c)}
+ if(!playFrame)save()
+}
+function choose(k){
+ if(!leads.includes(k))return;
+ lead=k;by('lead').value=k;
+ const [p,...r]=pairs[k];
+ const text=r.length===1?r[0]:r.length===3?'WCT':'('+r.join(' + ')+') / 2';
+ by('eq').textContent=k+' = '+p+' − '+text;
+ by('positive').textContent='+ '+p;by('reference').textContent='− '+text;
+ for(const v of tab)v.b.setAttribute('aria-pressed',String(v.k===k));
+ by('polarity').textContent=explain();
+ for(let b of projectKeys)b.setAttribute('aria-pressed',String(b.value===lead));
+ drawPins();draw()
+}
+const small=matchMedia('(max-width:720px)');
+function collapse(b){
+ by('overview').classList.toggle('open',b);by('gridToggle').setAttribute('aria-expanded',String(b));
+ by('gridToggle').textContent=b?'Hide 12 leads':'Show all 12 leads';
+}
+for(let k of leads)by('lead').add(new Option(k,k));
+for(let i of [0,3,6,9,1,4,7,10,2,5,8,11]){
+ const k=leads[i],b=document.createElement('button');
+ b.dataset.channel=k;
+ b.onkeydown=e=>{
+  const n=small.matches?(matchMedia('(max-width:370px)').matches?2:3):4;
+  const i=tab.findIndex(o=>o.b===b);
+  const delta={ArrowRight:1,ArrowLeft:-1,ArrowDown:n,ArrowUp:-n,Home:-i,End:11-i}[e.key];
+  if(delta===undefined||e.altKey||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();const o=tab[(i+delta+12)%12];o.b.focus();if(!small.matches){stopBeat();choose(o.k)}
+ };
+ b.innerHTML='<span></span><b>'+k+'</b><canvas aria-hidden="true"></canvas>';
+ by('grid').appendChild(b);tab.push({b,k,c:b.lastElementChild,num:b.firstElementChild});
+ b.onclick=()=>{stopBeat();if(small.matches)collapse(false);choose(k);if(small.matches){by('gridToggle').focus({preventScroll:true});by('eq').scrollIntoView({block:'center'})}};
+}
+function stopBeat(){
+ if(playFrame)queueMicrotask(save);
+ cancelAnimationFrame(playFrame);playFrame=0;by('play').textContent=t===700?'Replay ECG':'Play ECG';
+}
+function seek(j){t=cap(Math.round(Number(j)||0),0,700);stopBeat();update()}
+by('track').onpointerdown=stopBeat;
+by('lead').onchange=()=>{stopBeat();choose(by('lead').value)};
+by('play').onclick=()=>{
+ if(playFrame){stopBeat();return}
+ pauseTen();
+ if(t===700)t=0;
+ const start=performance.now(),p=t;
+ by('play').textContent='Pause';
+ function tick(now){
+  t=cap(Math.round(p+(now-start)/5),p,700);update();
+  if(t===700)stopBeat();else playFrame=requestAnimationFrame(tick)
+ }
+ playFrame=requestAnimationFrame(tick);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBeat()});
+by('track').oninput=e=>seek(e.target.value);
+by('timeBox').onchange=e=>seek(e.target.value);
+by('timeBox').onkeydown=e=>{if(e.key==='Enter'){seek(e.target.value);e.target.blur()}};
+by('timeBox').onfocus=stopBeat;
+by('back').onclick=()=>seek(t-1);by('forward').onclick=()=>seek(t+1);
+by('fixed').onchange=draw;
+by('gridToggle').onclick=()=>{collapse(!by('overview').classList.contains('open'));draw()};
+function sample(e){
+ const o=by('chart')._plot;if(!o)return;
+ const r=e.clientX-by('chart').getBoundingClientRect().left;
+ seek(700*(r-o.l)/(o.r-o.l));
+}
+by('chart').onpointerdown=e=>{if(e.isPrimary&&e.button===0){e.target.setPointerCapture(e.pointerId);sample(e)}};
+by('chart').onpointermove=e=>{if(e.isPrimary&&e.target.hasPointerCapture(e.pointerId))sample(e)};
+by('solve').onclick=()=>{const v=by('answer').hidden;by('answer').hidden=!v;by('solve').textContent=v?'Hide answer':'Check answer';by('solve').setAttribute('aria-expanded',String(v))};
+function initial(){
+ stopBeat();t=202;choose('II');standard();
+ if(!by('answer').hidden)by('solve').click();
+}
+by('reset').onclick=()=>{
+ by('constant').checked=by('fixed').checked=false;by('pins').checked=by('atlas').checked=by('lines').checked=true;mode='fusion';by('opacity').value=50;by('camera').open=false;collapse(false);initial();
+};
+by('example').onclick=()=>{initial();get('thorax').scrollIntoView();by('play').focus({preventScroll:true})};
+
+ function state(){
+  return {thorax:lead,t08:t,scale:by('fixed').checked?'fixed':'fit',yaw08:yaw,tilt08:pitch,map08:mode,zoom08:Math.round(zoom*100),opacity08:by('opacity').value,atlas08:Number(by('atlas').checked),contours08:Number(by('lines').checked),fixed08:Number(by('constant').checked),labels08:Number(by('pins').checked)}
+ }
+ function restore(){
+  stopBeat()
+  t=bounded('t08',0,700,202);by('fixed').checked=single('scale')==='fixed';
+  mode=allowed('map08',['fusion','skin','inside'],'fusion');zoom=bounded('zoom08',70,210,100)/100
+  by('opacity').value=bounded('opacity08',0,100,50)
+  by('pins').checked=single('labels08')!=='0';by('atlas').checked=single('atlas08')!=='0'
+  by('lines').checked=single('contours08')!=='0';by('constant').checked=single('fixed08')==='1'
+  choose(allowed('thorax',leads,'II'));spin(bounded('yaw08',0,359,0),bounded('tilt08',-85,85))
+ }
+ reader08={choose,state}
+ document.addEventListener('m10play',stopBeat)
+ window.addEventListener('hashchange',()=>{
+  restoring=true
+  if(['thorax','t08','scale','yaw08','tilt08','map08','zoom08','opacity08','atlas08','contours08','fixed08','labels08'].some(k=>single(k)!==null))restore()
+  queueMicrotask(()=>{restoring=false;storeState()})
+ })
+ window.addEventListener('load',()=>{boot=false;storeState()})
+ get('saveBeat').onclick=()=>clip(sharePath(localLink(homeState(),'model10')),get('beatMsg'))
+ for(let b of allNodes('.assets [data-do]'))b.addEventListener('click',()=>{stopBeat();save()},true)
+ document.querySelector('.equivalent').addEventListener('click',()=>{stopBeat();save()},true)
+ const enter=get('project'),full=get('screenToggle'),exit=get('leaveProject'),toggle=get('answerToggle')
+ const home=panel.parentNode, after=panel.nextSibling
  let disabled=[],scrollY=0
- const updateFull=()=>{
-  const active=fullNow()
-  full.textContent=active?'Exit full screen':'Full screen'
-  full.setAttribute('aria-pressed',String(active))
-  if(projecting())presentation.scrollTop=0
+ function reveal(on){
+  by('equation').hidden=by('terms').hidden=by('polarity').hidden=!on
+  by('operands').hidden=by('predictLead').hidden=on
+  panel.classList.toggle('blind',!on)
+  toggle.textContent=on?'Hide calculation':'Show calculation';toggle.setAttribute('aria-expanded',String(on))
+  drawPins();draw()
  }
- const choose=(button)=>{
-  selectTrace(button.value)
-  if(matchMedia('(max-width:760px)').matches){
-   get('channel').focus({preventScroll:true})
-   get('channel').scrollIntoView({block:'start'})
-  }
+ function fullState(){
+  const b=document.fullscreenElement===projection
+  full.textContent=b?'Exit full screen':'Full screen';full.setAttribute('aria-pressed',String(b))
+  if(projecting())projection.scrollTop=0
  }
- for(const key of Object.keys(poles)){
-  const b=document.createElement('button')
-  b.type='button';b.value=key;b.textContent=key
-  b.setAttribute('aria-label','Lead '+key)
-  b.onclick=()=>choose(b)
+ for(const k of leads){
+  const b=document.createElement('button');b.value=b.textContent=k;b.setAttribute('aria-label','Lead '+k)
+  b.onclick=()=>{stopBeat();choose(k)}
   b.onkeydown=e=>{
-   if(e.altKey||e.ctrlKey||e.metaKey)return
-   const i=leadButtons.indexOf(b),n=leadButtons.length
-   const step=matchMedia('(max-width:540px)').matches?4:matchMedia('(max-width:900px)').matches?6:12
-   const diff={ArrowLeft:-1,ArrowRight:1,ArrowDown:step===12?1:step,ArrowUp:step===12?-1:-step,Home:-i,End:n-i-1}[e.key]
-   if(diff===undefined)return
-   e.preventDefault()
-   const dest=leadButtons[(i+diff+n)%n]
-   dest.focus()
-   if(!matchMedia('(max-width:760px)').matches)selectTrace(dest.value)
+   const step=matchMedia('(max-width:540px)').matches?4:matchMedia('(max-width:900px)').matches?6:1
+   const i=projectKeys.indexOf(b),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-step,ArrowDown:step,Home:-i,End:11-i}[e.key]
+   if(d===undefined)return
+   e.preventDefault();const n=projectKeys[(i+d+12)%12];n.focus();n.click()
   }
-  leadButtons.push(b)
-  get('projectControls').append(b)
+  projectKeys.push(b);get('projectControls').append(b)
  }
  enter.hidden=false
  enter.onclick=()=>{
-  if(projecting()||document.body.classList.contains('maxOn'))return
-  scrollY=window.scrollY
-  if(get('play').getAttribute('aria-label')==='Pause')get('play').click()
-  disabled=Array.from(document.body.children).filter(el=>el!==presentation&&!el.inert)
+  stopBeat();pauseTen();scrollY=window.scrollY
+  disabled=Array.from(document.body.children).filter(el=>el!==projection&&!el.inert)
   disabled.forEach(el=>el.inert=true)
-  presentation.hidden=false
-  document.documentElement.classList.add('presentFigure')
-  stage.prepend(panel)
-  selectTrace(chosen())
-  updateFull()
-  presentation.scrollTop=0
-  get('answerToggle').focus({preventScroll:true})
+  projection.hidden=false;document.documentElement.classList.add('presentFigure')
+  get('projectDisplay').prepend(panel);choose(lead);fullState()
+  toggle.focus({preventScroll:true})
  }
  function end(){
   if(!projecting())return
-  if(fullNow())document.exitFullscreen().catch(()=>{})
-  presentation.hidden=true
-  setAnswer(true)
-  home.insertBefore(panel,after)
+  stopBeat();projection.hidden=true;home.insertBefore(panel,after)
   document.documentElement.classList.remove('presentFigure')
-  disabled.forEach(el=>el.inert=false)
-  selectTrace(chosen())
-  enter.focus({preventScroll:true})
-  window.scrollTo(0,scrollY)
+  disabled.forEach(el=>el.inert=false);reveal(true)
+  enter.focus({preventScroll:true});window.scrollTo(0,scrollY)
  }
- leave.onclick=async()=>{
-  if(fullNow()){
-   try{await document.exitFullscreen()}
-   catch{if(fullNow()){get('projectMessage').textContent='Exit full screen with Escape, then close the presentation.';return}}
-  }
-  end()
- }
- get('answerToggle').onclick=()=>{
-  setAnswer(get('equation').hidden)
-  selectTrace(chosen())
-  revealReading()
- }
- if(document.fullscreenEnabled&&presentation.requestFullscreen){
+ exit.onclick=async()=>{if(document.fullscreenElement===projection)await document.exitFullscreen().catch(()=>{});end()}
+ toggle.onclick=()=>{stopBeat();reveal(by('equation').hidden)}
+ if(document.fullscreenEnabled&&projection.requestFullscreen){
   full.hidden=false
   full.onclick=async()=>{
-   try{
-    if(fullNow())await document.exitFullscreen()
-    else await presentation.requestFullscreen()
-   }catch{full.hidden=true;leave.focus();get('projectMessage').textContent='Full screen is unavailable. Presentation mode remains active.'}
+   try{if(document.fullscreenElement===projection)await document.exitFullscreen();else await projection.requestFullscreen()}
+   catch{full.hidden=true;exit.focus();get('projectMessage').textContent='Full screen is unavailable. Presentation mode remains active.'}
   }
-  document.addEventListener('fullscreenchange',updateFull)
  }
- presentation.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
-   if(!e.defaultPrevented&&!fullNow()){e.preventDefault();end()}
-   return
-  }
+ document.addEventListener('fullscreenchange',fullState)
+ projection.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();end()}
   if(e.key!=='Tab')return
-  const first=get('answerToggle'),last=leadButtons.at(-1)
-  if(e.shiftKey&&e.target===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&e.target===last){e.preventDefault();first.focus()}
+  const buttons=allNodes('button,input,select,[tabindex="0"]',projection).filter(b=>b.getClientRects().length&&!b.disabled)
+  if(e.shiftKey&&e.target===buttons[0]){e.preventDefault();buttons.at(-1).focus()}
+  if(!e.shiftKey&&e.target===buttons.at(-1)){e.preventDefault();buttons[0].focus()}
+ })
+ window.addEventListener('pagehide',()=>{stopBeat();end()})
+ new ResizeObserver(()=>{spin(yaw,pitch);draw()}).observe(by('stage'))
+ new ResizeObserver(draw).observe(by('chart'))
+ small.addEventListener('change',()=>{collapse(false);draw()})
+ document.fonts.ready.then(()=>{spin(yaw,pitch);draw()})
+ const paper=document.createElement('div')
+ paper.className='mapsOnPaper'
+ panel.append(paper)
+ const composite=document.createElement('canvas')
+ composite.id='m8-printMap';composite.setAttribute('aria-hidden','true');scene.append(composite)
+ window.addEventListener('beforeprint',()=>{
+  drag=null;stopBeat();pauseTen();draw();refreshSurface()
+  if(engine){
+   composite.width=surface.width;composite.height=surface.height
+   const c=composite.getContext('2d')
+   c.fillStyle='#191919';c.fillRect(0,0,composite.width,composite.height)
+   c.drawImage(surface,0,0);c.drawImage(label,0,0,composite.width,composite.height)
+  }
+  const blind=by('equation').hidden
+  const layer={fusion:"Integrated view",inside:"Organs",skin:"Skin"}[mode]
+  const header='<p><b>Simulated sinus rhythm at '+t+' ms.</b> '+(frame?layer+'. '+(mode==='fusion'?'Skin opacity '+by('opacity').value+'%. ':'')+(mode==='inside'?'':'Skin range '+(by('constant').checked?'fixed':'automatic')+'. '):'')+'The ECG uses the default electrode sites in module 08.</p>'
+  paper.innerHTML=header+(blind?'':'<h3>Lead voltages at '+t+' ms (mV)</h3><div class="paperValues">'+tab.map(v=>'<span><b>'+v.k+'</b>'+formatSignal(data[v.k][t])+'</span>').join('')+'</div>')+'<p>Fixed anatomy. Shading and transparency affect integrated views. Bones and great vessels are landmarks. The calculation excludes both.</p><p>MULE-M 1.8.0, revision 10e2f5a. KCL 01 adapted from Qian and Bishop, 2022 (CC BY 4.0). DOI 10.5281/zenodo.7253863. For teaching and research only.</p>'
  })
 
- window.addEventListener('pagehide',end)
-}
-preparePresentation()
 
-function revealReading(){
- if(matchMedia('(max-width:760px)').matches)get('channel').scrollIntoView({block:'start'})
-}
+ window.addEventListener('afterprint',()=>{draw();spin(yaw,pitch)})
+ restore();loadModel()
+})()
 
-function drawThorax(key,plus,minus){
- let desc='Anterior torso at 202 ms. '+plus+' is positive. Reference electrodes: '+minus.join(', ')+'.'
- let frame='<svg viewBox="214 0 699 764" xmlns="http://www.w3.org/2000/svg" aria-label="'+desc+'" role="img"><image x="0" y="0" width="1118" height="764" href="kcl08.png"/>'
- for(let [n,[x,y]] of Object.entries(coordinates)){
- const hi=plus===n,ref=minus.includes(n),c=hi?'#0040bd':ref?'#006760':'#07182c'
- frame+='<g transform="translate('+x+' '+y+')"><circle r="30" fill="'+c+'" stroke="white" stroke-width="'+(hi||ref?5:2)+'"/><text y="10" fill="white" text-anchor="middle" font-family="Arial" font-size="29" font-weight="bold">'+n+'</text>'
- if(hi||ref){
- let dy=n==='C3'? -46:(n==='C1'||n==='C2'?-48:47)
- frame+='<rect x="-21" y="'+(dy-20)+'" width="42" height="40" fill="white"/><text text-anchor="middle" y="'+(dy+13)+'" font-size="44" font-weight="bold" fill="'+c+'">'+(hi?'+':'−')+'</text>'
- }
- frame+='</g>'
- }
- get('scene').innerHTML=frame+'</svg>'
-}
-function selectTrace(key){
- if(!Object.hasOwn(poles,key))return
- get('channel').value=key
- syncPresentation(key)
- const [p,...m]=poles[key],a=torso[key],n=a[202],r=m.reduce((s,j)=>s+torso[j][202],0)/m.length
- const ref=m.length===1?m[0]:m.length===2?'('+m.join(' + ')+') / 2':'WCT'
- drawThorax(key,p,m)
- get('formula08').textContent=key+' = '+p+' − '+ref+' = '+signed(n)+' mV'
- get('operands').textContent=[p,...m].map(j=>j+' '+signed(torso[j][202],4)).join('    ')+(m.length>1?'    '+(m.length===2?'Mean':'WCT')+' '+signed(r,4):'')+' mV'
- let note=m.length===1?'The positive electrode is on the '+names[p]+'. The reference is the '+names[m[0]]+'.':m.length===2?'The '+names[p]+' potential is measured relative to the mean of the other two limb potentials.':'The reference is the Wilson central terminal (WCT), the mean of RA, LA, and LL. '+p+' is the chest electrode.'
- get('meaning08').textContent=note+(key==='II'?' Which electrode do leads II and III share?':key==='III'?' Lead II shares LL but uses RA as its reference.':'')
- for(let b of mini)b.setAttribute('aria-pressed',String(b.dataset.channel===key))
- const fixed=get('fixedScale').checked
- const limit=fixed?3:Math.ceil(Math.max(...a.map(Math.abs))*10)/10
- const scaleText=(fixed?'Fixed range for all leads':'Range fitted to '+key)+' (±'+num(limit,1)+' mV)'
- get('gain').textContent=scaleText
- let svg=curve({a,range:limit,pos:202,wide:renderLead(),name:'Lead '+key+' at 202 ms'+(get('equation').hidden?'':', '+signed(n)+' mV')+'. Simulation. '+scaleText})
- get('large').innerHTML=svg
- setFigure({id:'MULE-M-F1-'+key,title:'Figure 1. Simulated lead '+key,origin:'Simulation. MULE-M module 08, KCL 01, Qian and Bishop (CC BY 4.0), adapted by MULE-M.',desc:'Sinus rhythm with lungs, 1 ms sampling. '+get('formula08').textContent+' at 202 ms. '+note+' '+scaleText+'. Values are rounded for display.',svg,link:()=>localLink(homeState(),'thorax'),data:[['Time (ms)',...[p,...m].map(j=>j+' (mV)'), 'Reference (mV)',key+' (mV)'],...a.map((v,i)=>[i,...[p,...m].map(j=>torso[j][i]),m.reduce((s,j)=>s+torso[j][i],0)/m.length,v])]})
- storeState()
-}
-for(let b of mini){
- let k=b.dataset.channel,t=torso[k],x=202*200/700
- let y=v=>54-v*18
- b.innerHTML='<span><b>'+k+'</b>'+signed(t[202])+' mV</span><svg aria-hidden="true" viewBox="0 0 200 108"><path stroke="#d3e2f0" stroke-width="1" d="'+Array.from({length:8},(_,i)=>'M'+i*200/7+' 0v108').join(' ')+Array.from({length:7},(_,i)=>'M0 '+i*18+'h200').join(' ')+'"/><path stroke="#5f748d" d="M0 54h200"/><polyline fill="none" stroke="#0040bd" stroke-width="1.7" vector-effect="non-scaling-stroke" points="'+t.map((v,i)=>(i*200/700).toFixed(2)+','+y(v).toFixed(3)).join(' ')+'"/><path stroke="#b43900" stroke-width="1.7" d="M'+x+' 0v108"/><circle cx="'+x+'" cy="'+y(t[202])+'" r="4.8" fill="#b43900" stroke="white"/></svg>'
- b.onclick=()=>{selectTrace(k);if(matchMedia('(max-width:1180px)').matches){get('channel').focus({preventScroll:true});get('channel').scrollIntoView({block:'start'})}}
-}
-get('fixedScale').checked=single('scale')==='fixed'
-get('fixedScale').onchange=()=>selectTrace(chosen())
-for(const [i,button] of mini.entries())button.addEventListener('keydown',e=>{
- const n=matchMedia('(max-width:760px)').matches?2:4
- const delta={ArrowRight:1,ArrowLeft:-1,ArrowDown:n,ArrowUp:-n,Home:-i,End:mini.length-1-i}[e.key]
- if(delta===undefined||e.metaKey||e.altKey||e.ctrlKey)return
- e.preventDefault()
- let target=mini[(i+delta+mini.length)%mini.length]
- target.focus()
- if(!matchMedia('(max-width:1180px)').matches)selectTrace(target.dataset.channel)
-})
-get('channel').onchange=()=>{selectTrace(chosen());revealReading()}
-get('allLeads').onclick=()=>{let open=get('leads08').classList.toggle('open');get('allLeads').textContent=open?'Hide lead overview':'Show all 12 leads';get('allLeads').setAttribute('aria-expanded',open)}
-selectTrace(allowed('thorax',Object.keys(poles),'II'))
-let resizeFrame
-function scaleToViewport(){
- cancelAnimationFrame(resizeFrame)
- resizeFrame=requestAnimationFrame(()=>{
-  const signal=get('large').querySelector('svg')
-  const width=Math.min(1180,Math.max(272,renderLead()))
-  if(signal&&Number(signal.getAttribute('width'))!==width)selectTrace(chosen())
- })
-}
-window.addEventListener('resize',scaleToViewport)
-document.addEventListener('fullscreenchange',scaleToViewport)
-document.querySelector('[data-do="enlarge"]').addEventListener('click',scaleToViewport)
-document.fonts.ready.then(scaleToViewport)
-get('saveBeat').onclick=()=>clip(sharePath(localLink(homeState(),'model10')),get('beatMsg'))
-window.addEventListener('load',()=>{boot=false;storeState()})

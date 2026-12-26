@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id);
-if(el('query')){
+if(el('query')&&el('searchGH')){
  const qa=[...document.querySelectorAll('.faq')];
  const target=el('searchGH').href;
  function filter(){
@@ -39,10 +39,27 @@ const actions={
  request:['For reuse of original code outside the license, request prior written permission. This includes independent hosting.','I request prior written permission to [modify, host, redistribute, integrate, or use commercially] the following original MULE-M material: [components]. Scope: [access, territory, duration, audience, charges, and distribution]. Please specify the conditions in writing.'],
  web:['The application license applies to the materials distributed with the software. Identify the website text or activity you wish to reuse.','Please clarify the terms for [web page, exercise, or other material] at [public URL]. I intend to [use, audience, distribution, and funding]. Please confirm whether permission is needed.']
 };
+function publicReference(){
+ const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
+ const cite=el('intent').value;
+ let reference='Web page: '+canonical+'\nScientific website 1.1.0. Laboratory 1.8.0.';
+ const chooser=el('requestScope');
+ chooser.hidden=cite!=='paper'||!el('model10');
+ if(!chooser.hidden){
+  const module=el('requestedMaterial').value;
+  if(module==='10')return reference+'\nModule 10. KCL 01 cardiac mesh and simulated ECG, 3 mm mesh. Source model by Qian and Bishop, CC BY 4.0, adapted by MULE-M.\nhttps://mule-m.org/#model10';
+  if(module==='08')return reference+'\nModule 08. KCL 01 heart, torso and simulated ECG. Whole Torso Computational Models by Qian and Bishop, CC BY 4.0, adapted by MULE-M. https://doi.org/10.5281/zenodo.7253863\nhttps://mule-m.org/#thorax';
+  return reference+'\nSource: [identify the figure or dataset and its license]';
+ }
+ if(cite==='paper' && typeof currentFigure!=='undefined' && currentFigure?.title && currentFigure?.origin){
+  reference+='\nFigure: '+currentFigure.title+'\nSource: '+currentFigure.origin;
+ }
+ return reference;
+}
 function intent(){
  const a=actions[el('intent').value];
  el('decision').textContent=a[0];
- el('letter').value='Dear Alejandro Bermejo,\n\n'+a[1]+'\n\nVersion or date: [specify]\nOrganization, if applicable: [name]\n\nSincerely,\n[Name]';
+ el('letter').value='Dear Alejandro Bermejo,\n\n'+a[1]+'\n\n'+publicReference()+'\nOrganization, if applicable: [name]\n\nSincerely,\n[Name]';
  el('draft').open=true;
  const subject='MULE-M: '+el('intent').selectedOptions[0].textContent;
  const body=el('letter').value.replace(/\r?\n/g,'\r\n');
@@ -52,9 +69,42 @@ function intent(){
 const composer=el('intent').closest('.composer');
 const draftStatus=composer.querySelector('[role=status]');
 const mailHelp=draftStatus.textContent;
+el('requestedMaterial').onchange=intent;
 el('intent').onchange=intent;intent();el('draft').open=false;
 composer.hidden=false;
-document.querySelectorAll('.copy').forEach(button=>button.onclick=async()=>{
+
+const inquiryPanel=el('inquiry'), prepare=el('prepareInquiry'), rights=el('requestRights');
+let opener=prepare;
+function setInquiry(show){
+ inquiryPanel.hidden=!show;
+ for(const control of [prepare,rights])control.setAttribute('aria-expanded',String(show));
+}
+function closeInquiry(){setInquiry(false);opener.focus()}
+function showInquiry(control,type){
+ if(!inquiryPanel.hidden&&control===opener){closeInquiry();return}
+ opener=control;
+ el('intent').value=type;intent();el('draft').open=control===rights;
+ setInquiry(true);el('intent').focus({preventScroll:true});inquiryPanel.scrollIntoView({block:'nearest'});
+}
+prepare.hidden=rights.hidden=false;
+prepare.onclick=()=>showInquiry(prepare,'confirm');
+rights.onclick=()=>showInquiry(rights,'request');
+el('closeInquiry').onclick=closeInquiry;
+inquiryPanel.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target!==el('intent')){e.preventDefault();closeInquiry()}});
+function showInquiryLink(){
+ const id=location.hash.slice(1).split('?')[0];
+ if(!id)return;
+ const target=el(id);
+ if(target && inquiryPanel.contains(target)){
+  setInquiry(true);
+  if(el('draft').contains(target))el('draft').open=true;
+  target.scrollIntoView({block:'nearest'});
+ }
+}
+window.addEventListener('hashchange',showInquiryLink);
+window.addEventListener('load',showInquiryLink);
+
+document.querySelectorAll('.copy[data-target="letter"],.copy[data-target="question"]').forEach(button=>button.onclick=async()=>{
  const field=el(button.dataset.target),status=button.closest('.tools').nextElementSibling;
  let ok=false;
  try{await navigator.clipboard.writeText(field.value);ok=true}catch{

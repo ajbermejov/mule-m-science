@@ -20,7 +20,7 @@
  }
  if(dummy||args.has('lang')||target!==page||parts[0]!==id||id==='transfer'){
  let clean=new URLSearchParams()
- for(let k of 'at digits w omit lead scale thorax ms rotate mesh view mode case present first last metric pair channel offset fraction'.split(' ')){
+ for(let k of 'at digits w omit lead scale thorax t08 yaw08 tilt08 map08 zoom08 opacity08 atlas08 contours08 fixed08 labels08 ms rotate mesh view mode case present first last metric pair channel offset fraction'.split(' ')){
  if(args.getAll(k).length===1&&/^[-a-zA-Z0-9_.]{1,24}$/.test(args.get(k)))clean.set(k,args.get(k))
  }
  for(const value of args.getAll('show')){
