@@ -6,11 +6,20 @@ function homeState(){
  const mode=document.querySelector('[data-angle][aria-pressed=true]')
  return {...reader08.state(),lead:get('lead').value,ms:get('instant').value,rotate:get('turn').value,mesh:get('wire').getAttribute('aria-pressed')==='true'?1:0,view:mode?.dataset.angle||1}
 }
+// Keep the landing URL shareable. Only omit the fragment for this exact starting view.
+const landingState=localLink({
+ thorax:'II',t08:202,scale:'fit',yaw08:0,tilt08:0,map08:'fusion',zoom08:100,opacity08:50,
+ atlas08:1,contours08:1,fixed08:0,labels08:1,lead:'V6',ms:229,rotate:0,mesh:0,view:1
+})
+const landingURL=new URL(location.href)
+landingURL.hash=''
+if(!/^\?v=[a-z0-9_-]{1,24}$/i.test(landingURL.search))landingURL.search=''
 let restoring=false;
 function storeState(){
  if(boot||restoring||!reader08)return
  let id=location.hash.slice(1).split('?')[0];if(!get(id))id=''
- remember(localLink(homeState(),id))
+ const link=localLink(homeState(),id)
+ remember(link===landingState?landingURL.href:link)
 }
 const saveReader=storeState;
 (()=>{
