@@ -87,7 +87,7 @@ second.onchange=()=>{get('intervalField').hidden=!second.checked;compute()}
 base.onchange=compute
 clock.oninput=read
 get('saveAP').onclick=()=>download('MULE-M-01-'+trace.model+'.csv',E.csv(trace),'text/csv')
-get('saveAPFig').onclick=()=>ap.save('MULE-M-01-'+trace.model+'.svg','MULE-M 1.8.1 · '+name()+' · blue'+(base.checked?', orange dashed default':'')+' · '+fields.filter(f=>second.checked||f.key!=='interval').map(f=>f.symbol+' '+trace.params[f.key]+' '+f.unit).join(' · ')+' · S₁ at 40 ms')
+get('saveAPFig').onclick=()=>ap.save('MULE-M-01-'+trace.model+'.svg','MULE-M 1.8.2 · '+name()+' · blue'+(base.checked?', orange dashed default':'')+' · '+fields.filter(f=>second.checked||f.key!=='interval').map(f=>f.symbol+' '+trace.params[f.key]+' '+f.unit).join(' · ')+' · S₁ at 40 ms')
 get('linkAP').onclick=()=>clip(sharePath(urls()),get('msgAP'))
 async function show(restore){
  const profile=location.hash.split('?')[0]==='#profiles'

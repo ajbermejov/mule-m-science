@@ -54,7 +54,7 @@
 .wb .hint,.wb .notice,.wb .note,.wb .knobHead span{font-size:.93rem;line-height:1.43;color:var(--muted)}
 .wb .hint{margin:10px 0}
 .wb .knobs{padding:16px clamp(15px,1.7vw,27px);background:var(--mist)}
-.wb .picker,.wb .profilePair label,.wb .place label{font-size:.96rem;font-weight:590;display:grid;gap:5px}
+.wb .picker,.wb .profileSettings>label,.wb .profileVisibility,.wb .place label{font-size:.96rem;font-weight:590;display:grid;gap:5px}
 .wb .picker{margin-bottom:5px}
 .wb .knob{padding:8px 0 0}
 .wb .knob>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:.96rem;font-weight:510}
@@ -71,12 +71,134 @@
 .wb .fold p{max-width:83ch;margin:0 0 1em}
 .wb .notice{border-top:1px solid var(--rule);padding:14px 0}
 .wb #calcError{color:#8e2d00;background:#fff2e4;padding:11px 16px;margin-top:12px;border-left:4px solid #bd4800}
-.wb .profilePair,.wb .twotables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.wb .profilePair{grid-template-columns:minmax(75px,.58fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
-.wb .profileGraphs{display:grid;min-width:0;gap:14px;grid-template-columns:minmax(0,1fr)}
-.wb .profileChecks{margin:10px 0}
-.wb #profBaseBox{margin-top:10px}
-.wb #profCellPlot{height:226px}
+.wb .twotables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wb .profileSettings,.wb .profileInterval,.wb .profileNotes{display:grid;align-items:start;gap:12px}
+.wb .profileSettings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wb .profileSettings>label,.wb .profileVisibility{min-width:0;align-content:start}
+.wb .profileVisibility .inline{font-weight:420}
+.wb .profileInterval{align-items:center;margin-top:12px;border-top:1px solid #b9cad9;padding-top:9px}
+.wb .profileInterval h2{font-size:1.04rem;letter-spacing:-.01em}
+.wb .profileNotes{grid-template-columns:auto 1fr}
+.wb .profileNotes .hint,.wb #profDelta{margin:0}
+.wb .profileSettings select{padding-inline:7px}
+.wb #profileView .lineKey i.dot{border-top-style:dotted}
+@media screen{
+ .wb #profileView{--lane:clamp(20px,2.4vw,36px)}
+ .wb #profileView .wbtitle{padding:clamp(10px,1.55vh,20px) 0}
+ .wb #profileView h1{font-size:clamp(1.55rem,2vw,2rem)}
+ .wb #profileView .wbtitle p{margin:3px 0 0;font-size:1rem}
+ .wb .profileGraphs,.wb .profileReadings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--lane)}
+ .wb .profileGraphs .trace{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-items:center}
+ .wb .profileGraphs .chartHead{margin:8px 0 0;gap:2px 8px;min-height:30px}
+ .wb .profileGraphs .legend{margin:2px 0 3px;gap:3px clamp(10px,1.35vw,22px);font-variant-numeric:tabular-nums}
+ .wb .profileGraphs .wave{height:clamp(207px,31vh,358px)}
+ .wb .profileReadings{margin:8px 0 14px;align-items:center;border-top:1px solid var(--rule);padding-top:10px}
+ .wb #profHint{margin:0}
+ .wb #profileView .scrub{grid-template-columns:auto minmax(0,1fr) 4.5rem;min-height:36px;gap:10px}
+ .wb #profMetrics{margin:0;padding:0;border:0}
+ .wb #profMetrics>div{padding-inline:clamp(7px,1vw,15px) 2px}
+ .wb #profMetrics>div:first-child{padding-left:0}
+ .wb #profMetrics strong{font-size:clamp(1.04rem,1.35vw,1.3rem);margin-top:3px}
+ .wb #profileView .knobs{padding:13px clamp(12px,1.5vw,24px);border-top-width:2px}
+ .wb .profileSettings{grid-template-columns:minmax(6rem,.6fr) minmax(11.5rem,1.1fr) minmax(10rem,1fr) minmax(14rem,1.3fr) auto;gap:clamp(10px,1.2vw,20px)}
+ .wb .profileSettings:has(#profBaseBox:not([hidden])){grid-template-columns:minmax(5rem,.6fr) minmax(11.5rem,1fr) minmax(9rem,1fr) repeat(2,minmax(14rem,1.35fr)) auto}
+ .wb .profileInterval{grid-template-columns:auto repeat(2,minmax(0,1fr)) auto;gap:var(--lane)}
+ .wb #profDelta{font:400 .9rem var(--mono);color:#023891}
+ .wb .profileNotes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:5px}
+ .wb #profileView .saveBar{margin:13px 0 0;padding:0;border:0}
+}
+@media screen and (max-width:1220px){
+ .wb .profileSettings:has(#profBaseBox:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wb .profileInterval{gap:15px}
+ .wb .profileGraphs .legend{column-gap:12px}
+ .wb .profileGraphs .lineKey{gap:6px}
+ .wb .profileGraphs .lineKey i{width:21px}
+}
+@media screen and (max-width:1050px){
+ .wb .profileSettings{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wb .profileInterval{grid-template-columns:1fr 1fr;gap:4px 22px}
+ .wb .profileInterval .scrub{grid-row:2}
+ .wb #profDelta{text-align:right}
+ .wb .profileGraphs .legend{font-size:.89rem}
+ .wb .profileGraphs .wave{height:clamp(202px,27vh,262px)}
+}
+@media screen and (max-width:870px){
+ .wb #profileView .wbtitle{gap:5px 10px}
+ .wb .profileGraphs,.wb .profileReadings{grid-template-columns:minmax(0,1fr);row-gap:12px}
+ .wb .profileGraphs .trace{display:block;grid-row:auto}
+ .wb .profileGraphs .wave{height:clamp(175px,23vh,251px)}
+ .wb .profileGraphs .chartHead{margin-top:5px}
+ .wb .profileGraphs .chartHead h2{font-size:1.08rem}
+ .wb .profileGraphs .legend{margin:0;min-height:25px}
+ .wb #profileView .wbtitle p{font-size:.92rem}
+ .wb #profileView h1{font-size:1.42rem}
+ .wb #profVm{font-size:.86rem}
+ .wb .profileSettings,.wb .profileSettings:has(#profBaseBox:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wb .profileVisibility{grid-column:1/-1}
+ .wb .profileReadings{margin-top:4px;padding-top:3px}
+}
+@media screen and (max-width:620px){
+ .wb .profileInterval{grid-template-columns:minmax(0,1fr)}
+ .wb .profileInterval .scrub{grid-row:auto}
+ .wb #profDelta{text-align:left}
+ .wb .profileSettings,.wb .profileSettings:has(#profBaseBox:not([hidden])){grid-template-columns:minmax(0,.63fr) minmax(0,1fr)}
+ .wb .profileSettings>label:nth-child(n+3){grid-column:1/-1}
+ .wb .profileGraphs .lineKey{gap:4px}
+ .wb .profileGraphs .lineKey i{width:17px}
+ .wb .profileGraphs .legend{column-gap:10px;font-size:.86rem}
+ .wb .profileGraphs .wave{height:clamp(171px,21vh,215px)}
+}
+@media screen and (max-width:430px) and (max-height:770px){
+ .wb #profileView .wbtitle p{display:none}
+ .wb #profileView .wbtitle{padding-block:6px}
+ .wb .profileGraphs{row-gap:7px}
+}
+@media screen and (max-width:375px){
+ .wb .profileSettings>label{grid-column:1/-1}
+ .wb #profileView h1{font-size:1.24rem}
+ .wb .profileGraphs .lineKey{gap:3px}
+ .wb .profileGraphs .lineKey i{width:12px}
+ .wb .profileGraphs .legend{column-gap:7px}
+ .wb .profileGraphs .wave{height:166px}
+}
+@media screen{
+ .wb #profilesReady{container:profiles / inline-size}
+ @container profiles (max-width:70rem){
+  .wb .profileSettings:has(#profBaseBox:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+ }
+ @container profiles (max-width:61rem){
+  .wb .profileSettings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wb .profileInterval{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+  .wb .profileInterval .scrub{grid-row:2}
+  .wb #profDelta{text-align:right}
+  .wb #profMetrics{grid-template-columns:1fr 1fr}
+  .wb #profMetrics>div:nth-child(3){border:0;padding:0}
+ }
+ @container profiles (max-width:48rem){
+  .wb .profileSettings,.wb .profileSettings:has(#profBaseBox:not([hidden])){grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+  .wb .profileReadings{grid-template-columns:minmax(0,1fr);row-gap:12px}
+ }
+ @container profiles (max-width:36rem){
+  .wb .profileInterval{grid-template-columns:minmax(0,1fr)}
+  .wb .profileInterval .scrub{grid-row:auto}
+  .wb #profDelta{text-align:left}
+ }
+ @container profiles (max-width:19rem){
+  .wb #profileView .scrub{grid-template-columns:auto 1fr}
+  .wb #profileView .scrub input{grid-column:1/-1;grid-row:2}
+  .wb #profMetrics{grid-template-columns:minmax(0,1fr)}
+  .wb #profMetrics>div{border:0;padding-left:0}
+ }
+}
+@media print{
+ .wb .profileInterval{grid-template-columns:1fr 1fr;gap:4pt 12pt}
+ .wb .profileInterval .scrub{grid-row:2}
+ .wb .profileNotes{display:block}
+ .wb .profileSettings{gap:5pt}
+ .wb .profileSettings select{font-size:10pt;padding-inline:0}
+ .wb #profileView .profileReadings{break-inside:avoid}
+}
+.wb .profileChecks{min-height:39px;gap:6px 15px}
 .wb #profTable{margin-top:12px}
 .wb .scrolltable,.wb #apRows{overflow:auto;max-width:100%}
 .wb table{border-collapse:collapse;width:100%;font-size:.94rem;margin-bottom:13px;white-space:nowrap}
@@ -107,14 +229,10 @@
  .wb .layout08{grid-template-columns:minmax(0,.85fr) minmax(435px,1fr)}
  .wb .metrics:not(#leadMetrics){grid-template-columns:1fr 1fr}
  .wb .metrics:not(#leadMetrics)>div:nth-child(3){border:0;padding:0}
- .wb .profilePair{grid-template-columns:1fr}
 }
 @media(max-width:870px){
  .wb .layout01,.wb .layout08,.wb .twotables{grid-template-columns:minmax(0,1fr);gap:18px}
- .wb .profileGraphs{display:contents}
- .wb .profileGraphs .trace:nth-child(2){grid-row:3}
  .wb .labnav{gap:0 15px}
- .wb .profilePair{grid-template-columns:1fr 1.45fr}
  .wb .mapStage canvas#torso08{max-width:min(100%,48vh)}
  .wb .mapTools{justify-content:center}
  .wb .knobs{padding:16px 21px}
@@ -145,7 +263,6 @@
  .wb .chartHead{gap:5px 10px}
 }
 @media(max-width:430px){
- .wb .profilePair{grid-template-columns:minmax(0,1fr)}
  .wb #leadMetrics strong small{display:block}
  .wb .knob label span{display:none}
 }
@@ -162,12 +279,11 @@
  .wb #profileView .wbtitle{padding:4pt 0 8pt}
  .wb #profileView .chartHead{margin-top:6pt}
  .wb #profileView .legend{min-height:0;margin:3pt 0 1pt}
- .wb #profileView .wave{height:142pt}
+ .wb #profileView .wave,.wb #profileView .wave svg{height:auto;max-height:174pt}
  .wb #profileView .scrub{min-height:21pt}
  .wb #profileView .metrics{padding:6pt 0;margin-top:3pt}
  .wb #profileView .hint{margin:5pt 0}
  .wb #profileView .knobs{break-before:page;padding-block:6pt}
- .wb #profileView .knobHead{margin-top:5pt;padding-top:5pt}
  .wb #profilesReady>.chartHead{break-after:avoid}
  .wb #profTable{margin-top:5pt;overflow:visible;break-inside:avoid}
  .wb #profTable :is(th,td){padding-block:4pt}

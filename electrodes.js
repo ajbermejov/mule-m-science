@@ -155,7 +155,7 @@
  lead.onchange=()=>{chart();persist()}
  layer.onchange=()=>{WB.error('');paint()}
  get('link08').onclick=()=>clip(sharePath(url()),get('msg08'))
- get('fig08').onclick=()=>graph.save('MULE-M-08-'+lead.value+'.svg','MULE-M 1.8.1 · KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0 · doi:10.5281/zenodo.7253863 · Lead '+lead.value+' · Blue current, dashed orange standard where distinct · '+E.sites.map(k=>k+' '+positions()[k]).join(' · '))
+ get('fig08').onclick=()=>graph.save('MULE-M-08-'+lead.value+'.svg','MULE-M 1.8.2 · KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0 · doi:10.5281/zenodo.7253863 · Lead '+lead.value+' · Blue current, dashed orange standard where distinct · '+E.sites.map(k=>k+' '+positions()[k]).join(' · '))
  get('nodes08').onclick=()=>download('MULE-M-08-sites.csv',linesCSV([['electrode','node','standard_node','x_mm','y_mm','z_mm'],...coordinates()]),'text/csv')
  get('export08').onclick=()=>{
   const ids=E.positions(changed)

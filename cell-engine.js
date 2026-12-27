@@ -1,4 +1,4 @@
-// MULE-M 1.8.1, module 01. Isolated cell only. See LICENSE and mule/LICENCIAS.txt
+// MULE-M 1.8.2, module 01. Isolated cell only. See LICENSE and mule/LICENCIAS.txt
 // in the original distribution. Time in ms. BR voltage in mV. MS voltage is dimensionless.
 ;(function (root) {
   'use strict'

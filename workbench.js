@@ -12,7 +12,7 @@ function value(k,min,max,fallback,step=1){
  return s!==null&&/^-?\d{1,6}(?:\.\d{1,10})?$/.test(s)&&n>=min&&n<=max&&Math.abs((n-min)/step-Math.round((n-min)/step))<1e-7?n:fallback
 }
 function line(name,i=0,dash=false){
- return `<span class="lineKey" style="--trace:${colors[i]}"><i class="${dash?'dash':''}"></i>${safe(name)}</span>`
+ return `<span class="lineKey" style="--trace:${colors[i]}"><i class="${dash?(i===2?'dot':'dash'):''}"></i>${safe(name)}</span>`
 }
 function stat(label,val,unit='',accent=false){
  return `<div${accent?' class="markVal"':''}><span>${safe(label)}</span><strong>${safe(val)}${unit?' <small>'+safe(unit)+'</small>':''}</strong></div>`
@@ -50,7 +50,7 @@ function plot(id,onPoint){
   box={x0,x1,w,duration}
   const label=(x,y,text,anchor='middle',fill='#334e69')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}">${safe(text)}</text>`
   const grid=(x,y,xx,yy,col='#d8e2ec',t=1)=>`<path d="M${x} ${y}L${xx} ${yy}" fill="none" stroke="${col}" stroke-width="${t}"/>`
-  let svg=`<svg xmlns="http://www.w3.org/2000/svg" aria-label="${safe(title)}" role="img" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${safe(title)}</title><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="${font}">`
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" aria-label="${safe(title)}" role="img" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${host.closest('.profileGraphs')?'':'<title>'+safe(title)+'</title>'}<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="${font}">`
   if(interval)svg+=`<rect x="${X(interval[0])}" y="${y0}" width="${X(interval[1])-X(interval[0])}" height="${y1-y0}" fill="#e1f3ef"/>`
   const tickCount=Math.round((top-bottom)/step)
   for(let i=0;i<=tickCount;i++){

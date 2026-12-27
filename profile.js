@@ -78,7 +78,7 @@
   p('Clock').min=start();p('Clock').max=end()
   points.forEach(i=>{p('Show'+i).checked=s.visible[i];p('Show'+i).disabled=s.visible[i]&&visible().length===1})
   p('Heading').textContent='Lead '+s.lead
-  p('Hint').textContent=E.profiles[s.active].name+' profile · '+region()+'. Select a point to move the cursor.'
+  p('Hint').textContent=E.profiles[s.active].name+' profile · '+region()+'. Select a point on either plot.'
   p('Distribution').textContent=s.zone==='whole'?'Each curve uses one profile throughout both ventricles.':
    'Only '+num(100*E.mass[Number(s.zone)],2)+'% of ventricular volume varies between curves.'
   measure();drawECG();drawCells();cursor()
@@ -95,7 +95,7 @@
  function csv(){
   const data=[['Time (ms)','Profile','Inner','Middle','Outer',...E.leads.map(l=>l+' (µV)'),'Source','Method','KCL 01','ORd CellML']]
   for(const row of signals)for(let k=0;k<=300;k++)data.push([2*k,row.profile,...row.thirds,...row.lead_uV.map(v=>v[k]),
-   'MULE-M 1.8.1 · Module 01 · d98d21c',E.method,'Qian and Bishop · CC BY 4.0 · '+E.credits.kcl.doi,
+   'MULE-M '+E.version+' · Module 01 · 043102e',E.method,'Qian and Bishop · CC BY 4.0 · '+E.credits.kcl.doi,
    'O’Hara et al. · Steven Niederer · e65b98c · CC BY 3.0 · '+E.credits.ord.doi])
   download('MULE-M-01-profiles.csv',linesCSV(data),'text/csv')
  }
@@ -124,7 +124,7 @@
   get('resetProfiles').onclick=()=>{s=defaults();paint();commit()}
   p('Link').onclick=()=>clip(sharePath(url()),p('Msg'))
   p('CSV').onclick=csv
-  p('JSON').onclick=()=>download('MULE-M-1.8.1-ORd-ECG.json',
+  p('JSON').onclick=()=>download('MULE-M-'+E.version+'-ORd-ECG.json',
    JSON.stringify(E.session({...s,window_ms:[start(),end()]})),'application/json')
  }
  function open(restore){

@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.">
 <meta name="twitter:image" content="https://mule-m.org/mule-m-social-d6.jpg">
 <meta name="twitter:image:alt" content="MULE-M, Computational electrocardiology, Dr. Alejandro Bermejo. Blue and amber show the simulated voltage gradient on a ventricular mesh at 200 ms.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"@id":"https://mule-m.org/cell.html","url":"https://mule-m.org/cell.html","name":"Cardiac action potential and 12-lead ECG simulation | MULE-M","description":"Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.","inLanguage":"en-US","isPartOf":{"@id":"https://mule-m.org/#website","@type":"WebSite","url":"https://mule-m.org/","name":"MULE-M"},"author":{"@type":"Person","@id":"https://orcid.org/0000-0002-8407-487X","name":"Alejandro Jesús Bermejo Valdés"},"learningResourceType":"Interactive simulation","about":[{"@type":"Thing","name":"Cardiac action potentials"},{"@type":"Thing","name":"Ventricular repolarization"},{"@type":"Thing","name":"12-lead electrocardiography"}],"isBasedOn":{"@type":"SoftwareSourceCode","name":"MULE-M 1.8.1","version":"1.8.1","codeRepository":"https://github.com/ajbermejov/MULE-M","url":"https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1"},"citation":[{"@type":"CreativeWork","name":"Simulation of the Undiseased Human Cardiac Ventricular Action Potential: Model Formulation and Experimental Validation","url":"https://doi.org/10.1371/journal.pcbi.1002061"},{"@type":"CreativeWork","name":"Whole Torso Computational Models","url":"https://doi.org/10.5281/zenodo.7253863"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"@id":"https://mule-m.org/cell.html","url":"https://mule-m.org/cell.html","name":"Cardiac action potential and 12-lead ECG simulation | MULE-M","description":"Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.","inLanguage":"en-US","isPartOf":{"@id":"https://mule-m.org/#website","@type":"WebSite","url":"https://mule-m.org/","name":"MULE-M"},"author":{"@type":"Person","@id":"https://orcid.org/0000-0002-8407-487X","name":"Alejandro Jesús Bermejo Valdés"},"learningResourceType":"Interactive simulation","about":[{"@type":"Thing","name":"Cardiac action potentials"},{"@type":"Thing","name":"Ventricular repolarization"},{"@type":"Thing","name":"12-lead electrocardiography"}],"isBasedOn":{"@type":"SoftwareSourceCode","name":"MULE-M 1.8.2","version":"1.8.2","codeRepository":"https://github.com/ajbermejov/MULE-M","url":"https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.2"},"citation":[{"@type":"CreativeWork","name":"Simulation of the Undiseased Human Cardiac Ventricular Action Potential: Model Formulation and Experimental Validation","url":"https://doi.org/10.1371/journal.pcbi.1002061"},{"@type":"CreativeWork","name":"Whole Torso Computational Models","url":"https://doi.org/10.5281/zenodo.7253863"}]}</script>
 
 <link rel="canonical" href="https://mule-m.org/cell.html"><meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -53,50 +53,58 @@
  <p>The integration step is 0.01 ms. Samples are stored every 0.1 ms. The Beeler–Reuter model expresses voltage in mV. Mitchell–Schaeffer uses a dimensionless voltage. The first stimulus (S₁) begins at 40 ms.</p>
  <p>Peak voltage and capture refer to the response to S₁. Action potential duration at 90% repolarization (APD90) is measured from the maximum rate of rise in the first 50 ms after S₁ to the interpolated 90% repolarization point. A second stimulus (S₂) ends the measurement window. A dash indicates that APD90 could not be determined within that window.</p>
  <p>The reference trace uses the same model with its default parameters and a single stimulus. The CSV records the selected parameters and sampled state variables. The ventricular profiles in the ECG experiment are independent of these settings.</p>
- <p>Source · <a href="publications.html#materials-project">MULE-M 1.8.1</a>, module 01, revision d98d21c. <a href="laboratory.html#cardiac-cell">Cell models and ECG projection</a> · <a href="licenses.html">Terms and sources</a></p></details>
+ <p>Source · <a href="publications.html#materials-project">MULE-M 1.8.2</a>, module 01, revision 043102e. <a href="laboratory.html#cardiac-cell">Cell models and ECG projection</a> · <a href="licenses.html">Terms and sources</a></p></details>
 </section>
 <section id="profileView" hidden>
- <div class="wbtitle"><div><h1>Cell profiles and the 12-lead ECG</h1><p>The model projects three precomputed ventricular profiles onto the torso to compare T-wave amplitude and timing.</p></div><button class="quick" data-jump="profLead">Profile settings ↓</button><button id="resetProfiles" class="reset">Reset profiles</button></div>
+ <div class="wbtitle"><div><h1>Cell profiles and the 12-lead ECG</h1><p>The cursors move together. Cell time starts at stimulus onset.</p></div><button class="quick" data-jump="profLead">Profile settings ↓</button><button id="resetProfiles" class="reset">Reset profiles</button></div>
  <div id="profileWait" role="status">Preparing the ventricular profiles…</div>
- <div id="profilesReady" hidden><div class="layout01">
+ <div id="profilesReady" hidden>
  <div class="profileGraphs">
-  <section class="trace">
+  <section class="trace" aria-labelledby="profHeading">
    <div class="chartHead"><h2 id="profHeading">Lead V1</h2><label class="inline"><input type="checkbox" id="profZoom" checked>T wave only</label></div>
    <div class="legend" id="profLegend"></div>
    <div class="wave" id="profECG"></div>
-   <div class="scrub"><label for="profClock">Time</label><input id="profClock" type="range" min="180" max="560" step="2" value="340"><output for="profClock" id="profTime"></output></div>
-   <div class="metrics" id="profMetrics"></div>
-   <p class="hint" id="profHint"></p>
   </section>
-  <section class="trace">
-   <div class="chartHead"><h2>Action potentials</h2><span id="profVm"></span></div>
+  <section class="trace" aria-labelledby="profCellHeading">
+   <div class="chartHead"><h2 id="profCellHeading">Action potentials</h2><span id="profVm"></span></div>
    <div class="legend" id="profCellLegend"></div>
    <div class="wave" id="profCellPlot"></div>
-   <p class="hint">Cell time is measured from stimulus onset. The cursor aligns the activation of the selected cell profile with the earliest ventricular activation.</p>
   </section>
  </div>
+ <div class="profileReadings">
+  <div class="timeControl">
+   <div class="scrub"><label for="profClock">ECG time</label><input id="profClock" aria-describedby="profHint" type="range" min="180" max="560" step="2" value="340"><output for="profClock" id="profTime"></output></div>
+   <p class="hint" id="profHint"></p>
+  </div>
+  <div class="metrics" id="profMetrics"></div>
+ </div>
  <section class="knobs" aria-label="Profile settings">
-  <div class="profilePair">
+  <div class="profileSettings">
    <label>ECG lead<select id="profLead"></select></label>
    <label>Peak criterion<select id="profKind"><option value="abs">Largest |V|</option><option value="pos">Positive maximum</option><option value="neg">Negative minimum</option></select></label>
+   <label>Region<select id="profZone"><option value="whole">Both ventricles</option><option value="0">Inner third</option><option value="1">Middle third</option><option value="2">Outer third</option></select></label>
+   <label id="profBaseBox" hidden>Background profile<select id="profBase"></select></label>
+   <label>Active profile<select id="profActive"></select></label>
+   <div class="profileVisibility">
+    <span id="profVisible">Visible profiles</span>
+    <div class="profileChecks" role="group" aria-labelledby="profVisible">
+     <label class="inline"><input id="profShow0" type="checkbox" checked>Endo</label>
+     <label class="inline"><input id="profShow1" type="checkbox" checked>M</label>
+     <label class="inline"><input id="profShow2" type="checkbox" checked>Epi</label>
+    </div>
+   </div>
   </div>
-  <label class="picker" for="profZone">Region</label>
-  <select id="profZone"><option value="whole">Both ventricles</option><option value="0">Inner third</option><option value="1">Middle third</option><option value="2">Outer third</option></select>
-  <div id="profBaseBox" hidden><label class="picker" for="profBase">Background profile</label><select id="profBase"></select></div>
-  <p class="hint" id="profDistribution"></p>
-  <label class="picker" for="profActive">Active profile</label><select id="profActive"></select>
-  <div class="profileChecks" role="group" aria-label="Visible profiles">
-   <label class="inline"><input id="profShow0" type="checkbox" checked>Endo</label>
-   <label class="inline"><input id="profShow1" type="checkbox" checked>M</label>
-   <label class="inline"><input id="profShow2" type="checkbox" checked>Epi</label>
+  <div class="profileInterval">
+   <h2>T-wave cursors</h2>
+   <div class="scrub"><label for="profA">A</label><input id="profA" type="range" min="180" max="560" step="2" value="300"><output for="profA" id="profATime"></output></div>
+   <div class="scrub"><label for="profB">B</label><input id="profB" type="range" min="180" max="560" step="2" value="400"><output for="profB" id="profBTime"></output></div>
+   <p class="hint" id="profDelta"></p>
   </div>
-  <div class="knobHead"><h2>T-wave measurements</h2></div>
-  <div class="scrub"><label for="profA">A</label><input id="profA" type="range" min="180" max="560" step="2" value="300"><output for="profA" id="profATime"></output></div>
-  <div class="scrub"><label for="profB">B</label><input id="profB" type="range" min="180" max="560" step="2" value="400"><output for="profB" id="profBTime"></output></div>
-  <p class="hint" id="profDelta"></p>
-  <p class="hint">Shading marks the interval between cursors A and B. Peak and area measurements use the full 180–560 ms window.</p>
+  <div class="profileNotes">
+   <p class="hint" id="profDistribution"></p>
+   <p class="hint">Shading marks the interval from A to B. Peak and area measurements use the full 180–560 ms window.</p>
+  </div>
  </section>
-</div>
 <div class="saveBar"><button id="profCSV" class="primary">Download ECG (CSV)</button><button id="profJSON">Save session (JSON)</button><button id="profLink">Copy settings link</button><span class="note">Projected in this browser</span></div>
 <div class="copyMsg" id="profMsg" role="status"></div>
 <div class="chartHead"><h2 id="profTableTitle">Compare measurements</h2></div>
@@ -108,11 +116,12 @@
  <p>“Largest |V|” selects the first sample of maximum absolute voltage and retains its sign. A positive maximum or negative minimum must lie inside the window and be unique within 10⁻⁹ µV. “At edge” identifies an extremum at a window boundary.</p>
 </details>
 <details class="fold"><summary>ECG projection, source data, and limitations</summary>
+ <p>Cell time starts at stimulus onset. The cell cursor aligns activation of the selected profile with the earliest ventricular activation. The model projects each profile onto the torso to compare T-wave amplitude and timing.</p>
  <p>The three precomputed O’Hara–Rudy profiles represent the first beat without prior pacing. The simulation used a 0.02 ms integration step and stored samples every 0.1 ms. For these profiles, APD30, APD50, and APD90 are measured from the upward crossing of −30 mV. The isolated cell controls do not affect these profiles.</p>
  <p>At each of the 2,195 ventricular nodes in KCL 01, the model aligns this crossing with the prescribed activation time. It interpolates membrane voltage, subtracts the resting potential, and projects the voltage changes onto ten electrodes. The sampling interval for the twelve ECG leads is 2 ms. Geometry, activation times, and conductivities remain fixed. The model omits electrotonic feedback and rate adaptation.</p>
  <p>The three regions divide an approximate transmural coordinate into thirds. The M profile represents a functional hypothesis. Its inclusion does not establish a distinct anatomical layer.</p>
- <p>The CSV includes all twelve leads for each of the three profile assignments. To reopen a saved JSON session in the <a href="https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&amp;mode=cell" target="_blank" rel="noreferrer">laboratory comparison ↗</a>, choose Method and files, then Import.</p>
- <p><a href="publications.html#materials-project">MULE-M 1.8.1</a> · Module 01 · d98d21c. <a href="https://doi.org/10.1371/journal.pcbi.1002061">O’Hara, Virág, Varró, and Rudy (2011)</a>, CellML e65b98c by Steven Niederer, CC BY 3.0. <a href="https://doi.org/10.5281/zenodo.7253863">KCL 01 by Qian and Bishop</a>, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="education.html#cell-profiles">Action potentials and the T wave</a> · <a href="licenses.html">Terms and sources</a></p>
+ <p>The CSV includes all twelve leads for each of the three profile assignments. To reopen a saved JSON session in the <a href="https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&amp;mode=cell" target="_blank" rel="noreferrer">laboratory comparison ↗</a>, choose Method and files, then Import. Laboratory 1.8.2 also accepts comparison sessions saved in 1.8.1.</p>
+ <p><a href="publications.html#materials-project">MULE-M 1.8.2</a> · Module 01 · 043102e. <a href="https://doi.org/10.1371/journal.pcbi.1002061">O’Hara, Virág, Varró, and Rudy (2011)</a>, CellML e65b98c by Steven Niederer, CC BY 3.0. <a href="https://doi.org/10.5281/zenodo.7253863">KCL 01 by Qian and Bishop</a>, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="education.html#cell-profiles">Action potentials and the T wave</a> · <a href="licenses.html">Terms and sources</a></p>
 </details>
 </div>
 </section>
@@ -167,7 +176,7 @@
 </div>
 <div class="credits">
 <span>MULE-M has not been validated for clinical use.</span>
-<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1" rel="noopener noreferrer">Laboratory v1.8.1</a>
+<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.2" rel="noopener noreferrer">Laboratory v1.8.2</a>
 <a class="releaseHistory" href="updates.html#website">Website v1.1.0</a>
 <a href="#main">Back to top</a>
 </div></div>
