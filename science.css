@@ -593,7 +593,7 @@ footer textarea{color:var(--ink)}
 }
 @media(max-width:540px){
  #projectControls{grid-template-columns:repeat(4,1fr)}
- .projectActions button{font-size:.93rem;flex:1;padding:4px}
+ .projectActions button{font-size:.93rem;flex:1 0 min-content;padding:4px}
  #projection .readline label{gap:4px}
  #projection .time{font-size:.83em}
  #projection #channel{width:3.85em}
@@ -605,7 +605,7 @@ footer textarea{color:var(--ink)}
 
 @media(max-width:540px){
  #leaveProject span{display:none}
- #projection #leaveProject{flex:.65}
+ #projection #leaveProject{flex-grow:.65}
  #projection .projectActions button{overflow-wrap:normal}
  #projection .projectActions{flex-wrap:wrap}
 }

@@ -105,15 +105,22 @@
  #model10 .ten-lead select{appearance:none;min-height:0;padding:0;border:none}
 }
 @media screen{
- #model10 .ten-graph{margin-left:max(42px,2.4rem)}
+ #model10 .ten-turns button{flex-basis:min-content;overflow-wrap:normal}
+ #model10 #reading{white-space:pre-wrap;overflow-wrap:normal;text-wrap:balance}
+ #model10 .ten-graph{display:grid;grid-template-columns:minmax(0,1fr);margin-left:max(42px,2.4rem)}
+ #model10 .ten-graph .signal{margin-top:0}
  #model10 .ten-values,#model10 .ten-ticks{white-space:nowrap;line-height:1.25}
- #model10 .ten-values{left:0;transform:translateX(calc(-100% - 6px));width:4.15ch;bottom:max(28px,1.9rem)}
- #model10 .ten-ticks{height:max(28px,1.9rem)}
+ #model10 .ten-values{grid-row:1/2;left:0;transform:translateX(calc(-100% - 6px));width:4.15ch;bottom:0}
+ #model10 .ten-ticks{height:auto;min-height:max(28px,1.9rem);padding-top:6px}
+ #model10 .ten-ticks :last-child{position:static;display:block;width:max-content;max-width:calc(25% - 2ch);margin-left:auto;text-align:right;white-space:normal;overflow-wrap:normal}
+ @container (max-width:670px) or (max-width:36rem){
+  #model10 .ten-ticks :last-child{max-width:calc(50% - 2ch)}
+ }
  @container(max-width:36rem){
   #model10 .ten-values,#model10 .ten-ticks{font-size:clamp(13px,min(.85rem,5cqi),20px)}
-  #model10 .ten-values{bottom:36px}
-  #model10 .ten-graph{margin-left:clamp(42px,2.4rem,58px);margin-top:22px}
-  #model10 .ten-ticks{height:36px}
+  #model10 .ten-values :nth-child(2){top:max(14%,1.3em)}
+  #model10 .ten-graph{margin-top:22px}
+  #model10 .ten-ticks{min-height:36px}
   #model10 .ten-ticks :nth-child(even){display:none}
   #model10 .ten-mesh .ten-slider{flex-wrap:wrap}
   #model10 #reading{font-size:min(.94rem,5.6cqi)}

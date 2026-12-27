@@ -42,7 +42,7 @@ const actions={
 function publicReference(){
  const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
  const cite=el('intent').value;
- let reference='Web page: '+canonical+'\nScientific website 1.1.0. Laboratory 1.8.0.';
+ let reference='Web page: '+canonical+'\nScientific website 1.1.0. Current laboratory 1.8.1. Website ECG figures use laboratory 1.8.0.';
  const chooser=el('requestScope');
  chooser.hidden=cite!=='paper'||!el('model10');
  if(!chooser.hidden){
