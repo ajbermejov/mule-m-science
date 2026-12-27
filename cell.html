@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cardiac cell and ventricular profiles | MULE-M</title><meta name="description" content="Isolated cell simulations and 12-lead ECG projections from three precomputed ventricular profiles illustrate the time course of repolarization.">
+<title>Cardiac action potential and 12-lead ECG simulation | MULE-M</title><meta name="description" content="Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.">
 <meta name="author" content="Alejandro Jesús Bermejo Valdés">
-<meta property="og:title" content="Cardiac cell and ventricular profiles | MULE-M">
+<meta property="og:title" content="Cardiac action potential and 12-lead ECG simulation | MULE-M">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mule-m.org/cell.html">
-<meta property="og:description" content="Isolated cell simulations and 12-lead ECG projections from three precomputed ventricular profiles illustrate the time course of repolarization.">
+<meta property="og:description" content="Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="MULE-M">
 <meta property="og:image" content="https://mule-m.org/mule-m-social-d6.jpg">
@@ -14,12 +14,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MULE-M, Computational electrocardiology, Dr. Alejandro Bermejo. Blue and amber show the simulated voltage gradient on a ventricular mesh at 200 ms.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cardiac cell and ventricular profiles | MULE-M">
-<meta name="twitter:description" content="Isolated cell simulations and 12-lead ECG projections from three precomputed ventricular profiles illustrate the time course of repolarization.">
+<meta name="twitter:title" content="Cardiac action potential and 12-lead ECG simulation | MULE-M">
+<meta name="twitter:description" content="Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.">
 <meta name="twitter:image" content="https://mule-m.org/mule-m-social-d6.jpg">
 <meta name="twitter:image:alt" content="MULE-M, Computational electrocardiology, Dr. Alejandro Bermejo. Blue and amber show the simulated voltage gradient on a ventricular mesh at 200 ms.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"@id":"https://mule-m.org/cell.html","url":"https://mule-m.org/cell.html","name":"Cardiac action potential and 12-lead ECG simulation | MULE-M","description":"Simulate an isolated cardiac action potential with the Beeler–Reuter or Mitchell–Schaeffer model. Compare 12-lead ECGs from precomputed ventricular profiles.","inLanguage":"en-US","isPartOf":{"@id":"https://mule-m.org/#website","@type":"WebSite","url":"https://mule-m.org/","name":"MULE-M"},"author":{"@type":"Person","@id":"https://orcid.org/0000-0002-8407-487X","name":"Alejandro Jesús Bermejo Valdés"},"learningResourceType":"Interactive simulation","about":[{"@type":"Thing","name":"Cardiac action potentials"},{"@type":"Thing","name":"Ventricular repolarization"},{"@type":"Thing","name":"12-lead electrocardiography"}],"isBasedOn":{"@type":"SoftwareSourceCode","name":"MULE-M 1.8.1","version":"1.8.1","codeRepository":"https://github.com/ajbermejov/MULE-M","url":"https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1"},"citation":[{"@type":"CreativeWork","name":"Simulation of the Undiseased Human Cardiac Ventricular Action Potential: Model Formulation and Experimental Validation","url":"https://doi.org/10.1371/journal.pcbi.1002061"},{"@type":"CreativeWork","name":"Whole Torso Computational Models","url":"https://doi.org/10.5281/zenodo.7253863"}]}</script>
 
-<link rel="canonical" href="https://mule-m.org/cell.html"><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://mule-m.org/cell.html"><meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" href="m.svg" type="image/svg+xml"><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="science.css">
 <script defer src="ui.js"></script><script defer src="find.js"></script>
@@ -52,7 +53,7 @@
  <p>The integration step is 0.01 ms. Samples are stored every 0.1 ms. The Beeler–Reuter model expresses voltage in mV. Mitchell–Schaeffer uses a dimensionless voltage. The first stimulus (S₁) begins at 40 ms.</p>
  <p>Peak voltage and capture refer to the response to S₁. Action potential duration at 90% repolarization (APD90) is measured from the maximum rate of rise in the first 50 ms after S₁ to the interpolated 90% repolarization point. A second stimulus (S₂) ends the measurement window. A dash indicates that APD90 could not be determined within that window.</p>
  <p>The reference trace uses the same model with its default parameters and a single stimulus. The CSV records the selected parameters and sampled state variables. The ventricular profiles in the ECG experiment are independent of these settings.</p>
- <p>Source · MULE-M 1.8.1, module 01, revision d98d21c. <a href="licenses.html">Terms and sources</a></p></details>
+ <p>Source · <a href="publications.html#materials-project">MULE-M 1.8.1</a>, module 01, revision d98d21c. <a href="laboratory.html#cardiac-cell">Cell models and ECG projection</a> · <a href="licenses.html">Terms and sources</a></p></details>
 </section>
 <section id="profileView" hidden>
  <div class="wbtitle"><div><h1>Cell profiles and the 12-lead ECG</h1><p>The model projects three precomputed ventricular profiles onto the torso to compare T-wave amplitude and timing.</p></div><button class="quick" data-jump="profLead">Profile settings ↓</button><button id="resetProfiles" class="reset">Reset profiles</button></div>
@@ -111,7 +112,7 @@
  <p>At each of the 2,195 ventricular nodes in KCL 01, the model aligns this crossing with the prescribed activation time. It interpolates membrane voltage, subtracts the resting potential, and projects the voltage changes onto ten electrodes. The sampling interval for the twelve ECG leads is 2 ms. Geometry, activation times, and conductivities remain fixed. The model omits electrotonic feedback and rate adaptation.</p>
  <p>The three regions divide an approximate transmural coordinate into thirds. The M profile represents a functional hypothesis. Its inclusion does not establish a distinct anatomical layer.</p>
  <p>The CSV includes all twelve leads for each of the three profile assignments. To reopen a saved JSON session in the <a href="https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&amp;mode=cell" target="_blank" rel="noreferrer">laboratory comparison ↗</a>, choose Method and files, then Import.</p>
- <p>MULE-M 1.8.1 · Module 01 · d98d21c. O’Hara, Virág, Varró and Rudy (2011), CellML e65b98c by Steven Niederer, CC BY 3.0. KCL 01 by Qian and Bishop, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="licenses.html">Terms and sources</a></p>
+ <p><a href="publications.html#materials-project">MULE-M 1.8.1</a> · Module 01 · d98d21c. <a href="https://doi.org/10.1371/journal.pcbi.1002061">O’Hara, Virág, Varró, and Rudy (2011)</a>, CellML e65b98c by Steven Niederer, CC BY 3.0. <a href="https://doi.org/10.5281/zenodo.7253863">KCL 01 by Qian and Bishop</a>, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="education.html#cell-profiles">Action potentials and the T wave</a> · <a href="licenses.html">Terms and sources</a></p>
 </details>
 </div>
 </section>

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Electrode placement and the 12-lead ECG | MULE-M</title><meta name="description" content="The KCL 01 torso model calculates the 12-lead ECG for selected electrode positions and compares it with the standard configuration.">
+<title>Electrode placement in a 12-lead ECG simulator | MULE-M</title><meta name="description" content="Move electrodes on the KCL 01 torso model and compare all 12 ECG leads with the standard configuration. Export voltages and electrode coordinates.">
 <meta name="author" content="Alejandro Jesús Bermejo Valdés">
-<meta property="og:title" content="Electrode placement and the 12-lead ECG | MULE-M">
+<meta property="og:title" content="Electrode placement in a 12-lead ECG simulator | MULE-M">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mule-m.org/electrodes.html">
-<meta property="og:description" content="The KCL 01 torso model calculates the 12-lead ECG for selected electrode positions and compares it with the standard configuration.">
+<meta property="og:description" content="Move electrodes on the KCL 01 torso model and compare all 12 ECG leads with the standard configuration. Export voltages and electrode coordinates.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="MULE-M">
 <meta property="og:image" content="https://mule-m.org/mule-m-social-d6.jpg">
@@ -14,12 +14,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MULE-M, Computational electrocardiology, Dr. Alejandro Bermejo. Blue and amber show the simulated voltage gradient on a ventricular mesh at 200 ms.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Electrode placement and the 12-lead ECG | MULE-M">
-<meta name="twitter:description" content="The KCL 01 torso model calculates the 12-lead ECG for selected electrode positions and compares it with the standard configuration.">
+<meta name="twitter:title" content="Electrode placement in a 12-lead ECG simulator | MULE-M">
+<meta name="twitter:description" content="Move electrodes on the KCL 01 torso model and compare all 12 ECG leads with the standard configuration. Export voltages and electrode coordinates.">
 <meta name="twitter:image" content="https://mule-m.org/mule-m-social-d6.jpg">
 <meta name="twitter:image:alt" content="MULE-M, Computational electrocardiology, Dr. Alejandro Bermejo. Blue and amber show the simulated voltage gradient on a ventricular mesh at 200 ms.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"@id":"https://mule-m.org/electrodes.html","url":"https://mule-m.org/electrodes.html","name":"Electrode placement in a 12-lead ECG simulator | MULE-M","description":"Move electrodes on the KCL 01 torso model and compare all 12 ECG leads with the standard configuration. Export voltages and electrode coordinates.","inLanguage":"en-US","isPartOf":{"@id":"https://mule-m.org/#website","@type":"WebSite","url":"https://mule-m.org/","name":"MULE-M"},"author":{"@type":"Person","@id":"https://orcid.org/0000-0002-8407-487X","name":"Alejandro Jesús Bermejo Valdés"},"learningResourceType":"Interactive simulation","about":[{"@type":"Thing","name":"ECG electrode placement"},{"@type":"Thing","name":"Body surface potentials"},{"@type":"Thing","name":"12-lead electrocardiography"}],"isBasedOn":{"@type":"SoftwareSourceCode","name":"MULE-M 1.8.1","version":"1.8.1","codeRepository":"https://github.com/ajbermejov/MULE-M","url":"https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.1"},"citation":[{"@type":"CreativeWork","name":"Whole Torso Computational Models","url":"https://doi.org/10.5281/zenodo.7253863"}]}</script>
 
-<link rel="canonical" href="https://mule-m.org/electrodes.html"><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://mule-m.org/electrodes.html"><meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" href="m.svg" type="image/svg+xml"><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="science.css">
 <script defer src="ui.js"></script><script defer src="find.js"></script>
@@ -65,7 +66,7 @@
   <p>The heartbeat, torso anatomy, and volume conductor, including the lungs, remain fixed. When an electrode moves, the model samples the potential at the new site and recalculates the Wilson central terminal (WCT) and all 12 leads at 1 ms intervals from 0 to 700 ms. The right leg electrode (RL) does not enter the lead equations. The display rounds the calculated values.</p>
   <p>Each of the ten electrodes occupies a distinct node. The 17,020 eligible skin nodes have nonconsecutive identifiers. Clicking the torso selects the nearest visible skin node within 3% of the image width. To exchange two sites, first move one electrode to an unused node. The heart-only view shows anatomical orientation.</p>
   <p>The ECG file contains the ten electrode potentials, WCT, the twelve leads for both configurations, and the ten node identifiers. Each displayed difference is the current value minus the standard value. The electrode file lists coordinates in millimeters.</p>
-  <p>Source · MULE-M 1.8.1, module 08, revision d98d21c. KCL 01 adapted from Qian and Bishop, <a href="https://doi.org/10.5281/zenodo.7253863">Whole Torso Computational Models</a> (2022), CC BY 4.0. <a href="licenses.html">Terms and sources</a> · <a id="back08" href="index.html#thorax">Standard viewer</a></p>
+  <p>Source · <a href="publications.html#materials-project">MULE-M 1.8.1</a>, module 08, revision d98d21c. KCL 01 adapted from Qian and Bishop, <a href="https://doi.org/10.5281/zenodo.7253863">Whole Torso Computational Models</a> (2022), CC BY 4.0. <a href="reproducibility.html#thorax">Reconstruct the 12 leads</a> · <a href="licenses.html">Terms and sources</a> · <a id="back08" href="index.html#thorax">Standard viewer</a></p>
  </details>
 </div>
 <p class="notice">These simulations are intended for teaching and research. MULE-M has not been validated for clinical use.</p>
