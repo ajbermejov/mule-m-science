@@ -105,4 +105,16 @@ if(get('instant')){
   restoreFields(single)
   for(const control of [time,lead,play,...angles])control.disabled=false
   window.addEventListener('pagehide',storeState)
+
+  // Chrome drops same-page PDF links when the state fragment is not a literal element ID.
+  const sampleLink=document.querySelector('#model10 .ten-study a[href^="#ecg?"]')
+  const home=document.querySelector('link[rel="canonical"]')
+  if(sampleLink&&home){
+    const fragment=sampleLink.getAttribute('href')
+    const target=new URL(home.href)
+    if(target.origin===location.origin&&target.pathname===location.pathname)target.pathname+='index.html'
+    target.hash=fragment
+    window.addEventListener('beforeprint',()=>{sampleLink.href=target.href})
+    window.addEventListener('afterprint',()=>{sampleLink.href=fragment})
+  }
 }
