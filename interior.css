@@ -81,6 +81,13 @@ main.agenda article>h2,main.agenda .item p,main.agenda .question{max-width:72ch}
  .p-reproducibility main .math{padding:10px;font-size:.92rem}
  main.prosepage .reading p,main.prosepage .reading li,main .brief p,main .intro p.lead,main.agenda #start p{font-size:1rem}
 }
+@media screen and (max-width:55em){
+ .p-licenses main .split{display:block}
+ .p-licenses .material summary{flex-wrap:wrap;gap:8px}
+ .p-licenses .material summary>span{flex:1 1 65%}
+ .p-licenses .material summary b{margin-left:0;white-space:normal}
+ .p-licenses .material summary:after{margin-left:auto}
+}
 @media print{
  main .intro+.row,main nav.row,.p-research .field-list a::after{display:none!important}
  .p-research .field-list section,.book-index li,.agenda .item{break-inside:avoid}

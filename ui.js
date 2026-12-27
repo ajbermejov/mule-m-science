@@ -64,11 +64,23 @@ function setFigure(f){
  f.origin+=' MULE-M 1.8.0. Credit MULE-M and observe source terms in licenses.html.'
  
  if(currentFigure?.desc!==f.desc||currentFigure?.legend!==f.legend)document.querySelector('.assets + .feedback')?.replaceChildren()
+ const sameTable=currentFigure?.data===f.data&&Number.isInteger(f.row)
  currentFigure=f
  const e=document.querySelector('.equivalent')
  if(!e)return
- e.ontoggle=()=>{if(e.open)e.lastElementChild.innerHTML='<p>'+safe(f.desc)+'</p>'+table(f.data)}
- if(e.open)e.ontoggle();else e.lastElementChild.replaceChildren()
+ const pane=e.lastElementChild
+ function showTable(reuse){
+  if(!e.open)return
+  if(!reuse||!pane.querySelector('table'))pane.innerHTML='<p>'+safe(f.desc)+'</p>'+table(f.data)
+  else pane.firstElementChild.textContent=f.desc
+  if(!Number.isInteger(f.row))return
+  pane.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  const row=pane.querySelector('tbody').rows[f.row]
+  row.setAttribute('aria-current','true')
+  pane.scrollTop+=row.getBoundingClientRect().top-pane.getBoundingClientRect().top-(pane.clientHeight-row.offsetHeight)/2
+ }
+ e.ontoggle=()=>showTable(false)
+ if(e.open)showTable(sameTable);else pane.replaceChildren()
 }
 function svgFile(f){
  const doc=new DOMParser().parseFromString(f.svg,'image/svg+xml'),svg=doc.documentElement

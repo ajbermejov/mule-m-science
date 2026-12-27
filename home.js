@@ -44,7 +44,7 @@ const saveReader=storeState;
   }
   const limit=by('fixed').checked?3:Math.ceil(Math.max(...data[lead].map(Math.abs))*10)/10
   const desc='Sinus rhythm with lungs, 1 ms sampling. '+by('eq').textContent+' = '+signed(data[lead][t])+' mV at '+t+' ms. '+explain()+' Range ±'+limit.toFixed(1)+' mV. Standard electrode sites. Values are rounded for display.'
-  if(currentFigure?.desc!==desc)setFigure({id:'MULE-M-F1-'+lead,title:'Figure 1. Simulated lead '+lead,origin:'Simulation. MULE-M module 08, KCL 01, Qian and Bishop (CC BY 4.0), adapted by MULE-M.',desc,svg:curve({a:data[lead],range:limit,pos:t,wide:760,name:desc}),link:()=>localLink(homeState(),'thorax'),data:tableData})
+  if(currentFigure?.desc!==desc)setFigure({id:'MULE-M-F1-'+lead,row:t,title:'Figure 1. Simulated lead '+lead,origin:'MULE-M module 08, kcl01-08.csv. KCL 01 adapted from Qian and Bishop, Whole Torso Computational Models (2022), doi:10.5281/zenodo.7253863 (CC BY 4.0).',desc,svg:curve({a:data[lead],range:limit,pos:t,wide:760,name:desc}),link:()=>localLink(homeState(),'thorax'),data:tableData})
   storeState()
  }
 const pairs={I:['LA','RA'],II:['LL','RA'],III:['LL','LA'],aVR:['RA','LA','LL'],aVL:['LA','RA','LL'],aVF:['LL','RA','LA']};
@@ -52,23 +52,38 @@ for(let i=1;i<=6;i++)pairs['V'+i]=['C'+i,'RA','LA','LL'];
 const dpr=()=>Math.max(1.5,Math.min(window.devicePixelRatio||1,2.5));
 const cap=(v,l,h)=>Math.max(l,Math.min(v,h));
 const formatSignal=(a,p=3)=>(Math.abs(a)<.5*Math.pow(.1,p)?0:a).toFixed(p).replace(/^-/,'−').replace(/^(?=[0-9])/,a>=.5*Math.pow(.1,p)?'+':'');
+let compared=false
 let lead='II',t=202,playFrame=0,yaw=0,pitch=0,drag=null,spinFrame=0,fieldScale,tab=[];
 
-let engine,frame,lastMap='',zoom=1,mode='fusion'
+let engine,frame,lastMap='',zoom=1,mode='fusion',retries=0
 const scene=by('scene'), surface=by('surface'), label=by('labels')
 const options=all('[data-y],[data-m8],.magnify button,.tools button,.layers input,.optics input')
-const power=on=>{by('download').disabled=!on;for(let b of options)b.disabled=!on}
+function power(on){
+ by('download').disabled=!on||by('download').hasAttribute('aria-busy')
+ for(const b of options)b.disabled=!on
+ scene.tabIndex=on?0:-1
+ scene.setAttribute('aria-busy',String(!on))
+ guide()
+}
 function unavailable(){
- engine=frame=null;lastMap='';power(false)
+ engine=frame=drag=null;lastMap=''
  by('failure').hidden=false;by('stagebox').hidden=true
+ power(false);scene.setAttribute('aria-busy','false')
  by('skinkey').hidden=by('myokey').hidden=true
 }
 async function loadModel(){
- power(false);by('failure').hidden=true;by('stagebox').hidden=false;by('loading').hidden=false
+ const retry=!by('failure').hidden
+ by('failure').hidden=true;by('stagebox').hidden=false;by('loading').hidden=false
+ power(false)
+ by('myokey').hidden=by('skinkey').hidden=false
  try{
   if(!window.prepareThorax)await new Promise((ok,no)=>{
    const script=document.createElement('script')
-   script.src='geometry.js';script.onerror=no;script.onload=ok;document.head.appendChild(script)
+   const timer=setTimeout(()=>finish(no),30000)
+   function finish(done){clearTimeout(timer);script.remove();done()}
+   script.src=retry&&/^https?:$/.test(location.protocol)?'geometry.js?retry='+(++retries):'geometry.js'
+   script.onerror=()=>finish(no);script.onload=()=>finish(ok)
+   document.head.appendChild(script)
   })
   const scale=1.5
   engine=await window.prepareThorax({scale})
@@ -76,21 +91,24 @@ async function loadModel(){
   surface.width=engine.width;surface.height=engine.height
   label.width=engine.width*2;label.height=engine.height*2
   by('loading').hidden=true;power(true);drawSurface()
- }catch{unavailable()}
+  if(retry)scene.focus({preventScroll:true})
+ }catch{unavailable();if(retry)by('retry').focus({preventScroll:true})}
 }
 by('retry').onclick=loadModel
 function drawSurface(){
  const integrated=mode==='fusion',skinMode=mode==='skin'
  for(let b of all('[data-m8]'))b.setAttribute('aria-pressed',String(b.dataset.m8===mode))
  by('alpha').hidden=!integrated;by('percent').textContent=by('opacity').value+'%'
- by('overlay').hidden=!engine||skinMode;by('isolines').hidden=!skinMode
+ by('overlay').hidden=skinMode;by('isolines').hidden=!skinMode
  by('uniform').hidden=mode==='inside'
- by('myokey').hidden=!engine||skinMode;by('skinkey').hidden=!engine||mode==='inside'
+ by('myokey').hidden=!by('failure').hidden||skinMode
+ by('skinkey').hidden=!by('failure').hidden||mode==='inside'
  const side=({0:'Anterior',90:'Left lateral',180:'Posterior',270:'Right lateral'})[yaw]
  const pose=side&&!pitch?side:yaw+'° / '+pitch+'°'
  by('view').textContent=pose+(zoom===1?'':' '+Math.round(100*zoom)+'%')
  scene.setAttribute('aria-label',by('view').textContent+'. Rotate with the arrow keys. Use plus or minus to zoom. Home resets the view.')
  for(let b of all('[data-y]'))b.setAttribute('aria-pressed',String((Number(b.dataset.y)+360)%360===yaw&&pitch===0))
+ guide()
  if(!engine)return
  const params={preview:!!drag,yaw:yaw*Math.PI/180,pitch:pitch*Math.PI/180,zoom,mode,limit:by('constant').checked?2.5:0,opacity:by('opacity').valueAsNumber/100,contours:by('lines').checked,time:t,atlas:by('atlas').checked}
  const k=JSON.stringify(params)
@@ -114,7 +132,7 @@ function drawSurface(){
 }
 function drawPins(){
  if(!frame)return
- const masked=by('equation').hidden,selected=masked?[]:pairs[lead]
+ const masked=by('eq').hidden,selected=masked?[]:pairs[lead]
  const {width:w,height:h,x,y,visible}=frame
  const g=label.getContext('2d')
  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h)
@@ -142,6 +160,7 @@ function drawPins(){
 function refreshSurface(){try{drawSurface()}catch{unavailable()}}
 function spin(angle,tilt=0){
  yaw=(Math.round(angle)%360+360)%360;pitch=cap(Math.round(tilt),-85,85)
+ if(yaw===0&&!pitch)compared=false
  if(!drag)storeState()
  if(!spinFrame)spinFrame=requestAnimationFrame(()=>{spinFrame=0;refreshSurface()})
 }
@@ -154,7 +173,7 @@ scene.onpointerdown=e=>{
 scene.onpointermove=e=>{if(drag&&drag[4]===e.pointerId)spin(drag[2]+(drag[0]-e.clientX)*226/fieldScale,drag[3]+(e.pointerType==='touch'?0:(e.clientY-drag[1])*140/fieldScale))}
 scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>{if(drag){drag=null;spin(yaw,pitch)}}
 scene.onkeydown=e=>{
- if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(!engine||e.ctrlKey||e.altKey||e.metaKey)return
  let a={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-7],ArrowDown:[0,7]}[e.key]
  if(a){e.preventDefault();spin(yaw+a[0],pitch+a[1])}
  else if(e.key==='Home'){e.preventDefault();standard()}
@@ -198,7 +217,16 @@ by('download').onclick=()=>{
  ctx.fillText('MULE-M 1.8.0, module 08. Alejandro Bermejo. Revision 10e2f5a. https://mule-m.org/',36,y+36)
  ctx.fillText('Adapted from Qian and Bishop, Whole Torso Computational Models, case 01 (2022).',36,y+72)
  ctx.fillText('https://doi.org/10.5281/zenodo.7253863     https://creativecommons.org/licenses/by/4.0/',36,y+108)
- dest.toBlob(b=>{if(b)download(name,b,'image/png');else document.querySelector('#thorax .feedback').textContent='The browser could not save the image.'},'image/png')
+ const button=by('download'),caption=button.textContent
+ button.disabled=true;button.setAttribute('aria-busy','true')
+ get('pngStatus').textContent=button.textContent='Preparing PNG…'
+ function finish(blob){
+  button.removeAttribute('aria-busy');button.disabled=!engine;button.textContent=caption
+  get('pngStatus').textContent=blob?'PNG ready.':'Image export failed.'
+  if(blob)download(name,blob,'image/png')
+  else document.querySelector('#thorax .feedback').textContent='The browser could not save the image. Try again.'
+ }
+ try{dest.toBlob(finish,'image/png')}catch{finish(null)}
 }
 
 
@@ -207,19 +235,20 @@ function plot(c,k,big){
  if(w<5||h<5)return;
  c.width=w*d;c.height=h*d;
  const ct=c.getContext('2d');ct.scale(d,d);
- const l=big?(projecting()&&w>440?51:43):1,r=big?w-8:w-1,top=big?13:1,bt=big?h-26:h-1;
+ const labelSize=projecting()&&w>440?16:w>410?14:12
+ const l=big?Math.ceil(labelSize*3.25):1,r=big?w-8:w-1,top=big?14:1,bt=big?h-27:h-1;
  const lim=big&&!by('fixed').checked?Math.ceil(Math.max(...data[k].map(Math.abs))*10)/10:3;
  const x=i=>l+(r-l)*i/700,y=v=>(bt+top)*.5-v*(bt-top)/(lim*2);
  c._plot={x,y,l,r,top,bt,lim,k};
- ct.font=(projecting()&&w>440?'16px':'12px')+' Meter,monospace';ct.lineWidth=.8;
+ ct.font=labelSize+'px Meter,monospace';ct.lineWidth=.8;
  const line=(x,y,x2,y2,clr)=>{ct.beginPath();ct.moveTo(x,y);ct.lineTo(x2,y2);ct.strokeStyle=clr;ct.stroke()};
  for(let j=0;j<=700;j+=100)line(x(j),top,x(j),bt,'#d7e6f7');
  for(let i=-2;i<=2;i++){let p=y(i*lim/2);line(l,p,r,p,i===0?'#889db4':'#d7e6f7')}
  if(big){
   ct.fillStyle='#374d65';ct.textAlign='right';
   for(let i of [lim,0,-lim])ct.fillText(String(i).replace('-','−'),l-7,y(i)+4);
-  ct.fillText('mV',l-7,top+18);
-  for(let i of (w<540||projecting())?[0,350,700]:[0,100,200,300,400,500,600,700]){ct.textAlign=i===700?'right':i===0?'left':'center';ct.fillText(i===700?'700 ms':String(i),x(i),h-4)}
+  ct.fillText('mV',l-7,top+labelSize+8);
+  for(let i of (w<600||projecting())?[0,350,700]:[0,100,200,300,400,500,600,700]){ct.textAlign=i===700?'right':i===0?'left':'center';ct.fillText(i===700?'700 ms':String(i),x(i),h-4)}
  }
  ct.beginPath();ct.moveTo(x(0),y(data[k][0]));
  for(let i=1;i<=700;i++)ct.lineTo(x(i),y(data[k][i]));
@@ -239,12 +268,56 @@ function draw(){
  plot(by('chart'),lead,true);
  tab.forEach(v=>plot(v.c,v.k,false));update();
 }
+function guide(){
+ const step=by('step'),prompt=by('prompt')
+ const rotated=yaw!==0||pitch!==0
+ const exercise=lead==='II'&&(t===202||t===203)
+ prompt.parentElement.hidden=!by('failure').hidden||by('equation').hidden
+ step.disabled=!engine
+ if(prompt.parentElement.hidden)return
+ let message,action
+ if(!exercise||playFrame){
+  message='Does the viewing angle affect lead II?'
+  action='Test at 202 ms'
+ }else if(t===203){
+  message='At 203 ms, lead II is more negative than at 202 ms.'
+  action='Back to 202 ms'
+ }else if(!rotated){
+  message='Will the voltage change if we rotate the torso?'
+  action='Rotate left'
+ }else if(compared){
+  message=by('eq').hidden?'Back at 202 ms. Show the calculation to explain the sign.':'LL has a lower potential than RA, so LL − RA is negative.'
+  action='Anterior view'
+ }else{
+  message='The camera moved. The electrodes and voltage stayed fixed.'
+  action='Advance 1 ms'
+ }
+ if(prompt.textContent!==message)prompt.textContent=message
+ if(step.textContent!==action)step.textContent=action
+}
+by('step').onclick=()=>{
+ if(playFrame||lead!=='II'||(t!==202&&t!==203))initial()
+ else if(t===203)seek(202)
+ else if(!yaw&&!pitch)spin(90)
+ else if(compared)spin(0)
+ else seek(203)
+ requestAnimationFrame(()=>{announce();get('projectMessage').textContent=projecting()?by('prompt').textContent:''})
+}
+function announce(){
+ if(!playFrame)by('status').textContent='Lead '+lead+', '+t+' ms'+(by('equation').hidden?'':', '+by('reading').textContent)
+}
 function update(){
  if(engine&&frame?.time!==t)refreshSurface()
  if(document.activeElement!==by('timeBox')||by('timeBox').valueAsNumber!==t)by('timeBox').value=t;by('track').value=t;
  by('back').disabled=t===0;by('forward').disabled=t===700;
  const v=formatSignal(data[lead][t])+' mV';
+ by('sample').textContent=t+' ms'
+ guide()
  by('reading').textContent=v;
+ const measurement='Lead '+lead+' · '+t+' ms · '+v
+ get('recordValue').textContent=measurement
+ get('tableReading').textContent=measurement+' · Rounded for display. The table shows the original values.'
+ get('reconstruct08').href='lesson.html?mode=free&at='+t
  const blind=by('equation').hidden;
  by('predictLead').textContent='How would you calculate lead '+lead+' at '+t+' ms?';
  if(blind){
@@ -260,11 +333,13 @@ function update(){
  by('terms').innerHTML=tokens.map(x=>'<span>'+x+' mV</span>').join('');
  cursor(by('chart'));
  for(const v of tab){const a=formatSignal(data[v.k][t]);v.num.textContent=a;v.b.setAttribute('aria-label','Lead '+v.k+(blind?'':', '+a+' mV'));cursor(v.c)}
- if(!playFrame)save()
+ if(!playFrame||get('table08').open)save()
 }
 function choose(k){
  if(!leads.includes(k))return;
+ if(k!==lead)compared=false
  lead=k;by('lead').value=k;
+ by('leadName').textContent='Lead '+lead
  const [p,...r]=pairs[k];
  const text=r.length===1?r[0]:r.length===3?'WCT':'('+r.join(' + ')+') / 2';
  by('eq').textContent=k+' = '+p+' − '+text;
@@ -279,7 +354,7 @@ function collapse(b){
  by('overview').classList.toggle('open',b);by('gridToggle').setAttribute('aria-expanded',String(b));
  by('gridToggle').textContent=b?'Hide 12 leads':'Show all 12 leads';
 }
-for(let k of leads)by('lead').add(new Option(k,k));
+by('lead').replaceChildren(...leads.map(k=>new Option(k,k)));
 for(let i of [0,3,6,9,1,4,7,10,2,5,8,11]){
  const k=leads[i],b=document.createElement('button');
  b.dataset.channel=k;
@@ -297,13 +372,17 @@ for(let i of [0,3,6,9,1,4,7,10,2,5,8,11]){
 function stopBeat(){
  if(playFrame)queueMicrotask(save);
  cancelAnimationFrame(playFrame);playFrame=0;by('play').textContent=t===700?'Replay ECG':'Play ECG';
+ guide()
 }
-function seek(j){t=cap(Math.round(Number(j)||0),0,700);stopBeat();update()}
+function seek(j){
+ compared=t===203&&Number(j)===202&&lead==='II'
+ t=cap(Math.round(Number(j)||0),0,700);stopBeat();update()
+}
 by('track').onpointerdown=stopBeat;
 by('lead').onchange=()=>{stopBeat();choose(by('lead').value)};
 by('play').onclick=()=>{
- if(playFrame){stopBeat();return}
- pauseTen();
+ if(playFrame){stopBeat();announce();return}
+ compared=false;pauseTen();
  if(t===700)t=0;
  const start=performance.now(),p=t;
  by('play').textContent='Pause';
@@ -318,7 +397,7 @@ by('track').oninput=e=>seek(e.target.value);
 by('timeBox').onchange=e=>seek(e.target.value);
 by('timeBox').onkeydown=e=>{if(e.key==='Enter'){seek(e.target.value);e.target.blur()}};
 by('timeBox').onfocus=stopBeat;
-by('back').onclick=()=>seek(t-1);by('forward').onclick=()=>seek(t+1);
+by('back').onclick=()=>{seek(t-1);announce()};by('forward').onclick=()=>{seek(t+1);announce()};
 by('fixed').onchange=draw;
 by('gridToggle').onclick=()=>{collapse(!by('overview').classList.contains('open'));draw()};
 function sample(e){
@@ -330,7 +409,7 @@ by('chart').onpointerdown=e=>{if(e.isPrimary&&e.button===0){e.target.setPointerC
 by('chart').onpointermove=e=>{if(e.isPrimary&&e.target.hasPointerCapture(e.pointerId))sample(e)};
 by('solve').onclick=()=>{const v=by('answer').hidden;by('answer').hidden=!v;by('solve').textContent=v?'Hide answer':'Check answer';by('solve').setAttribute('aria-expanded',String(v))};
 function initial(){
- stopBeat();t=202;choose('II');standard();
+ stopBeat();compared=false;t=202;standard();choose('II');
  if(!by('answer').hidden)by('solve').click();
 }
 by('reset').onclick=()=>{
@@ -342,7 +421,7 @@ by('example').onclick=()=>{initial();get('thorax').scrollIntoView();by('play').f
   return {thorax:lead,t08:t,scale:by('fixed').checked?'fixed':'fit',yaw08:yaw,tilt08:pitch,map08:mode,zoom08:Math.round(zoom*100),opacity08:by('opacity').value,atlas08:Number(by('atlas').checked),contours08:Number(by('lines').checked),fixed08:Number(by('constant').checked),labels08:Number(by('pins').checked)}
  }
  function restore(){
-  stopBeat()
+  compared=false;stopBeat()
   t=bounded('t08',0,700,202);by('fixed').checked=single('scale')==='fixed';
   mode=allowed('map08',['fusion','skin','inside'],'fusion');zoom=bounded('zoom08',70,210,100)/100
   by('opacity').value=bounded('opacity08',0,100,50)
@@ -361,16 +440,37 @@ by('example').onclick=()=>{initial();get('thorax').scrollIntoView();by('play').f
  get('saveBeat').onclick=()=>clip(sharePath(localLink(homeState(),'model10')),get('beatMsg'))
  for(let b of allNodes('.assets [data-do]'))b.addEventListener('click',()=>{stopBeat();save()},true)
  document.querySelector('.equivalent').addEventListener('click',()=>{stopBeat();save()},true)
+ for(const id of ['openRecord','openRow']){
+  get(id).addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   e.preventDefault();stopBeat();save()
+   const dest=id==='openRow'?get('table08'):get('record08')
+   if(dest===get('table08')){
+    if(dest.open)dest.ontoggle()
+    else dest.open=true
+   }
+   const target=dest.querySelector(':scope > summary')||dest
+   target.focus({preventScroll:true});dest.scrollIntoView({block:'start'})
+  })
+ }
+ const mask=get('maskReading')
  const enter=get('project'),full=get('screenToggle'),exit=get('leaveProject'),toggle=get('answerToggle')
  const home=panel.parentNode, after=panel.nextSibling
  let disabled=[],scrollY=0
- function reveal(on){
-  by('equation').hidden=by('terms').hidden=by('polarity').hidden=!on
-  by('operands').hidden=by('predictLead').hidden=on
-  panel.classList.toggle('blind',!on)
+ function reveal(on,blind=false){
+  by('equation').hidden=blind
+  by('eq').hidden=by('terms').hidden=by('polarity').hidden=!on
+  by('leadName').hidden=on
+  by('operands').hidden=by('predictLead').hidden=!blind
+  by('status').textContent=get('projectMessage').textContent=''
+  panel.classList.toggle('blind',blind)
+  mask.hidden=on
+  mask.textContent=blind?'Show voltage':'Hide voltage'
+  mask.setAttribute('aria-expanded',String(!blind))
   toggle.textContent=on?'Hide calculation':'Show calculation';toggle.setAttribute('aria-expanded',String(on))
   drawPins();draw()
  }
+ mask.onclick=()=>{stopBeat();reveal(false,!by('equation').hidden)}
  function fullState(){
   const b=document.fullscreenElement===projection
   full.textContent=b?'Exit full screen':'Full screen';full.setAttribute('aria-pressed',String(b))
@@ -404,7 +504,7 @@ by('example').onclick=()=>{initial();get('thorax').scrollIntoView();by('play').f
   enter.focus({preventScroll:true});window.scrollTo(0,scrollY)
  }
  exit.onclick=async()=>{if(document.fullscreenElement===projection)await document.exitFullscreen().catch(()=>{});end()}
- toggle.onclick=()=>{stopBeat();reveal(by('equation').hidden)}
+ toggle.onclick=()=>{stopBeat();reveal(by('eq').hidden)}
  if(document.fullscreenEnabled&&projection.requestFullscreen){
   full.hidden=false
   full.onclick=async()=>{
@@ -428,6 +528,9 @@ by('example').onclick=()=>{initial();get('thorax').scrollIntoView();by('play').f
  const paper=document.createElement('div')
  paper.className='mapsOnPaper'
  panel.append(paper)
+ const printed=document.createElement('div')
+ printed.id='m8-printTrace'
+ by('chart').after(printed)
  const composite=document.createElement('canvas')
  composite.id='m8-printMap';composite.setAttribute('aria-hidden','true');scene.append(composite)
  window.addEventListener('beforeprint',()=>{
@@ -438,14 +541,16 @@ by('example').onclick=()=>{initial();get('thorax').scrollIntoView();by('play').f
    c.fillStyle='#191919';c.fillRect(0,0,composite.width,composite.height)
    c.drawImage(surface,0,0);c.drawImage(label,0,0,composite.width,composite.height)
   }
-  const blind=by('equation').hidden
+  const blind=by('eq').hidden
+  printed.hidden=by('equation').hidden
+  printed.innerHTML=printed.hidden?'':curve({a:data[lead],range:by('chart')._plot.lim,pos:t,wide:450,name:by('chart').getAttribute('aria-label')})
   const layer={fusion:"Integrated view",inside:"Organs",skin:"Skin"}[mode]
-  const header='<p><b>Simulated sinus rhythm at '+t+' ms.</b> '+(frame?layer+'. '+(mode==='fusion'?'Skin opacity '+by('opacity').value+'%. ':'')+(mode==='inside'?'':'Skin range '+(by('constant').checked?'fixed':'automatic')+'. '):'')+'The ECG uses the default electrode sites in module 08.</p>'
+  const header='<p><b>Simulated sinus rhythm at '+t+' ms.</b> '+(frame?layer+'. '+by('view').textContent+'. '+(mode==='fusion'?'Skin opacity '+by('opacity').value+'%. ':'')+(mode==='inside'?'':'Skin range '+(by('constant').checked?'fixed':'automatic')+'. '):'')+'The ECG uses the default electrode sites in module 08.</p>'
   paper.innerHTML=header+(blind?'':'<h3>Lead voltages at '+t+' ms (mV)</h3><div class="paperValues">'+tab.map(v=>'<span><b>'+v.k+'</b>'+formatSignal(data[v.k][t])+'</span>').join('')+'</div>')+'<p>Fixed anatomy. Shading and transparency affect integrated views. Bones and great vessels are landmarks. The calculation excludes both.</p><p>MULE-M 1.8.0, revision 10e2f5a. KCL 01 adapted from Qian and Bishop, 2022 (CC BY 4.0). DOI 10.5281/zenodo.7253863. For teaching and research only.</p>'
  })
 
 
- window.addEventListener('afterprint',()=>{draw();spin(yaw,pitch)})
+ window.addEventListener('afterprint',()=>{printed.replaceChildren();draw();spin(yaw,pitch)})
  restore();loadModel()
 })()
 
