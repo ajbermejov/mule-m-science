@@ -187,6 +187,29 @@ for(let b of all('[data-m8]'))b.onclick=()=>{mode=b.dataset.m8;spin(yaw,pitch)}
 for(const [id,x,y] of [['left',-15,0],['right',15,0],['up',0,-7],['down',0,7]])by(id).onclick=()=>spin(yaw+x,pitch+y)
 for(const id of ['constant','atlas','lines','opacity','pins'])by(id).oninput=()=>spin(yaw,pitch)
 
+// Only process PNGs encoded from this canvas. Keep image data and color profiles intact.
+async function figurePNG(blob){
+ const bytes=await blob.arrayBuffer(),data=new DataView(bytes)
+ if(data.byteLength<20||data.getUint32(0)!==0x89504e47||data.getUint32(4)!==0x0d0a1a0a)throw Error('Invalid PNG')
+ const parts=[]
+ let start=0
+ for(let pos=8;pos+12<=data.byteLength;){
+  const end=pos+12+data.getUint32(pos)
+  if(end>data.byteLength)break
+  const type=String.fromCharCode(...new Uint8Array(bytes,pos+4,4))
+  if(type==='eXIf'||type==='deBG'){
+   parts.push(blob.slice(start,pos))
+   start=end
+  }
+  if(type==='IEND'&&end===data.byteLength){
+   if(!parts.length)return blob
+   return new Blob([...parts,blob.slice(start)],{type:'image/png'})
+  }
+  pos=end
+ }
+ throw Error('Incomplete PNG')
+}
+
 by('download').onclick=()=>{
  stopBeat();drag=null;refreshSurface()
  if(!frame||!engine)return
@@ -220,11 +243,18 @@ by('download').onclick=()=>{
  const button=by('download'),caption=button.textContent
  button.disabled=true;button.setAttribute('aria-busy','true')
  get('pngStatus').textContent=button.textContent='Preparing PNG…'
- function finish(blob){
-  button.removeAttribute('aria-busy');button.disabled=!engine;button.textContent=caption
-  get('pngStatus').textContent=blob?'PNG ready.':'Image export failed.'
-  if(blob)download(name,blob,'image/png')
-  else document.querySelector('#thorax .feedback').textContent='The browser could not save the image. Try again.'
+ async function finish(blob){
+  try{
+   if(!blob)throw Error('Missing PNG')
+   const png=await figurePNG(blob)
+   download(name,png,'image/png')
+   get('pngStatus').textContent='PNG ready.'
+  }catch{
+   get('pngStatus').textContent='Image export failed.'
+   document.querySelector('#thorax .feedback').textContent='The browser could not save the image. Try again.'
+  }finally{
+   button.removeAttribute('aria-busy');button.disabled=!engine;button.textContent=caption
+  }
  }
  try{dest.toBlob(finish,'image/png')}catch{finish(null)}
 }
