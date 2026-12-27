@@ -58,13 +58,13 @@
   <summary><span>Alignment and the J point</span><small>Synthetic exercise · 1,000 Hz</small></summary>
   <div class="aj-inside">
     <p class="aj-question">Can moving a marker create a difference between two identical signals?</p>
-    <p>Start with zero change in Y. Move J in B by 5 ms, then move both markers together. Compare the measured change with the one you set.</p>
+    <p id="aj-marker-help">Start with zero change in Y. Both +5 ms shortcuts turn alignment on. “B only” sets the J shift to 0 ms in A and +5 ms in B. “Both” sets it to +5 ms in each recording. Compare the two measurements.</p>
     <noscript>Enable JavaScript to run the synthetic exercise.</noscript>
     <div class="aj-live" hidden>
       <div class="aj-presets" role="group" aria-label="Alignment and marker shortcuts">
         <button type="button" id="aj-align">Show unaligned</button>
-        <button type="button" id="aj-single">B only +5 ms</button>
-        <button type="button" id="aj-both">Both +5 ms</button>
+        <button type="button" id="aj-single" aria-describedby="aj-marker-help">B only +5 ms</button>
+        <button type="button" id="aj-both" aria-describedby="aj-marker-help">Both +5 ms</button>
         <button type="button" id="aj-zero">Zero change</button>
         <button type="button" id="aj-reset">Reset exercise</button>
       </div>

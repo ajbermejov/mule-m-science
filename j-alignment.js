@@ -102,10 +102,13 @@ const signed=x=>{
   return (x>=.005?'+':'')+display(x,digits)+' µV';
 };
 let current;
-let graphWidth=0,graphPending=false;
+let graphWidth=0,graphPending=false,printing=false;
+// Keep the printed axis labels legible regardless of the screen width.
+window.addEventListener('beforeprint',()=>{printing=true;graph()});
+window.addEventListener('afterprint',()=>{printing=false;graph()});
 function graph(){
   if(!current||!panel.open)return;
-  const svg=control('graph'),width=Math.floor(svg.clientWidth);
+  const svg=control('graph'),width=printing?660:Math.floor(svg.clientWidth);
   if(!width)return;
   const {q,applied,ja,jb}=current;
   const W=width,H=W<520?230:251,L=W<520?39:45,R=W-12;
@@ -171,8 +174,13 @@ function update(){
   write('votes',(f.votos||0)+' / 8');
   if(!f.valido){
     write('measured','Withheld');write('sign','Indeterminate');
-    const cause=f.razon.includes('limite')?'The estimated shift must be strictly between −32 and +32 ms.':'At least five informative leads must agree. Restore more leads in B.';
-    write('feedback','Measurement withheld. '+cause+' The graph shows the original timing.');
+    const reasons=f.razon.split('+'),causes=[];
+    if(reasons.includes('limite'))causes.push('The estimated shift must be strictly between −32 and +32 ms.');
+    if(reasons.includes('canales')||reasons.includes('votos')){
+      causes.push('At least five informative leads must agree. Restore more leads in B.');
+    }
+    if(!causes.length)causes.push('The signals do not meet the alignment criteria.');
+    write('feedback','Measurement withheld. '+causes.join(' ')+' The graph shows the original timing.');
     panel.dataset.state='check';
   }else{
     const value=Alineacion.media(q.b,95+jb+applied)-Alineacion.media(q.a,95+ja);
@@ -213,7 +221,7 @@ if(shortcut)shortcut.addEventListener('click',()=>{panel.open=true;panel.querySe
 panel.addEventListener('toggle',graph);
 // Defer writes beyond observer delivery. The SVG also changes its parent's height.
 function fitGraph(){
-  if(!panel.open)return;
+  if(printing||!panel.open)return;
   const width=Math.floor(control('graph').clientWidth);
   if(width>0&&width!==graphWidth)graph();
 }
