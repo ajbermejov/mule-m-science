@@ -100,6 +100,15 @@ main.agenda article>h2,main.agenda .item p,main.agenda .question{max-width:72ch}
   .wb #profileView details[open] summary::after {display:none}
 
   .p-experiment #questionBox {margin:8pt 0}
+  /* Keep both printed borders inside the page without narrowing the text. */
+  .p-experiment #predict > fieldset,
+  .p-experiment #predict:has(> fieldset) + #forecast #reason {
+    width:calc(100% - 4px);
+    margin-inline:2px;
+    border:2px solid var(--muted);
+  }
+  .p-experiment #predict > fieldset {padding:9px 15px}
+  .p-experiment #predict:has(> fieldset) + #forecast #reason {padding:11px 9px}
   .p-experiment #choices {margin:7pt 0;padding:5pt 9pt}
   .p-experiment #outcome {margin-top:8pt;padding-top:8pt}
   .p-experiment #outcome:has(.recordPair) {break-before:page;margin-top:0;padding-top:5pt}
