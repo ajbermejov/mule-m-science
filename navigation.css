@@ -29,6 +29,8 @@ body{font-family:Plex,Arial,sans-serif;font-size:1.04rem;line-height:1.49}
 #modules details[open] summary,#modules a[aria-current] span{color:var(--blue)}
 #modules :focus-visible{outline-offset:-2px}
 #modules .navhelp{font-size:.84rem;margin:6px 0;line-height:1.4;border-top:1px solid var(--line);padding-top:10px;color:#415873}
+#modules .quickExperiments{padding:4px 0 7px;border-bottom:1px solid var(--line);margin-bottom:5px}
+#modules .quickExperiments a{color:var(--blue);font-weight:550;padding-block:6px}
 #closeNav{float:right;min-height:34px;padding:4px 10px}
 #side,#shade{display:none}
 body.drawer{overflow:hidden}

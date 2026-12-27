@@ -1,10 +1,14 @@
-# MULE-M scientific website
+# MULE-M scientific website 1.3.0
 
 [Visit mule-m.org](https://mule-m.org/) | [Teaching exercises](https://mule-m.org/education.html) | [Research protocols](https://mule-m.org/research.html) | [Laboratory software](https://github.com/ajbermejov/MULE-M)
 
 MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates how electrical activity in the myocardium gives rise to the 12-lead electrocardiogram (ECG). This repository contains the website source code, teaching materials, and reference data for independent analysis.
 
-You can run experiments from modules 01, 08, and 10 directly in your browser. The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
+The [browser experiments](laboratory.html#experiments) include the isolated cell, [twelve-lead T-wave comparison](cell.html#profiles?grid=1), electrode placement, cardiac mesh viewer, lead weighting, [ST displacement](st.html) and [J-point alignment](research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
+
+## Offline use
+
+Extract the complete website archive and open [index.html](index.html) with JavaScript enabled. Keep the files together. External references and the advanced laboratory require an internet connection. See the [change log](CHANGELOG.md) for the website release history.
 
 ## Reconstruct lead II from electrode potentials
 

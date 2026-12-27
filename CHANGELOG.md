@@ -2,6 +2,14 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.3.0
+
+The transient ischemia experiment calculates ST displacement in all twelve leads. The ventricular profile comparison displays twelve ECGs with a shared cursor. The J-point exercise exports samples and measurements. Both comparisons can restore compatible settings from a session file.
+
+## 1.2.1
+
+The J-point exercise keeps the traces, measurement windows and results together in print. The instructions specify how each shortcut moves the J markers. If both timing and lead agreement fail, the exercise reports both reasons. The citation guide distinguishes the historical laboratory archive from the website release. The [website history](updates.html#website) links to the current change log.
+
 ## 1.2.0
 
 [Objective 08](research-objectives.html#alignment) adds a synthetic J-point exercise at 1,000 Hz. Four examples compare whole and half samples at ±5 µV. The updated study outline includes the interpolation check. The plot follows changes in width. The original 100 Hz example retains its laboratory 1.8.0 reference.

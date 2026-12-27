@@ -1,19 +1,19 @@
 'use strict'
 ;(()=>{
- let E,ecg,cell,s,signals,rows
+ let E,ecg,cell,s,signals,rows,grid
  const p=id=>get('prof'+id)
  const points=[0,1,2]
- const defaults=()=>({zone:'whole',background:0,active:0,visible:[true,true,true],lead:'V1',clock:340,kind:'abs',A:300,B:400,zoom:true})
+ const defaults=()=>({zone:'whole',background:0,active:0,visible:[true,true,true],lead:'V1',clock:340,kind:'abs',A:300,B:400,zoom:true,grid:false})
  function read(){
   const active=WB.value('active',0,2,0),mask=single('visible')
   const visible=points.map(i=>!/^[01]{3}$/.test(mask)||mask[i]==='1'||i===active)
   const zoom=single('zoom')!=='0'
   return {zone:allowed('zone',['whole','0','1','2'],'whole'),background:WB.value('background',0,2,0),
    active,visible,lead:allowed('lead',E.leads,'V1'),clock:WB.value('clock',zoom?180:0,zoom?560:600,340,2),
-   kind:allowed('kind',['abs','pos','neg'],'abs'),A:WB.value('A',180,560,300,2),B:WB.value('B',180,560,400,2),zoom}
+   kind:allowed('kind',['abs','pos','neg'],'abs'),A:WB.value('A',180,560,300,2),B:WB.value('B',180,560,400,2),zoom,grid:single('grid')==='1'}
  }
  function url(){
-  return s?localLink({...s,visible:s.visible.map(Number).join(''),zoom:Number(s.zoom)},'profiles'):localLink({},'profiles')
+  return s?localLink({...s,visible:s.visible.map(Number).join(''),zoom:Number(s.zoom),grid:Number(s.grid)},'profiles'):localLink({},'profiles')
  }
  const visible=()=>points.filter(i=>s.visible[i])
  const label=i=>E.profiles[i].short
@@ -45,6 +45,7 @@
   p('Clock').value=s.clock
   showTime('Time',s.clock)
   const i=s.active,r=rows[i],x=E.cellAt(i,s.clock),k=s.clock/2
+  if(s.grid)grid.cursor()
   ecg.cursor(s.clock-start())
   cell.cursor(Math.max(0,x.time))
   cell.showCursor(x.value!==null)
@@ -55,8 +56,67 @@
    WB.stat('Peak time',r.peak.error?'—':r.peak.time,r.peak.error?'':'ms')+
    WB.stat('APD90',num(E.profiles[i].metrics.APD90,2),'ms')
  }
+ const pairs=[[1,0],[2,0],[2,1]]
+ function difference(results,i,j){
+  const a=results[i].peak,b=results[j].peak
+  const defined=!a.error&&!b.error
+  return {
+   value:defined?a.value-b.value:null,time:defined?a.time-b.time:null,
+   duration:E.profiles[i].metrics.APD90-E.profiles[j].metrics.APD90,
+   status:a.error||b.error?[a.error||'ok',b.error||'ok'].join(' / '):a.value*b.value<0?'opposite polarity':'ok'
+  }
+ }
+ function comparisons(){
+  const shown=pairs.filter(([i,j])=>s.visible[i]&&s.visible[j])
+  p('DifferenceTitle').textContent=shown.length?'Pairwise differences · '+s.lead:'Select two or more profiles to compare peaks.'
+  p('Differences').hidden=!shown.length
+  p('Differences').innerHTML=shown.length?table([
+   ['Profiles','Δ peak (µV)','Δ peak time (ms)','Δ APD90 (ms)','Peak polarity'],
+   ...shown.map(([i,j])=>{
+    const d=difference(rows,i,j)
+    return [label(i)+' − '+label(j),d.value===null?'—':voltage(d.value),
+     d.time===null?'—':signed(d.time,0),signed(d.duration,2),
+     d.value===null?'—':d.status==='opposite polarity'?'Opposite':'Same']
+   })
+  ]):''
+  p('Twelve').hidden=!shown.length
+  if(p('Twelve').open)allDifferences()
+ }
+ function allDifferences(){
+  const shown=pairs.filter(([i,j])=>s.visible[i]&&s.visible[j])
+  if(!shown.length||!p('Twelve').open)return
+  const headers=shown.map(([i,j])=>label(i)+' − '+label(j))
+  const values=E.leads.map((lead,k)=>{
+   const results=signals.map(v=>E.measure(v.lead_uV[k],s.kind,s.A,s.B))
+   return [lead,...shown.flatMap(([i,j])=>{
+    const d=difference(results,i,j)
+    return d.value===null?['—','—']:[voltage(d.value)+(d.status==='opposite polarity'?' ▲':''),signed(d.time,0)]
+   })]
+  })
+  p('AllDifferences').innerHTML=table([
+   ['Lead',...headers.flatMap(name=>[name+' (µV)',name+' (ms)'])],...values
+  ])
+ }
+ function exportComparisons(){
+  const data=[['Lead','Profile 1','Profile 2','Peak 1 (µV)','Peak 2 (µV)','Peak 1 time (ms)','Peak 2 time (ms)',
+   'APD90 1 (ms)','APD90 2 (ms)','Peak 1 minus 2 (µV)','Peak time 1 minus 2 (ms)','APD90 1 minus 2 (ms)',
+   'Status','Criterion','Window (ms)','Region','Background','Source','Method','KCL 01','ORd CellML']]
+  E.leads.forEach((lead,k)=>{
+   const results=signals.map(v=>E.measure(v.lead_uV[k],s.kind,s.A,s.B))
+   for(const [i,j] of pairs){
+    const a=results[i].peak,b=results[j].peak,d=difference(results,i,j)
+    data.push([lead,label(i),label(j),a.value??'',b.value??'',a.time??'',b.time??'',
+     E.profiles[i].metrics.APD90,E.profiles[j].metrics.APD90,d.value??'',d.time??'',d.duration,d.status,
+     s.kind,'180–560',p('Zone').selectedOptions[0].textContent,s.zone==='whole'?'':label(s.background),
+     'MULE-M '+E.version+' · Module 01 · 043102e',E.method,'Qian and Bishop · CC BY 4.0 · '+E.credits.kcl.doi,
+     'O’Hara et al. · Steven Niederer · e65b98c · CC BY 3.0 · '+E.credits.ord.doi])
+   }
+  })
+  download('MULE-M-01-peak-differences.csv',linesCSV(data),'text/csv')
+ }
  function measure(){
   rows=signals.map((_,i)=>E.measure(leadSignal(i),s.kind,s.A,s.B))
+  comparisons()
   showTime('ATime',s.A);showTime('BTime',s.B)
   p('Delta').textContent=label(s.active)+' · B − A = '+voltage(rows[s.active].dv)+' µV over '+signed(s.B-s.A,0)+' ms'
   p('TableTitle').textContent='Lead '+s.lead+' · '+p('Kind').selectedOptions[0].textContent
@@ -74,14 +134,23 @@
   for(const [id,key] of Object.entries({Lead:'lead',Zone:'zone',Kind:'kind',Base:'background',Active:'active',A:'A',B:'B'}))p(id).value=s[key]
   p('BaseBox').hidden=s.zone==='whole'
   p('Base').disabled=s.zone==='whole'
-  p('Zoom').checked=s.zoom
+  p('Modes').hidden=false
+  p('Detail').hidden=s.grid
+  p('Matrix').hidden=!s.grid
+  p('GridToggle').setAttribute('aria-pressed',String(s.grid))
+  p('DetailToggle').setAttribute('aria-pressed',String(!s.grid))
+  p('Intro').textContent=s.grid?'The twelve leads share one voltage scale and a common time cursor.':'The cursors move together. Cell time starts at stimulus onset.'
+  p('GridZoom').checked=p('Zoom').checked=s.zoom
   p('Clock').min=start();p('Clock').max=end()
   points.forEach(i=>{p('Show'+i).checked=s.visible[i];p('Show'+i).disabled=s.visible[i]&&visible().length===1})
   p('Heading').textContent='Lead '+s.lead
-  p('Hint').textContent=E.profiles[s.active].name+' profile · '+region()+'. Select a point on either plot.'
+  p('Hint').textContent=E.profiles[s.active].name+' profile · '+region()+(s.grid?'. Select a trace to change the lead and time.':'. Select a point on either plot.')
   p('Distribution').textContent=s.zone==='whole'?'Each curve uses one profile throughout both ventricles.':
    'Only '+num(100*E.mass[Number(s.zone)],2)+'% of ventricular volume varies between curves.'
-  measure();drawECG();drawCells();cursor()
+  measure()
+  if(!s.grid){drawECG();drawCells()}
+  grid.draw(s,signals,visible(),region())
+  cursor()
  }
  function commit(){
   p('Msg').replaceChildren()
@@ -99,14 +168,35 @@
    'O’Hara et al. · Steven Niederer · e65b98c · CC BY 3.0 · '+E.credits.ord.doi])
   download('MULE-M-01-profiles.csv',linesCSV(data),'text/csv')
  }
+ async function loadSession(event){
+  const file=event.target.files[0]
+  if(!file)return
+  event.target.value=''
+  const previous=s,hash=location.hash
+  p('Import').disabled=true
+  try{
+   if(file.size>6000000)throw Error()
+   const x=JSON.parse(await file.text())
+   if(s!==previous||location.hash!==hash||get('profileView').hidden)return
+   const loaded=ProfileSession.decode(E,x)
+   s=loaded.state
+   paint();commit()
+   p('Msg').textContent=loaded.notice
+  }catch{
+   p('Msg').textContent='Session not loaded. Choose an unmodified profile JSON from MULE-M 1.8.2 or 1.9.0, up to 6 MB.'
+  }finally{p('Import').disabled=false}
+ }
  function setup(){
   E=window.MuleProfiles
   WB.picker('profLead',E.leads)
   for(const id of ['profBase','profActive'])WB.picker(id,E.profiles.map((v,i)=>[i,v.name+' ('+v.short+')']))
   ecg=WB.plot('profECG',t=>seek(t+start()))
   cell=WB.plot('profCellPlot',t=>seek(t-E.cellAt(s.active,0).time))
+  grid=ProfileGrid.attach(E,(lead,clock)=>{s.lead=lead;s.clock=clock;paint();commit()})
+  p('GridToggle').onclick=()=>{s.grid=true;paint();commit()}
+  p('DetailToggle').onclick=()=>{s.grid=false;paint();commit()}
   p('Clock').oninput=e=>seek(+e.target.value)
-  for(const id of ['A','B'])p(id).oninput=e=>{s[id]=+e.target.value;measure();drawECG();cursor();commit()}
+  for(const id of ['A','B'])p(id).oninput=e=>{s[id]=+e.target.value;measure();if(!s.grid)drawECG();grid.draw(s,signals,visible(),region());cursor();commit()}
   for(const [id,key] of Object.entries({Lead:'lead',Zone:'zone',Kind:'kind',Base:'background',Active:'active'})){
    p(id).onchange=e=>{
     s[key]=['Base','Active'].includes(id)?+e.target.value:e.target.value
@@ -120,12 +210,20 @@
    if(!s.visible[s.active])s.active=visible()[0]
    paint();commit()
   }})
-  p('Zoom').onchange=e=>{s.zoom=e.target.checked;s.clock=WB.clamp(s.clock,start(),end());paint();commit()}
-  get('resetProfiles').onclick=()=>{s=defaults();paint();commit()}
+  p('GridZoom').onchange=p('Zoom').onchange=e=>{s.zoom=e.target.checked;s.clock=WB.clamp(s.clock,start(),end());paint();commit()}
+  get('resetProfiles').onclick=()=>{s={...defaults(),grid:s.grid};paint();commit()}
   p('Link').onclick=()=>clip(sharePath(url()),p('Msg'))
   p('CSV').onclick=csv
+  p('ComparisonsCSV').onclick=exportComparisons
+  p('DifferenceBlock').insertAdjacentHTML('afterend',
+   '<details id="profTwelve" class="fold"><summary>Peak differences across all twelve leads</summary>'+
+   '<p>Each pair compares signed peak voltage (µV) and peak time (ms). ▲ marks opposite polarities. A dash indicates an unavailable peak.</p>'+
+   '<div id="profAllDifferences" class="scrolltable" role="region" aria-label="Peak differences by lead" tabindex="0"></div></details>')
+  p('Twelve').ontoggle=allDifferences
+  p('Load').onchange=loadSession
+  p('Import').onclick=()=>p('Load').click()
   p('JSON').onclick=()=>download('MULE-M-'+E.version+'-ORd-ECG.json',
-   JSON.stringify(E.session({...s,window_ms:[start(),end()]})),'application/json')
+   JSON.stringify(ProfileSession.encode(E,s)),'application/json')
  }
  function open(restore){
   if(!E)setup()

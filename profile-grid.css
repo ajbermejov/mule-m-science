@@ -1,0 +1,67 @@
+.wb .profileModes{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.wb .profileModes button{border-radius:0;font-size:.94rem;padding:7px 11px;min-height:36px}
+.wb .profileModes button:first-child{border-radius:4px 0 0 4px}
+.wb .profileModes button:last-child{border-radius:0 4px 4px 0}
+.wb .profileModes button[aria-pressed=true]{color:white;background:#093456;border-color:#093456}
+.wb .profileModes button:focus-visible{z-index:1}
+.wb #profileView .reset{margin-left:0}
+.wb #profileView .profileModes{margin-left:auto}
+.wb #profMatrix{border-top:3px solid var(--navy);break-inside:avoid}
+.wb #profMatrix .chartHead{margin:5px 0;gap:3px 20px}
+.wb #profGridLegend{margin:0;gap:12px}
+.wb #profGridScale{font-variant-numeric:tabular-nums;color:#38516a;font-size:.93rem}
+.wb #profGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:var(--rule);gap:1px}
+.wb #profGrid button{min-width:0;width:100%;height:clamp(121px,16vh,176px);display:block;position:relative;padding:0;border:0;border-radius:0;background:#fff;cursor:crosshair}
+.wb #profGrid svg{display:block;width:100%;height:100%;pointer-events:none}
+.wb #profGrid button:hover{background:#f4f8fc}
+.wb #profGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue);background:#f0f6ff}
+.wb #profGrid button:focus-visible{z-index:1;outline:3px solid #995000}
+.wb #profDifferences:not([hidden]){margin-top:7px}
+.wb #profDifferenceBlock{break-inside:avoid;margin:14px 0}
+.wb #profDifferenceBlock h3{margin:0;font-size:1.04rem;letter-spacing:0}
+.wb #profDifferenceBlock :is(td,th){padding-block:5px}
+@media screen and (max-width:1060px){
+ .wb #profileView .wbtitle{gap:7px 10px}
+ .wb #profileView .profileModes{margin-left:0}
+ .wb #profileView .wbtitle>div:first-child{flex-basis:100%}
+ .wb #profileView .reset{margin-left:auto}
+}
+@media screen and (max-width:870px){
+ .wb #profGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wb #profGrid button{height:clamp(106px,14vh,149px)}
+ .wb #profGridScale{font-size:.875rem}
+ .wb #profGridLegend{font-size:.875rem}
+ .wb #profGridLegend .lineKey{gap:4px}
+ .wb #profGridLegend .lineKey i{width:17px}
+ .wb #profMatrix .chartHead h2{font-size:1.08rem}
+}
+@media screen and (max-width:620px){
+ .wb #profileView .profileModes{flex-basis:100%;order:3}
+ .wb .profileModes button{flex:1;padding-inline:4px}
+ .wb #profGrid button{height:111px}
+ .wb #profMatrix .chartHead{gap:3px 9px}
+}
+@media screen and (max-width:359px){
+ .wb #profGrid{grid-template-columns:1fr}
+}
+@media print{
+ .wb #profileView .profileModes{display:none}
+ .wb #profGrid{gap:0;background:white;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .wb #profGrid button{display:block!important;height:106pt;border:.5pt solid var(--rule);box-shadow:none!important}
+ .wb #profGrid button[aria-pressed=true]{border:1pt solid var(--blue)}
+ .wb #profMatrix label.inline{display:none}
+ .wb #profMatrix{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wb #profMatrix .chartHead{gap:3pt 8pt}
+ .wb #profGridLegend,.wb #profGridScale{font-size:9pt}
+ .wb #profileView #profDifferences{overflow:visible}
+ .wb #profileView #profDifferences table{min-width:0}
+ .wb #profileView #profDifferences :is(td,th){font-size:9pt;padding:2pt}
+}
+.wb #profAllDifferences table{margin-top:0}
+.wb #profAllDifferences thead th{position:sticky;top:0;background:#edf5ff}
+.wb #profAllDifferences tbody th{position:sticky;left:0;background:white}
+.wb #profAllDifferences :is(th,td){padding:6px 9px;font-size:.925rem}
+@media print{
+ .wb #profAllDifferences{max-height:none;overflow:visible}
+ .wb #profAllDifferences :is(th,td){position:static!important;padding:3pt;font-size:8pt;white-space:normal}
+}

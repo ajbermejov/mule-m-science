@@ -1,0 +1,154 @@
+#st{scroll-margin-top:12rem}
+.stpage .stTools,.stpage .stGroup,.stAxis,#caption,#legend,#legend button {
+ display:flex;align-items:center;flex-wrap:wrap
+}
+.stpage .stTools {justify-content:space-between;gap:8px 18px}
+.stpage .stGroup {gap:0}
+.stpage .stGroup button {padding:6px 13px;border-radius:0;margin-left:-1px;min-height:36px;font-size:.93rem}
+.stpage .stGroup button:first-child {margin:0;border-radius:4px 0 0 4px}
+.stpage .stGroup button:last-child {border-radius:0 4px 4px 0}
+.stpage .stGroup button[aria-pressed=true] {color:white;background:var(--blue);border-color:var(--blue);position:relative;z-index:1}
+.stpage #times::after {content:"ms";margin-left:8px;font-size:.9rem;color:var(--muted)}
+.stLayout {display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,27vw,400px);grid-template-areas:"wave knobs" "leads knobs";gap:14px clamp(18px,2.4vw,36px);align-items:start}
+.stPlot {grid-area:wave}
+.stPanel {grid-area:knobs;align-self:stretch}
+.stOverview {grid-area:leads;border-top:1px solid var(--rule);padding-top:12px;min-width:0}
+.stpage svg {display:block;max-width:100%}
+.stpage svg text {font:13px Plex,Arial,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+.stpage svg path {stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
+#legend {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 5px}
+#legend button {gap:6px;color:#15579d;border-color:var(--rule);font-size:.92rem;padding:6px 10px}
+#legend button:nth-child(2) {color:#b43900}
+#legend button:nth-child(3) {color:#006459}
+#legend i {width:23px;border-top:2px dashed}
+#legend button:nth-child(2) i {border-top:3px solid}
+#legend button:nth-child(3) i {border-top:3px dotted}
+#legend b {margin-left:auto;font:500 .91rem var(--mono);white-space:nowrap;letter-spacing:-.03em}
+#legend button[aria-pressed=false] {color:#52667c;background:#f6f8fa}
+#legend button[aria-pressed=false] span {text-decoration:line-through}
+#legend button[aria-disabled=true] {cursor:default}
+#ecg {width:100%;height:clamp(212px,28vh,317px);touch-action:pan-y;user-select:none;cursor:crosshair;margin-bottom:7px}
+#caption {gap:4px 22px;margin-top:12px;font-size:.94rem;font-variant-numeric:tabular-nums}
+#caption span:first-child {font-weight:600}
+#stDelta {color:#003a9c;font:550 1rem var(--mono);margin-left:auto}
+.stAxis {gap:10px;margin:8px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.stAxis>div {flex:1;font-size:.94rem;color:var(--muted)}
+#dial {width:46%;max-width:168px}
+.stpage #dial text {font-size:12px}
+#angle {display:block;color:#a93600;font:500 1.17rem var(--mono);margin:2px 0 9px}
+.stpage #reverse {font-size:.92rem;padding:5px 9px;min-height:36px}
+.stpage #params .knob {padding-top:12px}
+.stpage #params input {min-height:28px;padding:0}
+#interpret {border-top:1px solid var(--rule);padding-top:13px;margin:15px 0 0}
+#leads {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:9px}
+#leads button {min-width:0;padding:5px 7px;font-size:.91rem;text-align:left;border-color:var(--rule);font-weight:510}
+#leads span {float:right;font:480 .89rem var(--mono);color:#144674;letter-spacing:-.035em}
+#leads svg {width:100%;height:clamp(46px,6.6vh,74px);margin-top:2px}
+#leads button[aria-pressed=true] {background:#f0f6ff;color:#043baa;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+#leads button:hover,#legend button:hover {border-color:var(--blue)}
+#stReadings {max-width:100%;overflow:auto;margin-bottom:14px}
+#stReadings table {width:100%;border-collapse:collapse;font:400 .93rem var(--mono)}
+#stReadings :is(td,th) {text-align:right;padding:6px 9px;border-bottom:1px solid var(--rule);white-space:nowrap}
+#stReadings th {font:550 .93rem Plex,Arial,sans-serif}
+#stReadings th:first-child {text-align:left}
+#stReadings caption {text-align:left;margin-bottom:.6em;color:var(--muted);font:400 .95rem Plex,Arial,sans-serif}
+#stWarning {padding:10px 14px;border-left:3px solid var(--orange);background:#fff4ec;margin-bottom:12px}
+@media screen and (max-width:1210px) {
+ #leads button {padding:5px}
+ #legend button {gap:5px;padding:5px 6px}
+ #legend i {width:15px}
+ #leads span,#legend b {font-size:.85rem}
+}
+@media screen and (min-width:950px) and (max-height:850px) {
+ .stLayout {row-gap:8px}
+ .stpage .wbtitle {padding-block:11px}
+ .stpage .chartHead {margin-top:7px}
+ #legend {margin:7px 0 3px}
+ #legend button,.stpage .stGroup button {min-height:33px;padding-block:4px}
+ #ecg {height:clamp(177px,24.5vh,209px);margin-bottom:4px}
+ #caption {margin-top:7px}
+ .stOverview {padding-top:8px}
+ #leads {margin-top:6px}
+ #leads svg {height:clamp(38px,5.6vh,48px)}
+ #dial {max-width:128px}
+ .stpage #params .knob {padding-top:6px}
+ #interpret {padding-top:9px;margin-top:9px}
+}
+@media screen and (max-width:949px) {
+ .stLayout {grid-template-columns:1fr;grid-template-areas:"wave" "leads" "knobs"}
+ .stPanel {display:grid;grid-template-columns:180px 1fr;gap:0 24px}
+ .stAxis {grid-column:1;align-self:start;display:block;text-align:center;border:0}
+ #dial {width:100%;margin:auto}
+ #params {grid-column:2;grid-row:1/3;align-self:center}
+ .stpage #params .knob {padding-top:4px}
+ #interpret {grid-column:1/-1}
+}
+@media screen and (min-width:950px) and (max-width:1080px),screen and (max-width:745px) {
+ #legend button {flex-direction:column;flex-wrap:nowrap;gap:1px;font-size:.88rem}
+ #legend i {width:23px}
+ #legend b {margin:0}
+ #leads {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #leads svg {height:50px}
+ #caption {gap:4px 12px}
+}
+@media screen and (max-width:585px) {
+ .stpage .wbtitle {padding:14px 0 10px}
+ .stpage h1 {font-size:1.55rem}
+ .stpage .wbtitle p {font-size:.98rem}
+ .stpage .stGroup button {padding:6px 10px;font-size:.89rem}
+ .stpage .chartHead {margin-top:9px}
+ #ecg {height:223px}
+ #legend {gap:4px}
+ #caption {display:grid;grid-template-columns:auto auto;gap:3px 9px;font-size:.9rem}
+ #stDelta {margin:0;font-size:.94rem}
+ .stPanel {display:block}
+ .stAxis {display:flex;text-align:left;border-bottom:1px solid var(--rule)}
+ #dial {max-width:136px}
+ .stpage #params .knob {padding-top:8px}
+ #leads {gap:4px}
+ .stpage .saveBar button {width:100%}
+ .stpage .note {margin:0}
+}
+@media screen and (max-width:365px) {
+ #legend button {padding-inline:1px}
+ #legend b {font-size:.79rem}
+ #leads span {font-size:.81rem}
+ .stpage .stGroup button {padding-inline:7px}
+ .stpage #reverse {font-size:.85rem;padding-inline:5px}
+ .stpage .stPanel {padding-inline:10px}
+}
+@media print {
+ .stpage {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .stpage .wbtitle {padding:0 0 7pt}
+ .stpage h1 {font-size:16pt}
+ .stpage .wbtitle p,.stpage .hint,.stpage .stTools,.stpage .inline {font-size:9pt}
+ .stpage .wbtitle .stTools,.stpage .stPlot>.stTools,.stpage .stPanel input,#stKey,#interpret,.stpage details:not([open]) {display:none!important}
+ .stLayout {display:block;break-inside:avoid}
+ .stpage h2 {font-size:12pt}
+ .stpage .chartHead {margin:5pt 0}
+ #legend {margin:3pt 0}
+ #legend button,#leads button {display:block!important;appearance:none;font-size:9pt;min-height:0;padding:3pt}
+ #legend button {display:flex!important}
+ #legend b,#leads span {font-size:8pt}
+ #ecg {height:165pt;margin:0}
+ #caption,#stDelta {font-size:9pt;margin-top:3pt}
+ .stPanel {display:grid;grid-template-columns:1fr 3fr;gap:0 16pt;padding:6pt!important;margin:9pt 0;border-top:1px solid var(--navy)!important}
+ #params {grid-column:2;grid-row:1/3}
+ .stpage #params .knob {padding:1pt 0}
+ #params label,#params output {font-size:9pt}
+ .stAxis {margin:2pt 0 0;padding:0;border:0;gap:4pt}
+ .stAxis>div,#angle {font-size:8pt}
+ #dial {width:45pt}
+ .stOverview {padding-top:5pt}
+ .stpage #phase {appearance:none;border:0;min-height:0;font-size:10pt;padding:0}
+ #leads {gap:3pt;margin-top:5pt}
+ #leads svg {height:32pt}
+ .stpage .notice {font-size:9pt;margin-top:4pt;padding:4pt 0}
+}
+@media print {
+ .stpage .wbtitle::before {content:"MULE-M · Synthetic ST model 1.9.0";flex-basis:100%;font-size:9pt}
+ #leadTitle::after {content:"  ·  " attr(data-baseline);font-size:9pt;font-weight:400}
+ #stReadings {overflow:visible}
+ #stReadings table,#stReadings th,#stReadings td {font-size:8pt;white-space:normal}
+ #stReadings td,#stReadings th {padding:3pt}
+}

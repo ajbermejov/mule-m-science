@@ -86,7 +86,7 @@ function simular(d,y,tipo){
     const v=t-95-d;
     return eje(v)+y*Math.max(0,Math.min(1,(v-38)/6,(96-v)/6));
   });
-  return {a,b,fit:Alineacion.medir(A,B,95,95+Math.round(d))};
+  return {A,B,a,b,fit:Alineacion.medir(A,B,95,95+Math.round(d))};
 }
 
 // DOM access stays inside the exercise. Neither viewer supplies its data.
@@ -157,7 +157,9 @@ function graph(){
     text(X(j-30)-8,level+4,label,'end',color);
   }
 }
-function update(){
+function update(save=true){
+  write('notice','');
+  write('status','');
   const [shift,delta,da,db]=['shift','delta','a','b'].map(key=>{
     const input=control(key),x=Number(input.value);
     const label=display(x,key==='shift'?1:0)+(key==='delta'?' µV':' ms');
@@ -192,6 +194,7 @@ function update(){
     write('feedback',(activa?'Aligned. ':'Unaligned. ')+'Measured ΔY is '+signed(value)+'. Error relative to the imposed change is '+signed(value-delta)+'. '+note);
   }
   graph();
+  if(save)remember(stateURL());
 }
 function markers(a,b){
   control('a').value=a;control('b').value=b;activa=true;update();
@@ -211,11 +214,119 @@ for(const [id,delta] of [['plus',5],['minus',-5]]){
   control('full-'+id).addEventListener('click',()=>example(-17,delta));
   control('half-'+id).addEventListener('click',()=>example(-16.5,delta));
 }
-function reveal(){
-  if(location.hash==='#alignment')panel.open=true;
+// The session stores only the inputs. All measurements are recalculated locally.
+const qualityModes={all:'todas',mixed:'dos',flat:'cuatro'};
+const settingsKeys=['shift','delta','a','b','quality','align'];
+const sessionInfo={format:'MULE-M/J-point/1',website:'1.3.0',laboratory:'1.9.0',sample_rate_Hz:1000};
+const filename='MULE-M-1.3.0-J-point';
+const variant=()=>Object.keys(qualityModes).find(k=>qualityModes[k]===control('quality').value);
+function settings(){
+  return {shift:+control('shift').value,delta:+control('delta').value,
+    a:+control('a').value,b:+control('b').value,quality:variant(),align:Number(activa)};
 }
+function exactKeys(data,keys){
+  return data!==null&&typeof data==='object'&&!Array.isArray(data)&&
+    Object.keys(data).length===keys.length&&keys.every(k=>Object.hasOwn(data,k));
+}
+function valid(s){
+  if(!exactKeys(s,settingsKeys)||!Object.keys(qualityModes).includes(s.quality)||![0,1].includes(s.align))return false;
+  return ['shift','delta','a','b'].every(k=>{
+    const v=s[k],input=control(k);
+    return Number.isFinite(v)&&v>=+input.min&&v<=+input.max&&Number.isInteger((v-input.min)/input.step);
+  });
+}
+function applySettings(s){
+  for(const key of ['shift','delta','a','b'])control(key).value=s[key];
+  control('quality').value=qualityModes[s.quality];
+  activa=!!s.align;
+}
+const stateURL=()=>localLink(settings(),'alignment');
+function readLink(query){
+  if(query.length>240)return;
+  const args=new URLSearchParams(query);
+  if([...args].length!==settingsKeys.length||!settingsKeys.every(k=>args.has(k)))return;
+  const s=Object.fromEntries(args);
+  for(const k of ['shift','delta','a','b','align']){
+    if(!/^-?\d{1,2}(?:\.5)?$/.test(s[k]))return;
+    s[k]=Number(s[k]);
+  }
+  if(valid(s))return s;
+}
+function reveal(){
+  const hash=location.hash;
+  if(hash==='#alignment'||hash.startsWith('#alignment?')){
+    panel.open=true;
+    const preset=hash==='#alignment';
+    const s=preset?null:readLink(hash.slice('#alignment?'.length));
+    applySettings(s||{shift:-17,delta:0,a:0,b:0,quality:'all',align:1});
+    update(false);
+    if(!preset&&!s)write('notice','The link contains invalid or incomplete settings. The exercise shows the defaults.');
+  }else update(false);
+}
+control('link').onclick=()=>clip(sharePath(stateURL()),control('status'));
+control('save').onclick=()=>{
+  const text=JSON.stringify({...sessionInfo,settings:settings()},null,2);
+  download(filename+'.json',text+'\n','application/json');
+};
+control('load').onclick=()=>control('file').click();
+control('file').onchange=async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>4096)throw Error();
+    const data=JSON.parse(await file.text());
+    if(!exactKeys(data,[...Object.keys(sessionInfo),'settings'])||
+      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k])||!valid(data.settings))throw Error();
+    applySettings(data.settings);
+    update();
+    write('status','Session restored. The exercise recalculated the measurements.');
+  }catch{
+    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0.');
+  }
+};
+function exportCSV(){
+  const {q,ja,jb,applied}=current,f=q.fit,s=settings();
+  const leads=['I','II','V1','V2','V3','V4','V5','V6'];
+  const header=['time_ms','Y_A_uV','Y_B_raw_uV','Y_B_display_uV','A_node_weight','B_node_weight',
+    ...leads.map(k=>'A_'+k+'_uV'),...leads.map(k=>'B_'+k+'_uV'),
+    'shift_B_ms','imposed_delta_Y_uV','J_shift_A_ms','J_shift_B_ms','quality_B','alignment_requested',
+    'estimated_shift_ms','applied_shift_ms','lead_votes','total_leads','accepted','rejection_reasons',
+    'window_A_start_ms','window_A_end_ms','window_B_raw_start_ms','window_B_raw_end_ms',
+    'mean_Y_A_uV','mean_Y_B_uV','delta_Y_uV','error_uV','sign','sample_rate_Hz','website','laboratory','source'];
+  const validFit=f.valido;
+  const measure=v=>validFit?v:'';
+  const meanA=validFit?Alineacion.media(q.a,95+ja):null;
+  const meanB=validFit?Alineacion.media(q.b,95+jb+applied):null;
+  const value=validFit?meanB-meanA:null;
+  const labels={canales:'insufficient_leads',votos:'insufficient_votes',limite:'shift_limit',
+    forma:'correlation',dispersion:'dispersion',sentidos:'direction_disagreement',
+    inicio:'onset',influencia:'influence',sin_informacion:'no_information',
+    soporte:'insufficient_samples',frecuencia:'sampling_rate'};
+  const reasons=validFit?'':f.razon.split('+').map(k=>labels[k]||'other').join('|');
+  const source='https://mule-m.org/research-objectives.html#alignment?'+new URLSearchParams(s);
+  const values=[s.shift,s.delta,s.a,s.b,s.quality,s.align,measure(f.d),applied,f.votos||0,8,Number(validFit),
+    reasons,measure(ja-30),measure(ja),measure(jb+applied-30),measure(jb+applied),
+    measure(meanA),measure(meanB),measure(value),measure(value-s.delta),control('sign').textContent,
+    sessionInfo.sample_rate_Hz,sessionInfo.website,sessionInfo.laboratory,source];
+  // At 1,000 Hz each exported row spans 1 ms. The two means use 16 nodes at 2 ms intervals.
+  function weight(t,j){
+    const gap=j-t;
+    if(!validFit)return '';
+    if(gap<0||gap>30||gap%2)return 0;
+    return (gap===0||gap===30)?0.5:1;
+  }
+  const rows=q.a.map((v,i)=>{
+    const t=i-95,u=i+applied,k=Math.floor(u),fraction=u-k;
+    let shown='';
+    if(u>=0&&u<=q.b.length-1)shown=fraction?q.b[k]*(1-fraction)+q.b[k+1]*fraction:q.b[k];
+    return [t,v,q.b[i],shown,weight(t,ja),weight(t,jb),...q.A[i],...q.B[i],...values];
+  });
+  download(filename+'.csv',linesCSV([header,...rows]),'text/csv');
+}
+control('csv').onclick=exportCSV;
 window.addEventListener('hashchange',reveal);
-window.addEventListener('pageshow',update);
+window.addEventListener('pageshow',reveal);
 const shortcut=document.getElementById('aj-shortcut');
 if(shortcut)shortcut.addEventListener('click',()=>{panel.open=true;panel.querySelector('summary').focus({preventScroll:true})});
 panel.addEventListener('toggle',graph);
@@ -232,9 +343,8 @@ function requestGraphFit(){
 }
 new ResizeObserver(requestGraphFit).observe(panel.querySelector('.aj-plot'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fitGraph()});
-reveal();
-update();
 panel.querySelector('.aj-live').hidden=false;
+reveal();
 
 
 })();

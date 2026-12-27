@@ -88,6 +88,13 @@
 #alignment .aj-method p:last-child{grid-column:1/-1;max-width:none}
 #alignment .aj-method b{color:var(--aj-ink)}
 #aj-shortcut{display:block;width:fit-content;margin-top:6px;font-size:.94rem;font-weight:560}
+#alignment .aj-export{margin-top:15px}
+#alignment .aj-export .aj-presets{margin:0 0 8px}
+#alignment .aj-export p{color:var(--aj-sub);font-size:.91em;max-width:none}
+#alignment #aj-status:not(:empty){font-weight:550;margin-bottom:8px;color:var(--aj-ink)}
+#alignment #aj-notice:not(:empty){border-left:3px solid var(--aj-b);background:#fff4ec;padding:9px 12px;margin:12px 0}
+#alignment #aj-csv{background:var(--aj-action);color:white;border-color:var(--aj-action)}
+#alignment #aj-csv:hover{background:#09375e}
 @container aj (max-width:895px) {
   #alignment .aj-boundary{grid-template-columns:1fr}
   #alignment .aj-stage{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -121,7 +128,7 @@
   #alignment .aj-inside{padding:6px 0}
   #alignment .aj-method{break-inside:avoid}
   body[data-kind="br"] main:has(#alignment[open]) .tools{margin:8px 0;padding:6px 0}
-  #alignment .aj-presets,#alignment input[type=range],#aj-shortcut{display:none}
+  #alignment .aj-export,#alignment .aj-presets,#alignment input[type=range],#aj-shortcut{display:none}
   #alignment .aj-stage{display:block;break-inside:avoid}
   #alignment .aj-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:8px 12px}
   #alignment .aj-quality{grid-column:1/-1;display:flex;align-items:center;gap:12px}
