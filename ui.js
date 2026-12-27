@@ -48,7 +48,7 @@ function curve({a,b=null,t0=0,dt=1,pos=null,range=null,ylabel='mV',xlabel='Time 
  for(let j=0;j<=n;j++){
  let t=j*(N-1)/n,x=X(t);str+=grid(x,u,x,v,'#d7e3ef')+text(x,v+20,+((t0+t*dt).toFixed(3)),j===n?'end':j===0?'start':'middle')
  }
- for(let y of [-mx,0,mx])str+=grid(p,Y(y),q,Y(y),Y(y),y===0?'#5f748d':'#d7e3ef')+text(p-5,Y(y)+4,+y.toPrecision(3),'end')
+ for(let y of [-mx,0,mx])str+=grid(p,Y(y),q,Y(y),y===0?'#5f748d':'#d7e3ef')+text(p-5,Y(y)+4,+y.toPrecision(3),'end')
  for(let [i,src] of [a,b].entries())if(src)str+='<polyline stroke="'+(i?'#006760':'#0040bd')+'" stroke-width="2.3" '+(i?'stroke-dasharray="7 4"':'')+' fill="none" points="'+src.map((y,j)=>X(j).toFixed(2)+','+Y(y).toFixed(2)).join(' ')+'"/>'
  if(pos!==null){
  let x=X(pos);str+=grid(x,u,x,v,mark?'#082344':'#b43900')
