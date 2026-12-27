@@ -95,11 +95,22 @@
  #model10 .ten-steps button{font-size:.90rem;padding:5px 7px}
 }
 @media print{
- #model10{container-type:normal;break-inside:avoid}
+ /* Keep the comparison below the ECG, beside the mesh caption. */
+ #model10{
+  container-type:normal;break-inside:avoid;
+  display:grid;grid-template-columns:32fr 68fr;column-gap:12px;align-items:start
+ }
+ #model10 .ten-header{grid-column:1/-1}
+ #model10 .ten-layout{display:contents}
+ #model10 .ten-mesh{grid-row:2/4}
+ #model10 .ten-mesh figcaption a{white-space:nowrap}
+ #model10 #ecg figcaption{text-wrap:balance}
+ #model10 .ten-study{grid-column:2;display:block;margin-top:8px;padding-top:8px}
+ #model10 .ten-study .ten-links{display:flex;gap:4px 18px;margin-top:5px}
+ #model10 .ten-study .ten-links a{min-height:0}
  #model10 .ten-bar.ten-slider,#model10 .ten-links,#model10 .ten-angles,#model10 .ten-steps,#model10 .ten-turns{display:none}
  #model10 #field{display:block}
  #model10 .object{width:95%;max-width:210px}
- #model10 .ten-layout{display:grid;grid-template-columns:32fr 68fr;gap:12px}
  #model10 .wave{height:158px}
  #model10 #reading{font-size:.92rem}
  #model10 .ten-lead select{appearance:none;min-height:0;padding:0;border:none}
