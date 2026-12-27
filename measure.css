@@ -520,3 +520,8 @@
  #case08 #m8-printTrace svg{display:block;width:100%;height:auto}
  #case08 .signals:has(#m8-printTrace svg) #m8-chart{display:none}
 }
+
+.benchHead .toCalc{white-space:nowrap;font-weight:580;font-size:.94rem;padding:6px 0}.benchHead>div{flex-wrap:wrap}@media screen and (min-width:901px) and (max-width:1490px){.benchHead #m8-reset span,.benchHead #openRecord span{display:none}}@media(max-width:720px){.benchHead .toCalc{font-size:.86rem}}@media print{.benchHead .toCalc{display:none}}
+
+#case08 .practiceTag{font-size:.875rem;font-weight:600;color:#25496f;border-right:1px solid #9db4ca;padding-right:10px}
+@media screen and (max-width:760px){#case08 .question08{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}#case08 .practiceTag{border:0;padding:0;line-height:1.2}#case08 #m8-step{grid-area:1/2/3/3}#case08 .question08[hidden]{display:none}}

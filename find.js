@@ -1,6 +1,7 @@
 'use strict'
 ;(()=>{
 const catalog=[
+ ['Module 08   Electrode placement and the 12-lead ECG','electrodes.html','Module 08 8 move electrode placement cardiac heart thorax KCL LL node 4466 Wilson 12 leads local experiment simulation calculation'], 
  ['ECG leads and electrode potentials','index.html#thorax','Module 08 8 twelve leads 12 derivations lead II chest precordial Figure 1 KCL 01 Einthoven voltage 08 torso thorax electrodes Wilson terminal QRS I II III aVR aVL aVF V1 V2 V3 V4 V5 V6 ECG EKG'],
  ['Classroom activities and worksheets','education.html#activities','Exercise activity student teacher worksheet answer solutions Teachers students worksheet handout printed activities practice answer keys instructor guides education'],
  ['Research objectives','research-objectives.html','Open clinical research questions collaboration studies methods'],
@@ -8,7 +9,7 @@ const catalog=[
  ['Licenses and disclosures','licenses.html#uses','license terms conditions copyright reuse rights Permissions copyright reuse fair use commercial noncommercial images figures software license'],
  ['Contact and permissions','index.html#contact','Contact permissions rights email reuse Contact Alejandro Bermejo author write request license permission private use email bermejo@mule-m.org course teaching research collaboration issue problem report contact address'],
  ['Cardiac mesh and ECG','index.html#model10','Module 10 simulation ECG animation Rotate mesh KCL ECG playback rhythm 10 electrode V6'],
- ['Laboratory modules','laboratory.html','Module 01 1 05 5 idealized torso cell guide Simulation modules models profiles heart thorax choose laboratory'],
+ ['Cardiac electrophysiology experiments','laboratory.html','Module 01 1 05 5 idealized torso cell guide simulation modules models profiles heart thorax directory laboratory'],
  ['Lead II and rounding','lesson.html','Figure 1B Module 08 8 Einthoven sum leads I III limb precision decimals practice'],
  ['Electrode position','compare.html?case=position','Figure 1C Module 08 8 LL location move electrode limb torso chest practice'],
  ['Activation and the surface ECG','compare.html?case=protocol','Figure 1D Module 08 8 09 9 10 Cell potential depolarization conduction 08 09 10 comparison'],
@@ -21,7 +22,7 @@ const catalog=[
  ['30-minute class on lead weights','education.html#class','Module 12 lead weighting model selection class plan Class instructor lesson students worksheet teacher handout teach weights RMSE'],
  ['Membrane voltage and propagation','education.html#beat','Module 09 9 lead II Potential cell transmembrane activation 319 ms Beeler Reuter'],
  ['Textbook, workbook and appendix','education.html#books','Manual worked problems reading exercises books chapters PDF textbook anexo'],
- ['Chapters 25 and 26','education.html#pilots','Exercises problems 55 56 57 58 59 60 pilots Brugada ventricular tachycardia VT appendix handouts'],
+ ['Ventricular electrophysiology, chapters 25 and 26','education.html#pilots','Exercises problems 55 56 57 58 59 60 pilots Brugada ventricular tachycardia VT appendix handouts'],
  ['Research experiments','research.html','Open questions model limits data research'],
  ['Forward problem of electrocardiography','research-objectives.html#forward','Research computational ECG direct source conductivity anatomy'],
  ['Inverse problem of electrocardiography','research-objectives.html#inverse','Research ECG imaging ECGI recovery bounds identifiability'],
@@ -36,18 +37,18 @@ const catalog=[
  ['Repolarization and ion channels','research-objectives.html#repolarization','Research currents ion APD action potential duration'],
  ['Reproduce the model comparison','reproducibility.html','Module 12 model weighting RMSE protocol Reproducibility tables data formula tolerance metric root mean square errors'],
  ['Reconstruct all 12 leads','reproducibility.html#thorax','Module 08 8 voltage lead calculation Einthoven Wilson electrode reference central terminal reproduction'],
- ['Papers, data and citations','publications.html','Cite MULE-M manuscript publications bibliography literature references textbook software'],
- ['Check the calculation independently','contribute.html#replication','Replication reuse contribution calculation model evaluation'],
+ ['Publications, data, and citations','publications.html','Cite MULE-M manuscript publications bibliography literature references textbook software'],
+ ['Independent verification','contribute.html#replication','Replication reuse contribution calculation model evaluation'],
  ['Propose a study','contribute.html#study','Contribution collaboration research team hypothesis method authorship'],
  ['Forum and project notes','forum.html#answers','Questions answers help common FAQ support search'],
- ['Prepare a discussion','forum.html#post','GitHub discussions ideas problem issue Forum ideas suggestions improvement post github collaboration comment proposal'],
- ['Datasets, models and credits','licenses.html#data','Source third party licensing PTB-XL KCL Glasgow BodyParts3D Gerach STAFF III HUCA Leipzig data rights attribution'],
+ ['Discussion drafts','forum.html#post','GitHub discussions ideas problem issue Forum ideas suggestions improvement post github collaboration comment proposal'],
+ ['Datasets, models, and credits','licenses.html#data','Source third party licensing PTB-XL KCL Glasgow BodyParts3D Gerach STAFF III HUCA Leipzig data rights attribution'],
  ['Software and fonts','licenses.html#software','Copyright dependencies license font typefaces'],
  ['Privacy and clinical limits','licenses.html#disclosures','Disclosures privacy clinical limits Disclosure privacy disclaimer health data clinical use limitations'],
  ['About MULE-M','about.html','Author Alejandro Bermejo Valdes name project scope licenses'],
  ['Release history','updates.html','Versions updates changelog GitHub changes new features 1.8.1 1.8.0 1.0.0 1.1.0 scientific website history release laboratory'],
-["Module 01   Isolated action potential", "https://ajbermejov.github.io/MULE-M/laboratorio.html#celula", "Module 01 Cardiac cell Beeler Reuter Mitchell Schaeffer second pulse CSV full laboratory"],
-["Module 01   Cell profiles and 12-lead ECG", "https://ajbermejov.github.io/MULE-M/laboratorio.html#celula-profiles", "Module 01 Cardiac cell T wave ventricular profiles O Hara Rudy cursor JSON CSV full laboratory"],
+["Module 01   Isolated action potential", "cell.html", "Module 01 Cardiac cell Beeler Reuter Mitchell Schaeffer second pulse CSV stimulus APD90 simulation"],
+["Module 01   Cell profiles and 12-lead ECG", "cell.html#profiles", "Module 01 Cardiac cell T wave ventricular profiles O Hara Rudy cursor JSON CSV projection calculation"],
 ["Chapter 20   From a cardiac cell to the T wave", "education.html#cell-profiles", "Cell profiles 12 lead ECG manual chapter 20 textbook T wave teaching"], ["Module 02   Tissue propagation (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#tejido", "Module 02 Tissue propagation"], ["Module 03   Bidomain (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#bidominio", "Module 03 Bidomain"], ["Module 04   Torso potentials (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#torso", "Module 04 Torso potentials"], ["Module 05   Twelve leads (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#ecg", "Module 05 Twelve leads"], ["Module 06   Integrated ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#integracion", "Module 06 Integrated ECG"], ["Module 07   3D heart (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#corazon", "Module 07 3D heart"], ["Module 08   Heart and thorax", "index.html#thorax", "Module 08 Heart and thorax"], ["Module 09   Multiscale integration (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#multiescala", "Module 09 Multiscale integration"], ["Module 10   3D bidomain", "index.html#model10", "Module 10 3D bidomain"], ["Module 11   Measured ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#validacion", "Module 11 Measured ECG"], ["Module 12   Optimization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion", "Module 12 Optimization"], ["Module 13   Personalization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#personalizacion", "Module 13 Personalization"], ["Module 14   Imaging anatomy (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#imagenes", "Module 14 Imaging anatomy"], ["Module 15   Individual assessment (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#validacion3d", "Module 15 Individual assessment"], ["Module 16   3D fitting (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion3d", "Module 16 3D fitting"], ["Module 17   Paired ECGs (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#clinica", "Module 17 Paired ECGs"], ["Module 18   Simulated centers (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#multicentrica", "Module 18 Simulated centers"], ["Module 19   Simulated registry (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#prospectiva", "Module 19 Simulated registry"], ["Module 20   Simulated countries (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#internacional", "Module 20 Simulated countries"], ["Move an electrode in the full laboratory", "https://ajbermejov.github.io/MULE-M/laboratorio.html#torax", "move an electrode change position lead thorax adjust"], ["Rotate the torso and measure a lead", "index.html#thorax", "rotation heart view simulation zoom play cursor presentation"]
 ]
 const button=get('openFinder'),box=get('finder'),input=get('find'),list=get('findList')
@@ -85,7 +86,7 @@ function update(){
  })
  li.append(a);list.append(li)
  }
- get('findStatus').textContent=!term?'Common destinations':!found.length?'No matches. Try a lead, a clinical term, or a module number.':found.length+(found.length===1?' result':' results')
+ get('findStatus').textContent=!term?'Common destinations':!found.length?'No matches. Search by lead, clinical term, or module number.':found.length+(found.length===1?' result':' results')
 }
 function close(refocus=true){
  box.hidden=true;button.setAttribute('aria-expanded','false')

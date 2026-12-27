@@ -1,17 +1,17 @@
 MULE-M 1.8.0
 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 
-Transfer of lead reasoning
-Can students transfer a rule to an unfamiliar configuration?
+Transfer of ECG lead calculations to unfamiliar configurations
+The primary task is to calculate a lead voltage for an electrode configuration that students have not seen during instruction.
 
 Protocol
-Compare a guided class with an equally long worked example. Use a baseline assessment, an unseen problem, and a delayed retest. Use 30 minutes per arm. The unit of analysis is a learner, with class clustering addressed.
+Compare guided instruction with a worked example of equal duration (30 minutes per arm). Assess learners at baseline, on a previously unseen problem, and at a delayed retest. Analyze individual learners and account for clustering by class.
 
 Evidence and decision
-The reference calculation closes within 10⁻⁸ mV on the unrounded signal. No learning outcomes have been collected. Prespecify a meaningful score difference and uncertainty interval. A result below that margin would not support the proposed benefit.
+The unrounded reference calculation agrees within 10⁻⁸ mV. No learning outcomes have been collected. Prespecify a meaningful difference in scores and the uncertainty interval to report. A difference below that margin would not support the proposed benefit.
 
-Contribution and limitations
-An education group could independently score masked sample responses. Obtain approval before recruitment. The public exercise stores no learner data.
+Independent check and limitations
+A separate team of educators could score masked sample responses. Obtain approval before recruitment. The public exercise stores no learner data.
 
 Input and methods
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/TORSO.md
@@ -19,4 +19,4 @@ https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c
 Local exercise
 lesson.html?mode=free&at=186
 
-Use the source terms for each component. The archive supports recalculation only. Regenerating simulations requires additional resources.
+The terms for each source apply. The archive supports recalculation only. Regenerating the simulations requires additional resources.

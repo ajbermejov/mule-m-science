@@ -4,19 +4,19 @@ MULE-M 1.8.0
 
 Arrhythmia detection in implantable cardioverter-defibrillators
 
-Proposed research question
+Research objective
 
-Which sensing errors lead to inappropriate detection, and which delay recognition of ventricular arrhythmia?
+Distinguish sensing errors that trigger inappropriate detection from those that delay recognition of ventricular arrhythmia.
 
-Review stored electrograms, marker channels, and device settings against independent episode adjudication. Include recordings from independent monitoring to investigate missed events that the device never stored.
+Independent adjudication of each episode would provide a reference for reviewing stored electrograms, marker channels, and device settings. Independent monitoring would help identify missed events that the device never stored.
 
-Measure missed and delayed detections, time to detection, and false detections. Report inappropriate antitachycardia pacing and shocks separately, with observation time and clustering by patient.
+Measure missed and delayed detections, time to detection, and false detections. Report inappropriate antitachycardia pacing and shocks separately, accounting for observation time and clustering by patient.
 
 This study requires data from device clinics. A surface ECG alone cannot reconstruct sensing behavior. The proposed analyses are retrospective and do not prescribe device settings.
 
 Reproducible preliminary check
 
-What changes when the sensing marker shifts?
+The timing analysis examines how shifting a sensing marker affects the measured intervals.
 
 Teaching diagram. Use the synthetic V1 example at 500 Hz. Count beats beginning at 2,068 ms, 280 ms apart, in [2,000, 5,360) ms.
 
@@ -28,7 +28,7 @@ Implement an independent event counter and document discrepant intervals. This d
 
 Scope
 
-The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
 Experiment
 

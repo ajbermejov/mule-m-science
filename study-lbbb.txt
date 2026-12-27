@@ -4,23 +4,23 @@ MULE-M 1.8.0
 
 Left bundle branch block and cardiac resynchronization
 
-Proposed research question
+Research objective
 
-Which ECG features identify proximal conduction block, and which predict the response to resynchronization?
+Evaluate ECG features for identifying proximal conduction block and for predicting the response to resynchronization.
 
-Compare existing ECG definitions with septal conduction mapping in a mechanistic study. In a separate longitudinal cohort, test whether the electrical phenotype adds information beyond QRS duration, ventricular function, and scar burden.
+A mechanistic study would compare existing ECG definitions with septal conduction mapping. A separate longitudinal cohort would test whether the electrical phenotype adds information beyond QRS duration, ventricular function, and scar burden.
 
 Measure agreement with mapping. Predefine the follow-up interval for changes in left ventricular end-systolic volume and report clinical outcomes separately. Estimating treatment benefit requires a valid comparator.
 
-This project requires an electrophysiology and heart failure collaboration with paired recordings, imaging and follow-up. An ECG pattern alone cannot establish treatment benefit.
+The study requires collaboration between electrophysiology and heart failure teams, with paired recordings, imaging, and follow-up. An ECG pattern alone cannot establish treatment benefit.
 
 Reproducible preliminary check
 
-Do two protocols produce the same QRS voltage?
+The preliminary comparison uses QRS voltage at the same time in two simulation protocols.
 
 Simulation. Compare kcl01-08.csv and kcl01-3mm.csv at 202 ms. Grid spacing for module 10 is 3 mm.
 
-II measures −0.440 and +0.266 mV respectively, within 0.001 mV. These protocols differ in more than one respect.
+Lead II measures −0.440 and +0.266 mV, respectively, within 0.001 mV. These protocols differ in more than one respect.
 
 Independent contribution
 
@@ -28,7 +28,7 @@ Match activation and geometry before comparing conduction changes. A residual af
 
 Scope
 
-The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
 Experiment
 

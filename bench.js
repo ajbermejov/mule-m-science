@@ -35,8 +35,8 @@ function setup(key,style,read=false){
  get('forecast').hidden=mode==='free'
  for(const n of ['free','guided'])get(n).setAttribute('aria-pressed',mode===n)
  get('openlab').href=labUrl+lab
- get('review').textContent='For your next session: '+review
- get('resources').innerHTML='<a href="class/'+key+'-student.html" target="_blank" rel="noopener">Student worksheet</a><a href="class/'+key+'-instructor.html" target="_blank" rel="noopener">Instructor key</a><a href="'+refRoot+ref+'">Source protocol ↗</a><a href="education.html#activities">All activities</a>'
+ get('review').textContent='Follow-up exercise. '+review
+ get('resources').innerHTML='<a href="class/'+key+'-student.html" target="_blank" rel="noopener">Student worksheet</a><a href="class/'+key+'-instructor.html" target="_blank" rel="noopener">Instructor guide</a><a href="'+refRoot+ref+'">Source protocol ↗</a><a href="education.html#activities">All activities</a>'
  get('choices').innerHTML=inputs[key]
  const srcLink=document.querySelector('.assets a')
  srcLink.href=refRoot+ref;srcLink.textContent='Source protocol ↗'
@@ -94,7 +94,7 @@ function calculate(key,s){
  pair(r,v,'I + III after rounding','Rounded II',t)
  rows=[['Lead','Original (mV)','Displayed (mV)'],...['I','III','II'].map(l=>[l,num(torso[l][t],9),num(torso[l][t],j)])]
  data[0].push('I (mV)','III (mV)','II (mV)');torso.I.forEach((v,i)=>data[i+1].push(v,torso.III[i],torso.II[i]))
- info='The signals overlap where the values agree. Across all 701 samples, the unrounded identity holds within 10⁻⁸ mV. Add LA − RA and LL − LA before rounding to recover LL − RA. <a href="kcl01-08.csv">Electrode data</a>.'
+ info='The traces overlap wherever the values agree. In all 701 samples, the unrounded voltages satisfy Einthoven’s law to within 10⁻⁸ mV. Add LA − RA and LL − LA before rounding to recover LL − RA. <a href="kcl01-08.csv">Electrode data</a>.'
  }else if(key==='position'||key==='protocol'){
  let shift=key==='position',l=shift?'II':ch,a=torso[l],b=shift?m.ll:recordedLeads[l].slice(0,701)
  if(!shift)origin='Simulation. MULE-M modules 08 and 10, KCL 01. Qian and Bishop, CC BY 4.0, adapted by MULE-M.'
@@ -110,12 +110,12 @@ function calculate(key,s){
  const read=x=>{let r=median(x.slice(140,160)),j=median(x.slice(275+o,286+o));return [r,j,j-r].map(v=>num(v,3))}
  rows=[['Fraction','Reference (µV)','Window (µV)','ST (µV)'],['0%',...read(a)],[s.fraction+'%',...read(b)]]
  desc='Lead II at J + '+o+' ms. ST displacement at 0% is '+read(a)[2]+' µV and at '+s.fraction+'% is '+read(b)[2]+' µV.'
- info='J is at 60 ms. Subtract the median over −80 to −61 ms from the median over '+(55+o)+' to '+(65+o)+' ms, inclusive. The marker denotes the center sample. Vector amplitude 260 µV, θ = 65°, β = 20°.'
+ info='J is at 60 ms. Subtract the median over −80 to −61 ms from the median over '+(55+o)+' to '+(65+o)+' ms, inclusive. The marker indicates the center sample. The vector has an amplitude of 260 µV, with θ = 65° and β = 20°.'
  }else if(key==='mesh'){
  origin='Simulation. MULE-M ord-checks.csv, pacing at −X, first beat, 0.00625 ms time step.'
  let r=m.mesh.filter(r=>r.metric===s.metric),z=[0,2].map(i=>[r[i].run,r[i+1].dmean-r[i].dmean,r[i+1].gx-r[i].gx])
  desc='Change in regional duration contrast (−X minus +X) with '+s.metric+'. Run u: '+signed(z[0][1],5)+' ms. Run v: '+signed(z[1][1],5)+' ms.'
- legend='Change in duration contrast (ms). Blue: run u. Green: run v.'
+ legend='Change in duration contrast (ms). Blue shows run u and green shows run v.'
  svg=compareBars(z,'ms',desc)
  rows=[['Run','Change in contrast (ms)','Change in Gx (mV·ms)'],...z.map(([a,b,c])=>[a,signed(b,6),signed(c,6)])]
  data=[['Run','Case','Marker','Mean −X (ms)','Mean +X (ms)','Contrast (ms)','Gx (mV·ms)'],...r.map(v=>[v.run,v.case,v.metric,v.mean_minus,v.mean_plus,v.dmean,v.gx])]
@@ -124,27 +124,27 @@ function calculate(key,s){
  origin='Simulation. MULE-M coupled spheres, pacing at −X, no shell.'
  let z=m.sphere.slice(2*s.pair,2*s.pair+2).map(([v,a,b,g],i)=>[i?'B':'A',v,a,b,b-a,g])
  desc='APD90 contrast (+X minus −X) at '+get('pair').selectedOptions[0].textContent+'. A: '+signed(z[0][4])+' ms. B: '+signed(z[1][4])+' ms.'
- legend='APD90 contrast (ms). Blue: A. Green: B.'
+ legend='APD90 contrast (ms). Blue shows sphere A and green shows sphere B.'
  svg=compareBars(z.map(r=>[r[0],r[4]]),'ms',desc)
  data=[['Sphere','λ','Mean −X (ms)','Mean +X (ms)','Contrast (ms)','Gx (mV·ms)'],...z]
  rows=[data[0],...z.map(([a,b,...rest])=>[a,b,...rest.map(v=>num(v))])]
- info='Report the sign of Gx separately. This exercise uses the opposite subtraction order to the mesh exercise. Reversing the contrast convention reverses the sign of that contrast.'
+ info='Report the sign of Gx separately. Here the order of subtraction is the reverse of the order in the mesh exercise. Reversing the order changes the sign of the contrast.'
  }else if(key==='brugada'){
  origin='Teaching diagram. MULE-M Brugada pattern, first example.'
  let i=t/10,a=m.br,b=a.map(x=>1.26*x);pair(a,b,'V1','V2',i,10)
  const read=x=>[num(x[i]-x[18],4),num((x[i+8]-x[i])/.08,4)]
  rows=[['Lead','J minus reference (mV)','Slope (mV/s)'],['V1',...read(a)],['V2',...read(b)]]
  desc='At '+t+' ms relative to the 180 ms reference, V1 measures '+read(a)[0]+' mV and V2 measures '+read(b)[0]+' mV.'
- info='Slope = [V(J + 80 ms) − V(J)] / 0.080 s. The diagram has 100 samples per second.'
+ info='Slope = [V(J + 80 ms) − V(J)] / 0.080 s. The sampling rate is 100 samples per second.'
  }else if(key==='vt'){
- origin='Teaching diagram. MULE-M synthetic wide complex tachycardia, 500 Hz.'
+ origin='Teaching diagram. MULE-M synthetic wide-complex tachycardia, 500 Hz.'
  pair(m.vt,m.vt.map(v=>-.68*v),'V1','II',first/2,2)
  let right=+svg.match(/width="(\d+)"/)[1]-22,bottom=+svg.match(/height="(\d+)"/)[1]-51,x=55+(right-55)*last/7598
  svg=svg.replace('</svg>','<path stroke="#07182c" stroke-dasharray="4 2" stroke-width="2" d="M'+x+' 33V'+bottom+'"/></svg>')
  desc='The markers at '+first+' and '+last+' ms are '+(last-first)+' ms apart. The first and last annotated beats are 3,080 ms apart.'
  rows=[['Interval','Start (ms)','End (ms)','Duration (ms)'],['Manual',first,last,last-first],['Annotated beats',2068,5148,3080],['Episode',2000,5360,3360]]
  data[0].push('Annotated beat');m.vt.forEach((v,i)=>data[i+1].push(i>=1034&&i<=2574&&(i-1034)%140===0?'Yes':''))
- info='The solid cursor marks the first sample and the dashed cursor marks the second. Beat annotations begin at 2,068 ms. The mean cycle length is 3,080 / 11 = 280 ms. The episode excludes the sample at 5,360 ms. Lead II is a scaled, inverted copy of V1.'
+ info='The solid cursor marks the first selected sample, and the dashed cursor marks the second. Beat annotations begin at 2,068 ms. The mean cycle length is 3,080 / 11 = 280 ms. The episode excludes the sample at 5,360 ms. Lead II is a scaled, inverted copy of V1.'
  }else{
  let q=pooled(w,omit),tie=q.tie>=0&&q.tie<=1
  origin='Recalculation. Simulated predictions compared with five PTB-XL clinical recordings in the MULE-M module 12 error table.'
@@ -157,8 +157,8 @@ function calculate(key,s){
  if(!Number.isInteger(1000*w))data.splice(Math.ceil(1000*w)+1,0,[w,q.k,q.g,q.d,q.mean])
  rows=[['w','KCL 01 (µV)','Gerach (µV)','Pooled Δ (µV)','Lower pooled error','Mean Δ (µV)','Lower mean error'],...Array.from(new Set([0,w,1])).map(x=>{let r=pooled(x,omit);return [+x.toPrecision(12),num(r.k),num(r.g),prec(r.d),value(r.d),prec(r.mean),value(r.mean)]})]
  get('tie').disabled=!tie
- info=(tie?'Pooled errors tie at w ≈ '+q.tie.toFixed(9)+'.':'No pooled tie occurs between 0 and 1. The calculated root is '+num(q.tie,6)+'.')+' The slider advances by 0.001. The tie uses the unrounded root. Differences are calculated before rounding. The example at 0.35 was selected after inspecting the five records.'+
- '<h3>Repeat the calculation</h3><p>Number the records in order of appearance in the <a href="'+refRoot+'results/seleccion/errores.csv">source CSV</a>. Each row gives the RMSE for one lead in one record. Sum squared errors for I, II and V1 through V6 in A and for III, aVR, aVL and aVF in B (µV²). Exclude all twelve rows of the omitted record. Let n be the number of records retained.</p><p><b>RMSE(w) = √[(A + w B) / (n (8 + 4w))]</b>. Subtract Gerach from KCL 01. Alternatively, calculate each record’s RMSE first and average the differences. The square root is nonlinear. Pooling the squared errors before taking the root gives larger errors more influence. The order can reverse even though the predictions stay fixed.</p><p>For a pooled tie, w = (A<sub>Gerach</sub> − A<sub>KCL</sub>) / (B<sub>KCL</sub> − B<sub>Gerach</sub>). If B is equal for both, a tie requires equal A. The leads are related and the subsets overlap. This recalculation uses published errors for 281 samples with unit gain. It does not rerun either simulation or estimate population performance.</p><a href="groups.csv" download>Download the four sums per record</a>'
+ info=(tie?'Pooled errors tie at w ≈ '+q.tie.toFixed(9)+'.':'The pooled errors never coincide between 0 and 1. The calculated root is '+num(q.tie,6)+'.')+' The slider moves in steps of 0.001. The calculation uses the unrounded root for the tie and computes differences before rounding. The example at 0.35 was selected after inspecting the five records.'+
+ '<h3>Repeat the calculation</h3><p>Number the records in order of appearance in the <a href="'+refRoot+'results/seleccion/errores.csv">source CSV</a>. Each row gives the RMSE for one lead in one record. Sum squared errors for I, II, and V1 through V6 in A and for III, aVR, aVL, and aVF in B (µV²). Exclude all twelve rows of the omitted record. Let n be the number of records retained.</p><p><b>RMSE(w) = √[(A + w B) / (n (8 + 4w))]</b>. Subtract Gerach from KCL 01. Alternatively, calculate each record’s RMSE first and average the differences. The square root is nonlinear. Pooling the squared errors before taking the root gives larger errors more influence. The models can switch rank even when the predictions stay fixed.</p><p>For a pooled tie, w = (A<sub>Gerach</sub> − A<sub>KCL</sub>) / (B<sub>KCL</sub> − B<sub>Gerach</sub>). If B is equal for both, a tie requires equal A. The leads are related and the subsets overlap. This recalculation uses published errors for 281 samples with unit gain. It does not rerun either simulation or estimate population performance.</p><a href="groups.csv" download>Download the four sums per record</a>'
  }
  return {id:'MULE-M-'+key,title,origin,desc,svg,link:stateURL,data,info,rows,legend}
 }
@@ -206,12 +206,12 @@ function recordPlot(w,omit){
  return (r[0]===omit?'<rect x="1" y="'+(y-5)+'" width="508" height="33" fill="none" stroke="#0040bd" stroke-width="2"/>':'')+'<text x="7" y="'+(y+17)+'">'+r[0]+'  '+m.records[r[0]-1]+'</text><rect x="'+(255+Math.min(0,dx))+'" y="'+y+'" width="'+Math.abs(dx)+'" height="22" fill="'+(index===1?'#0040bd':'#006760')+'"/><text x="500" y="'+(y+17)+'" text-anchor="end">'+signed(r[index],4)+'</text>'
  }).join('')+'<path d="M255 27V235" stroke="#07182c"/></g></svg>'
  }
- return '<h3>How much does each record change the estimate?</h3><p>Each row identifies one record at the current weight. The outline marks the selected omission. Both panels use µV. Their scales differ.</p><div class="recordPair"><figure><figcaption>Individual Δ (µV)</figcaption>'+bars(1,bound,'Individual RMSE differences')+'</figure><figure><figcaption>Change in pooled Δ after omission (µV)</figcaption>'+bars(3,limit,'Effect of leaving out each record')+'</figure></div><div class="scrolltable" tabindex="0">'+table([['Record','Individual Δ (µV)','Pooled Δ without record (µV)','Change vs. all five (µV)'],...rows.map(([i,d,q,v])=>[i+'  '+m.records[i-1],signed(d,6),signed(q,6),signed(v,6)])])+'</div><p>A rightward bar in the second panel means that dropping that record increases the pooled difference. Crossing zero in the pooled difference changes which model has the lower error. Which aggregation would you choose before examining another sample?</p>'
+ return '<h3>Effect of omitting individual records on the pooled difference</h3><p>Each row represents one record at the selected weight. If you omit a record, an outline marks its row. Both panels show values in µV on different scales.</p><div class="recordPair"><figure><figcaption>Individual Δ (µV)</figcaption>'+bars(1,bound,'Individual RMSE differences')+'</figure><figure><figcaption>Change in pooled Δ after omission (µV)</figcaption>'+bars(3,limit,'Effect of leaving out each record')+'</figure></div><div class="scrolltable" tabindex="0">'+table([['Record','Individual Δ (µV)','Pooled Δ without record (µV)','Change vs. all five (µV)'],...rows.map(([i,d,q,v])=>[i+'  '+m.records[i-1],signed(d,6),signed(q,6),signed(v,6)])])+'</div><p>In the second panel, a bar extending to the right means that omitting the record increases the pooled difference. If the difference changes sign, the models switch rank. Which method of combining errors would you choose before examining another sample?</p>'
 }
 function operands(){
  if(activity!=='lead'){get('clue').textContent='';return}
  const {at,digits}=settings
- get('clue').textContent='At '+at+' ms, I = '+signed(torso.I[at],digits)+' mV and III = '+signed(torso.III[at],digits)+' mV. Calculate II using those displayed readings.'
+ get('clue').textContent='At '+at+' ms, I = '+signed(torso.I[at],digits)+' mV and III = '+signed(torso.III[at],digits)+' mV. Use the displayed values to calculate lead II.'
 }
 
 function initBench(){

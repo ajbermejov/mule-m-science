@@ -4,23 +4,23 @@ MULE-M 1.8.0
 
 Reproducibility of the Brugada ECG pattern
 
-Proposed research question
+Research objective
 
-How much does the observed pattern depend on lead position and the choice of reference?
+Quantify the effects of electrode position and the voltage reference on the Brugada ECG pattern.
 
-Compare paired recordings at documented electrode positions with blinded repeat measurements. Keep spontaneous and provoked patterns separate when that information is known.
+Blinded observers would repeat measurements on paired recordings obtained at documented electrode positions. The analysis would distinguish spontaneous from provoked patterns when provocation status is known.
 
 Measure within-person variability and agreement between readers. Report missing provocation status explicitly.
 
-The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. An ECG pattern alone is not a diagnosis of a syndrome.
+The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. An ECG pattern alone cannot establish a diagnosis of Brugada syndrome.
 
 Reproducible preliminary check
 
-How sensitive is the J voltage to a single sample?
+Moving the J marker by one sample isolates the effect of timing on the measured voltage.
 
-Teaching diagram. Use the first V1 and V2 example at 100 Hz with reference at 180 ms. Read J at 230, 240 and 250 ms.
+Teaching diagram. Use the first V1 and V2 example at 100 Hz with the reference at 180 ms. Place the J marker at 230, 240, and 250 ms.
 
-At 240 ms, V1 is 0.4600 mV above reference. V2 is 0.5796 mV by construction. Check within 0.0001 mV. This is a geometric diagram.
+At 240 ms, V1 is 0.4600 mV above the reference. V2 is 0.5796 mV above the reference by construction. Check within 0.0001 mV. This is a geometric diagram.
 
 Independent contribution
 
@@ -28,7 +28,7 @@ Replicate the marker test. In an independent series, test whether repeated lead 
 
 Scope
 
-The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
 Experiment
 

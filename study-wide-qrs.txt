@@ -4,19 +4,19 @@ MULE-M 1.8.0
 
 Differential diagnosis of wide QRS complex tachycardia
 
-Proposed research question
+Research objective
 
-Which recordings remain difficult to classify after standard ECG criteria are applied?
+Characterize the recordings that remain difficult to classify after standard ECG criteria have been applied.
 
-Start with regular monomorphic tachycardias. Compare established ECG algorithms with measures of ventricular activation and atrioventricular timing. Use the electrophysiology study as the reference where available and describe referral bias.
+In regular monomorphic tachycardias, the study would compare established ECG algorithms with measures of ventricular activation and atrioventricular timing. Electrophysiology studies would provide the reference where available. The analysis would document referral bias.
 
-Report sensitivity for ventricular tachycardia, specificity, interobserver agreement, and the proportion of indeterminate cases. Keep every episode from a given patient in the same analysis group.
+Report sensitivity for ventricular tachycardia, specificity, interobserver agreement, and the proportion of indeterminate cases. Assign all episodes from each patient to the same analysis group.
 
 The Leipzig example illustrates interval measurement. Its eight episodes come from one recording and cannot establish diagnostic accuracy. The proposed study needs cases with different mechanisms and independent adjudication.
 
 Reproducible preliminary check
 
-How many intervals can be measured in an annotated episode?
+The annotated episode provides a reference count of measurable intervals.
 
 Teaching diagram. Use the synthetic V1 example at 500 Hz. Count beats beginning at 2,068 ms, 280 ms apart, in [2,000, 5,360) ms.
 
@@ -28,7 +28,7 @@ Replicate the timing rule. A disagreement of more than one sample requires check
 
 Scope
 
-The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
 Experiment
 

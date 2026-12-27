@@ -17,7 +17,7 @@ if(el('query')&&el('searchGH')){
  }
  el('query').addEventListener('input',filter);
  filter();
- const prompts=['Tell readers which step you are trying to complete.','Name the assumption you question and the observation that would distinguish two explanations.','Describe a feature you use and a change that would improve it.','Specify the variable to change, the control and the expected measurement.','State the research question, the contribution you offer and the test for the result.'];
+ const prompts=['Identify the step and the result you expected.','State the assumption under discussion and the observation that could distinguish the two explanations.','Describe the current behavior and the proposed change.','Specify the variable, the control condition, and the expected measurement.','State the research objective, your contribution, and the proposed test.'];
  const sections=['Q&A','Science','Ideas','Modules','Collaborations'];
  function choose(){
   const n=Number(el('topic').value);
@@ -26,23 +26,23 @@ if(el('query')&&el('searchGH')){
   el('tip').textContent=prompts[n];
  }
  el('topic').onchange=choose;choose();
- el('empty').onclick=()=>{el('question').value='';el('question').focus();el('draftinfo').textContent='Draft cleared on this page. Any copy on your clipboard is separate.'};
- el('question').oninput=()=>{el('draftinfo').textContent='Review before copying. Drafts stay on this page until you leave.'}
+ el('empty').onclick=()=>{el('question').value='';el('question').focus();el('draftinfo').textContent='Draft cleared. Clipboard contents are unchanged.'};
+ el('question').oninput=()=>{el('draftinfo').textContent='Review the draft before copying it. Leaving the page clears the draft.'}
  window.addEventListener('pagehide',()=>{el('question').value=el('question').defaultValue;el('query').value='';filter()});
 }
 const actions={
- teaching:['Describe the course level and the exercise you plan to teach.','I am planning [course or workshop] for [audience]. I would like to use [exercise or model] to teach [topic]. Could you advise me on [specific question]?'],
- research:['State the research question, the model, and the proposed comparison.','I would like to study [research question] using [model or method]. I propose comparing [conditions] and measuring [outcome]. My group can contribute [expertise or resources]. Would you be interested in [specific collaboration]?'],
+ teaching:['Describe the course level and the exercise you plan to teach.','I plan to use [exercise or model] to teach [topic] in [course or workshop] for [audience]. I would appreciate guidance on [specific topic].'],
+ research:['State the research question, the model, and the proposed comparison.','I propose a study of [research topic] using [model or method] to compare [conditions] and measure [outcome]. My group can contribute [expertise or resources]. I would welcome a discussion of [specific collaboration].'],
  issue:['Describe the problem using a public example. Omit confidential details.','I encountered a problem on [page or module] in [browser and operating system]. To reproduce it with a public example, [steps]. I expected [result] but observed [result].'],
- confirm:['The license permits you to use the official application in a browser for noncommercial study, teaching, and research. Confirmation is optional.','Please confirm whether the published terms cover using the official laboratory in a browser for [course or study]. I plan to [describe audience, access, and purpose].'],
+ confirm:['The license permits browser use of the official application for noncommercial study, teaching, and research. Confirmation is optional.','Please confirm whether the published terms cover using the official laboratory in a browser for [course or study]. I plan to [describe audience, access, and purpose].'],
  paper:['Identify the figure, its source, and the publication license. Third-party terms may require separate clearance.','I would like to include [figure or material] in [work, publisher, and proposed license]. The source components are [list]. Please clarify which rights you can grant and which require separate clearance.'],
- request:['For reuse of original code outside the license, request prior written permission. This includes independent hosting.','I request prior written permission to [modify, host, redistribute, integrate, or use commercially] the following original MULE-M material: [components]. Scope: [access, territory, duration, audience, charges, and distribution]. Please specify the conditions in writing.'],
+ request:['For reuse of original code outside the license, request prior written permission. This includes independent hosting.','I request prior written permission to [modify, host, redistribute, integrate, or use commercially] the original MULE-M material [components]. The proposed use covers [access, territory, duration, audience, charges, and distribution]. Please specify the conditions in writing.'],
  web:['The application license applies to the materials distributed with the software. Identify the website text or activity you wish to reuse.','Please clarify the terms for [web page, exercise, or other material] at [public URL]. I intend to [use, audience, distribution, and funding]. Please confirm whether permission is needed.']
 };
 function publicReference(){
  const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
  const cite=el('intent').value;
- let reference='Web page: '+canonical+'\nScientific website 1.1.0. Current laboratory 1.8.1. Website ECG figures use laboratory 1.8.0.';
+ let reference='Web page: '+canonical+'\nMULE-M scientific website 1.1.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.1.';
  const chooser=el('requestScope');
  chooser.hidden=cite!=='paper'||!el('model10');
  if(!chooser.hidden){
@@ -112,7 +112,7 @@ document.querySelectorAll('.copy[data-target="letter"],.copy[data-target="questi
   field.focus();field.select();
   try{ok=document.execCommand('copy')}catch{}
  }
- status.textContent=ok?(field.id==='question'?'Text copied. Review your copy before posting to GitHub.':'Copied. Edit your copy privately before using it.'):'Text selected. Copy using the keyboard or device menu.';
+ status.textContent=ok?(field.id==='question'?'Copied. Review the text before posting it on GitHub.':'Copied. Edit your copy privately before using it.'):'Text selected. Copy using the keyboard or device menu.';
 });
 function openAnchor(){
  const t=el(location.hash.slice(1));if(!t)return;

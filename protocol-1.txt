@@ -2,16 +2,16 @@ MULE-M 1.8.0
 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 
 Lead weighting and model selection
-Do both ways of aggregating the error select the same model?
+For the same five records, pooling squared errors and averaging record-specific root mean square errors can yield different model rankings.
 
 Protocol
-Recalculate the pooled root and the mean of the per-record roots for five PTB-XL records at w = 0.35. Repeat the six subsets at w = 0 and 1. Keep the predictions fixed.
+Keep the model predictions fixed for five PTB-XL records. Assign weight 0.35 to leads III, aVR, aVL, and aVF and weight 1 to the other eight leads. For each model, calculate the pooled root mean square error (RMSE) and the mean of the five record-specific RMSEs. Repeat at weights 0 and 1 for the full sample and each of the five leave-one-out subsets.
 
 Evidence and decision
-KCL 01 minus Gerach gives −0.626 µV when pooled and +0.327 µV when averaged per record. Equal signs at 0.35 would refute this observation. Resolve residuals above 10⁻⁸ µV on unrounded inputs.
+At weight 0.35, the error difference (KCL 01 minus Gerach) is −0.626 µV for pooled RMSE and +0.327 µV for mean RMSE. Matching signs would contradict this result. Check the lead weights and aggregation order, then investigate residuals above 10⁻⁸ µV using unrounded inputs.
 
-Contribution and limitations
-An independent analyst could supply a clean calculation and a table of discrepancies. These overlapping subsets cannot establish general superiority.
+Independent check and limitations
+Report discrepancies from the recalculation in a table. The overlapping subsets cannot establish that either model performs better in general.
 
 Input and methods
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/results/seleccion/errores.csv
@@ -19,4 +19,4 @@ https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c
 Local exercise
 experiment.html?mode=free&w=0.35
 
-Use the source terms for each component. The archive supports recalculation only. Regenerating simulations requires additional resources.
+The terms for each source apply. The archive supports recalculation only. Regenerating the simulations requires additional resources.

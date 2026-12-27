@@ -4,21 +4,21 @@ MULE-M 1.8.0
 
 Acute myocardial ischemia
 
-Proposed research question
+Research objective
 
-Can serial ECG changes reveal acute ischemia earlier than a single tracing?
+Compare the time to detection of acute ischemia on serial ECGs and on a single tracing.
 
-First examine sensitivity to the ST reference, alignment, lead placement, and baseline drift in controlled occlusions. Then compare a single ECG with serial recordings in consecutive patients assessed for suspected acute coronary syndromes.
+The first analysis would examine sensitivity to the ST reference, alignment, lead placement, and baseline drift during controlled occlusions. A second analysis would compare a single ECG with serial recordings in consecutive patients assessed for suspected acute coronary syndromes.
 
-Measure detection time and sensitivity at a prespecified false-positive rate. Use independent clinical adjudication for ischemia and a prespecified angiographic definition for occlusion. Report verification bias when angiography is selective.
+Measure detection time and sensitivity at a prespecified false-positive rate. Use independent clinical adjudication for ischemia and a prespecified angiographic definition for occlusion. Report potential verification bias when only selected patients undergo angiography.
 
 The laboratory provides a measurement framework and aggregate STAFF III results. A separate clinical cohort is required to assess performance in emergency care.
 
 Reproducible preliminary check
 
-Does the reference choice change the ST measurement?
+The synthetic example isolates the effect of the voltage reference on ST displacement.
 
-Teaching diagram. Use synthetic lead II during inflation, amplitude 260 µV, θ 65°, β 20°, fractions 0% and 40%. Subtract the median over −80 to −61 ms from the median over 75 to 85 ms.
+Teaching diagram. Use synthetic lead II during inflation, with amplitude 260 µV, θ = 65°, β = 20°, and diastolic fractions of 0% and 40%. Subtract the median over −80 to −61 ms from the median over 75 to 85 ms.
 
 The displacements agree within 0.001 µV. The cancellation assumes a constant additive offset. A discrepancy above tolerance would challenge this implementation.
 
@@ -28,7 +28,7 @@ Recalculate the displacement with drift added to one window. Test sensitivity to
 
 Scope
 
-The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
 Experiment
 

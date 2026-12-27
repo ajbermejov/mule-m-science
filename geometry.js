@@ -92,7 +92,31 @@ function draw(options={}){
  if(t!==map.t)map=solve({t}).map;
  return (options.preview&&factor>.75?(preview??=viewport(.75)):normal).paint(options);
 }
-return {draw,nodes:[...config.nodes],width:normal.width,height:normal.height};
+// Expose the existing KCL skin mesh and a separate, lazy measurement solver.
+const skinNodes = Object.freeze(Array.from({length:m.size}, (_,i)=>i).filter(i=>m.weights[i]>0));
+let measurement;
+const electrodeField = Object.freeze({
+  nodes: skinNodes,
+  point(i) {
+    if(!Number.isInteger(i) || !(m.weights[i]>0)) throw new RangeError('Invalid skin node.');
+    return [m.xyz[3*i],m.xyz[3*i+1],m.xyz[3*i+2]];
+  },
+  samples(nodes) {
+    if(!Array.isArray(nodes) || nodes.length!==10 || new Set(nodes).size!==10 ||
+       nodes.some(i=>!Number.isInteger(i) || !(m.weights[i]>0)))
+      throw new RangeError('Ten distinct skin nodes are required.');
+    let records = run.samples;
+    if(!nodes.every((id,i)=>id===config.nodes[i])){
+      const source = measurement ? undefined : {h,m};
+      const solver = measurement || makeSolver();
+      const request = {source,config:{...config,nodes:nodes.slice()},t:202};
+      records = solver(request).run.samples;
+      measurement = solver;
+    }
+    return records.map(s=>[...s.v,s.wct,...s.leads]);
+  }
+});
+return {draw,nodes:[...config.nodes],width:normal.width,height:normal.height,electrodeField};
 
 };
 })();

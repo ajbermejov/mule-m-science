@@ -4,11 +4,11 @@ MULE-M 1.8.0
 
 Ventricular scar and electrical substrate
 
-Proposed research question
+Research objective
 
-Can noninvasive electrical maps localize regions of low voltage reliably?
+Assess how reliably noninvasive electrical maps localize regions of low voltage.
 
-Register the three modalities in a common geometry. Quantify registration uncertainty and evaluate each comparison separately.
+The proposed analysis registers the three modalities in a common geometry, quantifies registration uncertainty, and evaluates each comparison separately.
 
 Report regional sensitivity, spatial overlap, and boundary error. Test whether apparent agreement persists outside the development cohort.
 
@@ -16,11 +16,11 @@ This requires paired maps and imaging. Low voltage, structural scar, and partici
 
 Reproducible preliminary check
 
-Does the lead set constrain recovery differences?
+The archived analysis tests how the set of leads constrains differences between recovery maps.
 
-Archived sensitivity analysis I11-A. KCL 01 with shared activation. Apply the RMS limit to each of 12 leads at 161 samples over 180 to 500 ms. Compare 50 and 75 µV.
+Archived sensitivity analysis I11-A. Use KCL 01 with shared activation. Apply the root mean square (RMS) limit to each of 12 leads using 161 samples from 180 to 500 ms. Compare 50 and 75 µV.
 
-At 50 µV the upper bound on the maximum integral recovery RMS is 9.42284 ms. At 75 µV the lower bound is 14.15010 ms. Check the printed bounds at 0.00001 ms precision. At a 60 µV limit the illustrative pair passes eight leads (57.05 µV) and fails twelve (63.23 µV). Rounded tolerances are for transcription checks. They do not relax the electrical cutoff. These bounds apply to a finite family.
+At 50 µV the upper bound on the maximum integral recovery RMS is 9.42284 ms. At 75 µV the lower bound is 14.15010 ms. Check the printed bounds at 0.00001 ms precision. At a 60 µV limit, the illustrative pair satisfies the constraint across eight leads (57.05 µV) and exceeds it when all twelve are included (63.23 µV). Rounded tolerances are for transcription checks. They do not relax the electrical cutoff. These bounds apply to a finite family.
 
 Independent contribution
 
@@ -28,7 +28,7 @@ Repeat the electrical margin test on another geometry. Failure of the bound ther
 
 Scope
 
-The check tests a measurement or a modeling assumption only. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
+The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
 Experiment
 
