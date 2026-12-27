@@ -53,7 +53,7 @@
  <p>The integration step is 0.01 ms. Samples are stored every 0.1 ms. The Beeler–Reuter model expresses voltage in mV. Mitchell–Schaeffer uses a dimensionless voltage. The first stimulus (S₁) begins at 40 ms.</p>
  <p>Peak voltage and capture refer to the response to S₁. Action potential duration at 90% repolarization (APD90) is measured from the maximum rate of rise in the first 50 ms after S₁ to the interpolated 90% repolarization point. A second stimulus (S₂) ends the measurement window. A dash indicates that APD90 could not be determined within that window.</p>
  <p>The reference trace uses the same model with its default parameters and a single stimulus. The CSV records the selected parameters and sampled state variables. The ventricular profiles in the ECG experiment are independent of these settings.</p>
- <p>Source · <a href="publications.html#materials-project">MULE-M 1.8.2</a>, module 01, revision 043102e. <a href="laboratory.html#cardiac-cell">Cell models and ECG projection</a> · <a href="licenses.html">Terms and sources</a></p></details>
+ <p>Source · <a href="publications.html#software-182">MULE-M 1.8.2</a>, module 01, revision 043102e. <a href="laboratory.html#cardiac-cell">Cell models and ECG projection</a> · <a href="licenses.html">Terms and sources</a></p></details>
 </section>
 <section id="profileView" hidden>
  <div class="wbtitle"><div><h1>Cell profiles and the 12-lead ECG</h1><p>The cursors move together. Cell time starts at stimulus onset.</p></div><button class="quick" data-jump="profLead">Profile settings ↓</button><button id="resetProfiles" class="reset">Reset profiles</button></div>
@@ -121,7 +121,7 @@
  <p>At each of the 2,195 ventricular nodes in KCL 01, the model aligns this crossing with the prescribed activation time. It interpolates membrane voltage, subtracts the resting potential, and projects the voltage changes onto ten electrodes. The sampling interval for the twelve ECG leads is 2 ms. Geometry, activation times, and conductivities remain fixed. The model omits electrotonic feedback and rate adaptation.</p>
  <p>The three regions divide an approximate transmural coordinate into thirds. The M profile represents a functional hypothesis. Its inclusion does not establish a distinct anatomical layer.</p>
  <p>The CSV includes all twelve leads for each of the three profile assignments. To reopen a saved JSON session in the <a href="https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&amp;mode=cell" target="_blank" rel="noreferrer">laboratory comparison ↗</a>, choose Method and files, then Import. Laboratory 1.8.2 also accepts comparison sessions saved in 1.8.1.</p>
- <p><a href="publications.html#materials-project">MULE-M 1.8.2</a> · Module 01 · 043102e. <a href="https://doi.org/10.1371/journal.pcbi.1002061">O’Hara, Virág, Varró, and Rudy (2011)</a>, CellML e65b98c by Steven Niederer, CC BY 3.0. <a href="https://doi.org/10.5281/zenodo.7253863">KCL 01 by Qian and Bishop</a>, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="education.html#cell-profiles">Action potentials and the T wave</a> · <a href="licenses.html">Terms and sources</a></p>
+ <p><a href="publications.html#software-182">MULE-M 1.8.2</a> · Module 01 · 043102e. <a href="https://doi.org/10.1371/journal.pcbi.1002061">O’Hara, Virág, Varró, and Rudy (2011)</a>, CellML e65b98c by Steven Niederer, CC BY 3.0. <a href="https://doi.org/10.5281/zenodo.7253863">KCL 01 by Qian and Bishop</a>, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="education.html#cell-profiles">Action potentials and the T wave</a> · <a href="licenses.html">Terms and sources</a></p>
 </details>
 </div>
 </section>
@@ -176,8 +176,8 @@
 </div>
 <div class="credits">
 <span>MULE-M has not been validated for clinical use.</span>
-<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.2" rel="noopener noreferrer">Laboratory v1.8.2</a>
-<a class="releaseHistory" href="updates.html#website">Website v1.1.0</a>
+<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0" rel="noopener noreferrer">Laboratory v1.9.0</a>
+<a class="releaseHistory" href="updates.html#website">Website v1.2.0</a>
 <a href="#main">Back to top</a>
 </div></div>
 </footer></body></html>

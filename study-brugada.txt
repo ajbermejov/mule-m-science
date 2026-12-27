@@ -1,8 +1,10 @@
-MULE-M 1.8.0
-
-10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
-
 Reproducibility of the Brugada ECG pattern
+MULE-M scientific website 1.2.0 · Research objective 08
+
+100 Hz teaching diagram · MULE-M 1.8.0
+Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+
+1,000 Hz synthetic timing exercise · MULE-M 1.9.0
 
 Research objective
 
@@ -14,13 +16,29 @@ Measure within-person variability and agreement between readers. Report missing 
 
 The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. An ECG pattern alone cannot establish a diagnosis of Brugada syndrome.
 
-Reproducible preliminary check
+Preliminary check at 100 Hz · MULE-M 1.8.0
 
 Moving the J marker by one sample isolates the effect of timing on the measured voltage.
 
 Teaching diagram. Use the first V1 and V2 example at 100 Hz with the reference at 180 ms. Place the J marker at 230, 240, and 250 ms.
 
 At 240 ms, V1 is 0.4600 mV above the reference. V2 is 0.5796 mV above the reference by construction. Check within 0.0001 mV. This is a geometric diagram.
+
+Alignment and the J point at 1,000 Hz · MULE-M 1.9.0 on the scientific website 1.2.0
+
+research-objectives.html#alignment
+
+Keep the original 100 Hz marker check above as a separate exercise. For this comparison, use the two synthetic signals at 1,000 Hz. Subtract the 30 ms mean Y in A from the mean in B. Eight synthetic ECG leads determine the shift independently of the Y signal.
+
+Select Reset exercise. B occurs 17 ms earlier than A. With alignment on and zero imposed change, the measured difference is 0.00 µV. Select B only +5 ms. The difference is +46.24 µV. Select Both +5 ms to recover 0.00 µV. Allow 0.01 µV for rounding.
+
+At the ±5 µV boundary, compare the four examples with alignment on, all eight leads available and both J shifts at 0 ms. At 1,000 Hz, the samples are 1 ms apart. With a shift of −17 ms, imposed changes of +5 and −5 µV give +5.00 and −5.00 µV. Both endpoints are included in the band.
+
+At −16.5 ms, the aligned times fall between samples. Linear interpolation joins adjacent samples with a straight line. On this curved waveform, interpolation adds about 0.067 µV to the difference of the means. Estimating the shift adds about 0.002 µV more. The measured values are +5.07 µV (Positive) and −4.93 µV (In band). The sign follows the measured ΔY. The size and direction of the error depend on the waveform and the measurement window.
+
+Choose one flat and one inverted lead, then four flat leads. With four flat leads, the exercise withholds the measurement. Check the same behavior for a shift of 35 ms with all eight leads available.
+
+The sign describes one choice of markers. The ±5 µV band is illustrative. The synthetic exercise uses no patient data and cannot quantify the effects of electrode placement.
 
 Independent contribution
 
@@ -30,13 +48,15 @@ Scope
 
 The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
-Experiment
+Teaching diagram at 100 Hz · MULE-M 1.8.0
 
 compare.html?case=brugada&mode=free
 
-Protocol
-
+Protocol for the 100 Hz diagram
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md
+
+Protocol for the 1,000 Hz exercise · MULE-M 1.9.0
+https://github.com/ajbermejov/MULE-M/blob/v1.9.0/PILOTOS.md#alignment-and-the-j-point
 
 Sources
 

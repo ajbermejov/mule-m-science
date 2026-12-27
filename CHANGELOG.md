@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.2.0
+
+[Objective 08](research-objectives.html#alignment) adds a synthetic J-point exercise at 1,000 Hz. Four examples compare whole and half samples at ±5 µV. The updated study outline includes the interpolation check. The plot follows changes in width. The original 100 Hz example retains its laboratory 1.8.0 reference.
+
 ## 1.1.0
 
 The home page now supports rotation of the torso, electrode labels, a movable ECG cursor and a classroom calculation with a concealed answer. Module 10 has separate time and camera controls. The module directory links to all 20 laboratory modules. The teaching materials and contact panel remain available offline. Opening external resources requires a connection.
@@ -15,3 +19,12 @@ The initial website release includes nine teaching activities, student worksheet
 The scientific reference is [MULE-M Laboratory v1.8.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0), [revision 10e2f5a](https://github.com/ajbermejov/MULE-M/tree/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89). The [laboratory](https://ajbermejov.github.io/MULE-M/) and its manuals remain at their original addresses.
 
 See [Licenses and disclosures](licenses.html) for the applicable terms and third-party credits.
+
+## Laboratory 1.8.2 archive
+
+These links identify the documents at [revision 043102e](https://github.com/ajbermejov/MULE-M/tree/043102e56ca8144fa716a22815129870b226fe06) for studies that used laboratory 1.8.2.
+
+- [Guide](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/GUIA.md) · [Scientific methods](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/CIENCIA.md) · [Pilots](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/PILOTOS.md) · [STAFF III methods](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/staff/METODO.md)
+- [Citation](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/CITATION.cff) · [License](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/LICENSE) · [Reuse](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/DERECHOS.md) · [Data](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/DATOS.md)
+- [Notices](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/mule/AVISOS.md) · [Credits](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/mule/LICENCIAS.txt) · [Bibliography](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/mule/datos.bib) · [Dependencies](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/mule/inventario.csv)
+- [Torso tables](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/results/torso/AVISO.txt) · [Pilot data](https://github.com/ajbermejov/MULE-M/blob/043102e56ca8144fa716a22815129870b226fe06/staff/datos/AVISO.txt)

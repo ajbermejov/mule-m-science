@@ -42,7 +42,7 @@ const actions={
 function publicReference(){
  const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
  const cite=el('intent').value;
- let reference='Web page: '+canonical+'\nMULE-M scientific website 1.1.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
+ let reference='Web page: '+canonical+'\nMULE-M scientific website 1.2.0. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
  const chooser=el('requestScope');
  chooser.hidden=cite!=='paper'||!el('model10');
  if(!chooser.hidden){
