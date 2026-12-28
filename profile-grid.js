@@ -76,9 +76,17 @@ globalThis.ProfileGrid=(()=>{
    label(28,639,'KCL 01 adapted from Qian and Bishop (CC BY 4.0, doi:10.5281/zenodo.7253863) · ORd CellML e65b98c, O’Hara et al. and S. Niederer (CC BY 3.0, doi:10.1371/journal.pcbi.1002061).',15)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="660" viewBox="0 0 1404 660" role="img" aria-label="${title}" font-family="Arial,sans-serif"><rect width="1404" height="660" fill="white"/>${diagram}</svg>`
  }
+ function printGrid(data){
+  const box=shape(data,168,105)
+  get('profPrintScale').textContent=`Time ${data.lo}–${data.hi} ms · Common scale ±${data.limit} µV · Shading from A to B`
+  get('profPrintGrid').innerHTML=order.map(lead=>{
+   const r=row(data,box,lead)
+   return `<svg viewBox="0 0 ${box.w} ${box.h}" role="img" aria-label="Lead ${lead}" font-family="Arial,sans-serif">${r.body}${r.marker()}</svg>`
+  }).join('')
+ }
  function attach(engine,select){
   const host=get('profGrid')
-  let data,box,markers=[],pending=0,printing=false
+  let data,box,markers=[],pending=0
   const buttons=order.map(lead=>{
    const button=document.createElement('button')
    button.type='button'
@@ -95,7 +103,7 @@ globalThis.ProfileGrid=(()=>{
    return button
   })
   function render(){
-   const w=printing?168:buttons[0].clientWidth,h=printing?132:buttons[0].clientHeight
+   const w=buttons[0].clientWidth,h=buttons[0].clientHeight
    if(!data||!w||!h||host.closest('[hidden]'))return
    box=shape(data,w,h)
    markers=buttons.map(button=>{
@@ -106,11 +114,7 @@ globalThis.ProfileGrid=(()=>{
     return ()=>{mark.innerHTML=r.marker()}
    })
   }
-  // Use a paper-sized viewBox before the browser paginates the grid.
-  window.addEventListener('beforeprint',()=>{printing=true;render()})
-  window.addEventListener('afterprint',()=>{printing=false;render()})
   const observer=new ResizeObserver(()=>{
-   if(printing)return
    cancelAnimationFrame(pending)
    pending=requestAnimationFrame(()=>{if(buttons[0].clientWidth!==box?.w||buttons[0].clientHeight!==box?.h)render()})
   })
@@ -125,6 +129,7 @@ globalThis.ProfileGrid=(()=>{
      render()
     }
    },
+   print(){printGrid(data)},
    cursor(){for(const move of markers)move()}
   }
  }

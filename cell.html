@@ -118,7 +118,7 @@
    <p class="hint">Shading marks the interval from A to B. Peak and area measurements use the full 180–560 ms window.</p>
   </div>
  </section>
-<div class="saveBar"><button id="profCSV" class="primary">Download ECG (CSV)</button><button id="profGridSVG">Save 12 leads (SVG)</button><button id="profComparisonsCSV">Peak differences (CSV)</button><button id="profJSON">Save session (JSON)</button><button id="profImport">Open session (JSON)</button><input id="profLoad" type="file" accept=".json,application/json" hidden><button id="profLink">Copy settings link</button><span class="note">Projected in this browser</span></div>
+<div class="saveBar"><button id="profCSV" class="primary">Download ECG (CSV)</button><button id="profGridSVG">Save 12 leads (SVG)</button><button type="button" id="profPrint">Print comparison</button><button id="profComparisonsCSV">Peak differences (CSV)</button><button id="profJSON">Save session (JSON)</button><button id="profImport">Open session (JSON)</button><input id="profLoad" type="file" accept=".json,application/json" hidden><button id="profLink">Copy settings link</button><span class="note">Projected in this browser</span></div>
 <div class="copyMsg" id="profMsg" role="status"></div>
 <div class="chartHead"><h2 id="profTableTitle">Compare measurements</h2></div>
 <div id="profTable" class="scrolltable" role="region" aria-labelledby="profTableTitle" tabindex="0"></div>
@@ -138,10 +138,32 @@
  <p>At each of the 2,195 ventricular nodes in KCL 01, the model aligns this crossing with the prescribed activation time. It interpolates membrane voltage, subtracts the resting potential, and projects the voltage changes onto ten electrodes. The sampling interval for the twelve ECG leads is 2 ms. Geometry, activation times, and conductivities remain fixed. The model omits electrotonic feedback and rate adaptation.</p>
  <p>The three regions divide an approximate transmural coordinate into thirds. The M profile represents a functional hypothesis. Its inclusion does not establish a distinct anatomical layer.</p>
  <p>The ECG file includes all twelve leads and all three profile assignments at 2 ms intervals. The second CSV reports all pairs of profiles for each lead. Differences are calculated before rounding, in the order shown. An unavailable peak leaves its voltage and time differences blank. The SVG shows the visible profiles on one voltage scale.</p>
- <p>Open a profile session from MULE-M 1.8.2 or 1.9.0 (I11-ORd-fixed, up to 6 MB). The browser verifies the mesh, cellular profiles and ECG values locally. It uses the recalculated signals and restores compatible controls. A spatial section or a separate scale for each lead requires the advanced laboratory.</p>
+ <p>Print comparison produces a one-page report for portrait A4 or US Letter paper. Both views print the visible action potentials, the selected lead’s measurements, and all 12 ECG leads on a common voltage scale. The table shows peak differences between visible profiles or individual peaks when only one profile is visible.</p>
+ <p>Open a profile session from MULE-M 1.8.2, 1.9.0, or 1.9.1 (I11-ORd-fixed, up to 6 MB). The browser verifies the mesh, cellular profiles and ECG values locally. It uses the recalculated signals and restores compatible controls. A spatial section or a separate scale for each lead requires the advanced laboratory.</p>
  <p>To reopen a saved JSON session in the <a href="https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&amp;mode=cell" target="_blank" rel="noreferrer">laboratory comparison ↗</a>, choose Method and files, then Import. Laboratory 1.8.2 also accepts comparison sessions saved in 1.8.1.</p>
  <p><a href="publications.html#software-182">MULE-M 1.8.2</a> · Module 01 · 043102e. <a href="https://doi.org/10.1371/journal.pcbi.1002061">O’Hara, Virág, Varró, and Rudy (2011)</a>, CellML e65b98c by Steven Niederer, CC BY 3.0. <a href="https://doi.org/10.5281/zenodo.7253863">KCL 01 by Qian and Bishop</a>, CC BY 4.0. MULE-M adapted the integration, mesh and transfer to ten contacts. <a href="education.html#cell-profiles">Action potentials and the T wave</a> · <a href="licenses.html">Terms and sources</a></p>
 </details>
+<div id="profReport">
+ <div class="reportHead"><strong>MULE-M · Cell profiles and the 12-lead ECG</strong><span>Module 01 · Simulation</span></div>
+ <div id="profPrintRegion"></div>
+ <div class="reportHead"><div id="profPrintLegend"></div><span id="profPrintCursor"></span></div>
+ <div class="reportCells">
+  <div><h2>Action potentials</h2><div id="profPrintCell"></div></div>
+  <div>
+   <h2 id="profPrintLead"></h2>
+   <div id="profPrintValues"></div>
+   <div id="profPrintAB"></div>
+   <div>Cell time starts at stimulus onset. The ORd profiles use a separate pacing protocol from the isolated cell.</div>
+  </div>
+ </div>
+ <div class="reportHead"><h2>12-lead ECG</h2><span id="profPrintScale"></span></div>
+ <div id="profPrintGrid"></div>
+ <div class="reportHead"><h2 id="profPrintTitle"></h2><span id="profPrintCriterion"></span></div>
+ <div id="profPrintPeaks"></div>
+ <div id="profPrintNote"></div>
+ <div class="reportSource">Data from MULE-M 1.8.2 · 043102e · I11-ORd-fixed · First beat, fixed activation. For teaching and research only. No clinical validation.<br>
+ KCL 01 adapted from Qian and Bishop (CC BY 4.0, doi:10.5281/zenodo.7253863). ORd CellML e65b98c, O’Hara et al. and Steven Niederer (CC BY 3.0, doi:10.1371/journal.pcbi.1002061).</div>
+</div>
 </div>
 </section>
 <p class="notice">These simulations are intended for teaching and research. MULE-M has not been validated for clinical use.</p>
@@ -196,8 +218,8 @@
 </div>
 <div class="credits">
 <span>MULE-M has not been validated for clinical use.</span>
-<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0" rel="noopener noreferrer">Laboratory v1.9.0</a>
-<a class="releaseHistory" href="updates.html#website">Website v1.3.0</a>
+<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.1" rel="noopener noreferrer">Laboratory v1.9.1</a>
+<a class="releaseHistory" href="updates.html#website">Website v1.3.1</a>
 <a href="#main">Back to top</a>
 </div></div>
 </footer></body></html>

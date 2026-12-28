@@ -17,7 +17,7 @@ globalThis.ProfileSession=(()=>{
   return file
  }
  function decode(engine,x){
-  check(['1.8.2','1.9.0'].includes(x.version)&&x.method===engine.method)
+  check(['1.8.2','1.9.0','1.9.1'].includes(x.version)&&x.method===engine.method)
   const ids=engine.profiles.map(p=>p.id),a=x.analysis,section=x.section
   check(['whole','0','1','2'].includes(x.zone)&&['lead','common'].includes(x.scale))
   check(Array.isArray(x.visible_profiles)&&x.visible_profiles.length<=3)

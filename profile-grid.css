@@ -44,24 +44,33 @@
 @media screen and (max-width:359px){
  .wb #profGrid{grid-template-columns:1fr}
 }
-@media print{
- .wb #profileView .profileModes{display:none}
- .wb #profGrid{gap:0;background:white;grid-template-columns:repeat(4,minmax(0,1fr))}
- .wb #profGrid button{display:block!important;height:106pt;border:.5pt solid var(--rule);box-shadow:none!important}
- .wb #profGrid button[aria-pressed=true]{border:1pt solid var(--blue)}
- .wb #profMatrix label.inline{display:none}
- .wb #profMatrix{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .wb #profMatrix .chartHead{gap:3pt 8pt}
- .wb #profGridLegend,.wb #profGridScale{font-size:9pt}
- .wb #profileView #profDifferences{overflow:visible}
- .wb #profileView #profDifferences table{min-width:0}
- .wb #profileView #profDifferences :is(td,th){font-size:9pt;padding:2pt}
-}
 .wb #profAllDifferences table{margin-top:0}
 .wb #profAllDifferences thead th{position:sticky;top:0;background:#edf5ff}
 .wb #profAllDifferences tbody th{position:sticky;left:0;background:white}
 .wb #profAllDifferences :is(th,td){padding:6px 9px;font-size:.925rem}
+.wb #profReport{display:none}
+.wb #profPrintCell{width:268px;height:129px}
+@media screen{
+ .wb #profReport.preparing{display:block;position:fixed;inset:0;visibility:hidden;overflow:hidden}
+}
 @media print{
- .wb #profAllDifferences{max-height:none;overflow:visible}
- .wb #profAllDifferences :is(th,td){position:static!important;padding:3pt;font-size:8pt;white-space:normal}
+ .wb #profileView .wbtitle,.wb #profilesReady>:not(#profReport),.wb #profileView:not([hidden])~.notice{display:none!important}
+ .wb #profReport{display:block;width:100%;max-width:179mm;margin:auto;font:9pt/1.28 Arial,sans-serif;
+  color:#142639;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wb #profReport h2{margin:0;font:700 10.5pt/1.3 Arial,sans-serif;letter-spacing:0}
+ .wb .reportHead{display:flex;justify-content:space-between;align-items:center;margin:2pt 0 1pt}
+ .wb .reportHead strong{font-size:13pt}
+ .wb #profPrintLegend{display:flex;gap:14pt}
+ .wb .reportCells{display:grid;grid-template-columns:268px minmax(0,1fr);gap:10pt;padding:2pt 0;
+  border-block:1pt solid var(--navy)}
+ .wb #profPrintGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #adbfce}
+ .wb #profPrintGrid svg{display:block;width:100%;height:auto;border:.5px solid #adbfce}
+ .wb #profReport table{margin:2pt 0;width:100%;white-space:normal}
+ .wb #profReport :is(td,th){font:8.75pt/1.15 Arial,sans-serif;padding:0 4px;text-align:right;font-variant-numeric:tabular-nums}
+ .wb #profReport th{font-weight:bold}
+ .wb #profReport th:first-child{text-align:left}
+ .wb #profPrintValues :is(td,th){padding:2px}
+ .wb #profPrintAB{margin:3pt 0}
+ .wb .reportSource br{display:none}
+ .wb .reportSource{break-inside:avoid;margin-top:2pt;padding-top:2pt;border-top:1pt solid #adbfce;color:#38516a;font-size:8.25pt}
 }

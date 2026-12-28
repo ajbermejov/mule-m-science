@@ -80,7 +80,9 @@ function Ah(n,f,a,t,c,v,i=.5,l=!0){const P=n.skin.view,o=n.lungs.view,H=n.heart.
   }
   const range=limit>0?limit:Math.max(.05,Math.ceil(map.values.reduce((a,b,i)=>m.weights[i]?Math.max(a,Math.abs(b)):a,0)*20)/20);
   Ah(buffer,h,run,map,mode,range,h1(opacity,0,1),contours);
-  return {pixels:buffer.pixels,x,y,visible,limit:range,width:X1,height:L1,time:map.t,sample:run.samples[map.t]};
+  const values=map.values;
+  const potential=i=>Number.isInteger(i)&&m.weights[i]>0?values[i]:undefined;
+  return {pixels:buffer.pixels,x,y,visible,potential,limit:range,width:X1,height:L1,time:map.t,sample:run.samples[map.t]};
  }
  return {paint,width:X1,height:L1};
 }
@@ -97,6 +99,20 @@ const skinNodes = Object.freeze(Array.from({length:m.size}, (_,i)=>i).filter(i=>
 let measurement;
 const electrodeField = Object.freeze({
   nodes: skinNodes,
+  // Only triangles with three skin vertices connect adjacent sites in module 08.
+  neighbors(i) {
+    if(!Number.isInteger(i) || !(m.weights[i]>0)) throw new RangeError('Invalid skin node.');
+    const adjacent = new Set();
+    for(let k=0;k<m.full.length;k+=3) {
+      const a=m.full[k], b=m.full[k+1], c=m.full[k+2];
+      if(a!==i && b!==i && c!==i) continue;
+      if(m.weights[a]>0 && m.weights[b]>0 && m.weights[c]>0) {
+        adjacent.add(a).add(b).add(c);
+      }
+    }
+    adjacent.delete(i);
+    return [...adjacent].sort((a,b)=>a-b);
+  },
   point(i) {
     if(!Number.isInteger(i) || !(m.weights[i]>0)) throw new RangeError('Invalid skin node.');
     return [m.xyz[3*i],m.xyz[3*i+1],m.xyz[3*i+2]];

@@ -95,7 +95,11 @@
 #alignment #aj-notice:not(:empty){border-left:3px solid var(--aj-b);background:#fff4ec;padding:9px 12px;margin:12px 0}
 #alignment #aj-csv{background:var(--aj-action);color:white;border-color:var(--aj-action)}
 #alignment #aj-csv:hover{background:#09375e}
+#alignment .aj-compact{display:none}
 @container aj (max-width:895px) {
+  #alignment .aj-compact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:8px 12px;margin:0 0 8px;background:#eef5fb;color:var(--aj-ink);font-variant-numeric:tabular-nums}
+  #alignment .aj-compact span{display:flex;flex:1 1 13rem;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  #alignment .aj-compact strong{color:var(--aj-action)}
   #alignment .aj-boundary{grid-template-columns:1fr}
   #alignment .aj-stage{grid-template-columns:minmax(0,1fr);gap:12px}
   #alignment .aj-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 23px;padding:12px 14px}
@@ -128,7 +132,7 @@
   #alignment .aj-inside{padding:6px 0}
   #alignment .aj-method{break-inside:avoid}
   body[data-kind="br"] main:has(#alignment[open]) .tools{margin:8px 0;padding:6px 0}
-  #alignment .aj-export,#alignment .aj-presets,#alignment input[type=range],#aj-shortcut{display:none}
+  #alignment .aj-compact,#alignment .aj-export,#alignment .aj-presets,#alignment input[type=range],#aj-shortcut{display:none}
   #alignment .aj-stage{display:block;break-inside:avoid}
   #alignment .aj-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;padding:8px 12px}
   #alignment .aj-quality{grid-column:1/-1;display:flex;align-items:center;gap:12px}

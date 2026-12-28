@@ -64,9 +64,9 @@ const Alineacion=(()=>{
   }
   function media(a,j){
     const h=Math.floor(j);
-    if(h<30||h+1>=a.length)throw Error("Falta margen de medida");
+    if(h<30||h+1>=a.length)throw Error("Insufficient data around the measurement window.");
     const f=j-h,v=seq(16).map(i=>a[h-30+2*i]*(1-f)+a[h-29+2*i]*f);
-    if(!v.every(Number.isFinite))throw Error("Muestras inválidas");
+    if(!v.every(Number.isFinite))throw Error("Invalid samples.");
     return (suma(v)-(v[0]+v[15])/2)/15;
   }
   return {medir,media};
@@ -193,6 +193,8 @@ function update(save=true){
       'Both windows use the same timing adjustment.':'The windows sample different parts of the waveform.';
     write('feedback',(activa?'Aligned. ':'Unaligned. ')+'Measured ΔY is '+signed(value)+'. Error relative to the imposed change is '+signed(value-delta)+'. '+note);
   }
+  write('input-preview',control('delta-out').textContent);
+  write('preview',control('measured').textContent);
   graph();
   if(save)remember(stateURL());
 }
@@ -217,8 +219,8 @@ for(const [id,delta] of [['plus',5],['minus',-5]]){
 // The session stores only the inputs. All measurements are recalculated locally.
 const qualityModes={all:'todas',mixed:'dos',flat:'cuatro'};
 const settingsKeys=['shift','delta','a','b','quality','align'];
-const sessionInfo={format:'MULE-M/J-point/1',website:'1.3.0',laboratory:'1.9.0',sample_rate_Hz:1000};
-const filename='MULE-M-1.3.0-J-point';
+const sessionInfo={format:'MULE-M/J-point/1',website:'1.3.1',laboratory:'1.9.0',sample_rate_Hz:1000};
+const filename='MULE-M-1.3.1-J-point';
 const variant=()=>Object.keys(qualityModes).find(k=>qualityModes[k]===control('quality').value);
 function settings(){
   return {shift:+control('shift').value,delta:+control('delta').value,
@@ -277,12 +279,12 @@ control('file').onchange=async e=>{
     if(file.size>4096)throw Error();
     const data=JSON.parse(await file.text());
     if(!exactKeys(data,[...Object.keys(sessionInfo),'settings'])||
-      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k])||!valid(data.settings))throw Error();
+      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&data[k]==='1.3.0'))||!valid(data.settings))throw Error();
     applySettings(data.settings);
     update();
     write('status','Session restored. The exercise recalculated the measurements.');
   }catch{
-    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0.');
+    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0 or 1.3.1.');
   }
 };
 function exportCSV(){

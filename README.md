@@ -1,4 +1,4 @@
-# MULE-M scientific website 1.3.0
+# MULE-M scientific website 1.3.1
 
 [Visit mule-m.org](https://mule-m.org/) | [Teaching exercises](https://mule-m.org/education.html) | [Research protocols](https://mule-m.org/research.html) | [Laboratory software](https://github.com/ajbermejov/MULE-M)
 

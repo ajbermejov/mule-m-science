@@ -64,8 +64,8 @@
 <details id="alignment">
   <summary><span>Alignment and the J point</span><small>Synthetic exercise · 1,000 Hz</small></summary>
   <div class="aj-inside">
-    <p class="aj-question">Can moving a marker create a difference between two identical signals?</p>
-    <p id="aj-marker-help">Start with zero change in Y. Both +5 ms shortcuts turn alignment on. “B only” sets the J shift to 0 ms in A and +5 ms in B. “Both” sets it to +5 ms in each recording. Compare the two measurements.</p>
+    <p class="aj-question">Can moving one J marker change measured ΔY when imposed ΔY is zero?</p>
+    <p id="aj-marker-help">Select <strong>Reset exercise</strong>, then <strong>B only +5 ms</strong>. Compare measured ΔY with imposed ΔY. Select <strong>Both +5 ms</strong> to move the marker in A to +5 ms while B stays at +5 ms. Both shortcuts turn alignment on.</p>
     <noscript>Enable JavaScript to run the synthetic exercise.</noscript>
     <div class="aj-live" hidden>
       <p id="aj-notice" role="status" aria-atomic="true"></p>
@@ -73,9 +73,10 @@
         <button type="button" id="aj-align">Show unaligned</button>
         <button type="button" id="aj-single" aria-describedby="aj-marker-help">B only +5 ms</button>
         <button type="button" id="aj-both" aria-describedby="aj-marker-help">Both +5 ms</button>
-        <button type="button" id="aj-zero">Zero change</button>
+        <button type="button" id="aj-zero">Zero imposed ΔY and J shifts</button>
         <button type="button" id="aj-reset">Reset exercise</button>
       </div>
+      <p class="aj-compact" aria-hidden="true"><span>Imposed ΔY <strong id="aj-input-preview"></strong></span><span>Measured ΔY <strong id="aj-preview"></strong></span></p>
       <div class="aj-stage">
         <div class="aj-controls" role="group" aria-label="Set the two synthetic recordings">
           <div><label for="aj-shift">Time shift of B</label><span id="aj-shift-out"></span><input type="range" id="aj-shift" min="-40" max="40" step="0.5" value="-17" autocomplete="off"></div>
@@ -148,7 +149,7 @@
 <h2>Ventricular repolarization and ion channel effects</h2><p class="question">Determine whether similar QT intervals can accompany different effects on ionic currents.</p><p>Identify ECG measurements that discriminate between simulated changes in ionic currents when QT intervals are similar.</p>
 <div class="item"><h3>Proposed study</h3><p>The comparison would use matched cellular models at the same pacing rate and document how the tissue model generates each ECG. Independent recordings with characterized drug exposure would provide a test of the selected features.</p></div><div class="item"><h3>Evaluation</h3><p>Compare QT duration alone with QT duration supplemented by measures of T-wave morphology and early repolarization. Report discrimination and uncertainty in new data.</p></div><div class="item"><h3>Requirements</h3><p>The existing cellular examples motivate the comparison. Predicting clinical arrhythmia risk would require separate evidence and a defined clinical endpoint.</p></div>
 <div class="item refs"><h3>Evidence and methods</h3><div><a href="https://pubmed.ncbi.nlm.nih.gov/25054430/" rel="noreferrer">Randomized study of multichannel block</a><a href="https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/GUIA.md" rel="noreferrer">Laboratory guide</a></div></div><div class="item"><h3>Preliminary check</h3><div><p>The comparison tests whether the region with the shorter mean duration determines the sign of Gx. Repeat the calculation with a smaller time step. A reversal of Gx would warrant further numerical checks before drawing a physiological inference.</p><div class="row"><a href="compare.html?case=apd&amp;mode=free">Run the measurement check</a><a href="study-repolarization.txt" download>Download the study outline</a></div></div></div></article>
-<section id="protocol"><h2>Study design and reproducibility</h2><p>Each study should define the population, signal source, reference method, comparator, and primary endpoint before analysis. Estimate sample size for the intended precision. Document model assumptions, software revision, units, and numerical tolerances.</p><p>Separate development and evaluation by patient. Where feasible, reserve an independent center for testing. Report missing observations, indeterminate results, uncertainty intervals, and performance across relevant clinical subgroups. Assess calibration when a method estimates probabilities.</p><p>Clinical collaborations require appropriate approvals, data governance, and permission to use each resource. Public discussions may address a research objective or protocol. Keep patient information and clinical files out of public discussions.</p><div class="item refs"><h3>Reporting and scope</h3><div><a href="https://www.bmj.com/lookup/doi/10.1136/bmj.h5527" rel="noreferrer">STARD reporting guidelines</a><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0" rel="noreferrer">MULE-M 1.9.0</a></div></div></section></div></div><div class="row"><a href="research.html#projects">Study protocols</a><a href="contribute.html#study">Discuss a study</a></div></main></div>
+<section id="protocol"><h2>Study design and reproducibility</h2><p>Each study should define the population, signal source, reference method, comparator, and primary endpoint before analysis. Estimate sample size for the intended precision. Document model assumptions, software revision, units, and numerical tolerances.</p><p>Separate development and evaluation by patient. Where feasible, reserve an independent center for testing. Report missing observations, indeterminate results, uncertainty intervals, and performance across relevant clinical subgroups. Assess calibration when a method estimates probabilities.</p><p>Clinical collaborations require appropriate approvals, data governance, and permission to use each resource. Public discussions may address a research objective or protocol. Keep patient information and clinical files out of public discussions.</p><div class="item refs"><h3>Reporting and scope</h3><div><a href="https://www.bmj.com/lookup/doi/10.1136/bmj.h5527" rel="noreferrer">STARD reporting guidelines</a><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.1" rel="noreferrer">MULE-M 1.9.1</a></div></div></section></div></div><div class="row"><a href="research.html#projects">Study protocols</a><a href="contribute.html#study">Discuss a study</a></div></main></div>
 <footer id="contact" tabindex="-1">
 <div class="wrap correspondence">
 <div class="office">
@@ -199,8 +200,8 @@
 </div>
 <div class="credits">
 <span>MULE-M has not been validated for clinical use.</span>
-<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.0" rel="noopener noreferrer">Laboratory v1.9.0</a>
-<a class="releaseHistory" href="updates.html#website">Website v1.3.0</a>
+<a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.9.1" rel="noopener noreferrer">Laboratory v1.9.1</a>
+<a class="releaseHistory" href="updates.html#website">Website v1.3.1</a>
 <a href="#main">Back to top</a>
 </div></div>
 </footer></body></html>

@@ -4,6 +4,9 @@
  const E=leadEngine08(engine), ref=E.compute()
  const canvas=get('torso08'),ctx=canvas.getContext('2d')
  const clock=get('leadClock'),site=get('pickSite'),node=get('pickNode'),lead=get('pickLead'),layer=get('layer08')
+ const picker=get('picker08'),reposition=get('reposition08'),trialInput=get('trialNode08')
+ const adjacent=get('adjacent08'),place=get('place08'),reading=get('reading08')
+ let trial=null
  const graph=WB.plot('leadGraph',t=>{clock.value=Math.round(t);scrub()})
  let frame,drag,changed={},now=ref,yaw=0,pitch=0,zoom=100,pending=0
  const at=()=>clock.valueAsNumber
@@ -18,9 +21,76 @@
  function notice(){
   const name=site.value,id=active()
   const msg=name+' at '+id+' · '+(changed[name]!==undefined?'standard '+E.defaults[name]:'standard site')
-  get('siteNotice').textContent=msg+(name==='RL'?' · RL does not enter the lead equations.':layer.value==='inside'?' · Choose a skin view for placement.':!frame.visible(id)?' · Outside view. Rotate the torso.':'')
+  const status=msg+(name==='RL'?' · RL does not enter the lead equations.':layer.value==='inside'?' · Choose a skin view to see the electrode.':!frame.visible(id)?' · Outside view. Rotate the torso.':'')
+  if(get('siteNotice').textContent!==status)get('siteNotice').textContent=status
   get('undoSite').disabled=!Object.prototype.hasOwnProperty.call(changed,name)
   get('allSites').disabled=!Object.keys(changed).length
+ }
+ function nearby(id){
+  const origin=new Option('Near '+id,'')
+  origin.disabled=true
+  adjacent.replaceChildren(origin,...engine.electrodeField.neighbors(id).map(n=>new Option(n,n)))
+  adjacent.value=''
+ }
+ function clearTrial(message='Choose an adjacent node or enter a number. Press Enter to preview or Escape to cancel.'){
+  trial=null
+  trialInput.removeAttribute('aria-invalid')
+  place.disabled=true
+  place.classList.remove('primary')
+  reading.textContent=message
+ }
+ function showPicker(open){
+  WB.error('')
+  picker.hidden=!open
+  get('directNode08').hidden=get('applySite').hidden=open
+  get('placement08').classList.toggle('exploring',open)
+  reposition.setAttribute('aria-expanded',String(open))
+  reposition.textContent=open?'Cancel':'Reposition'
+  clearTrial()
+  if(open){
+   picker.setAttribute('aria-label','Reposition '+site.value)
+   place.textContent='Place '+site.value
+   trialInput.value=active()
+   nearby(active())
+  }
+ }
+ function cancelTrial(){
+  showPicker(false)
+  paint()
+  reposition.focus()
+ }
+ function previewNode(){
+  WB.error('')
+  const raw=trialInput.value.trim()
+  const id=/^\d+$/.test(raw)?Number(raw):null
+  if(!E.nodes.includes(id)){
+   clearTrial('Enter a valid KCL 01 skin node or choose an adjacent node.')
+   trialInput.setAttribute('aria-invalid','true')
+  }else{
+   trialInput.removeAttribute('aria-invalid')
+   trialInput.value=trial=id
+   nearby(id)
+  }
+  paint()
+ }
+ function showTrial(){
+  const occupied=Object.entries(positions()).find(([,id])=>id===trial)
+  const visible=layer.value!=='inside'&&frame.visible(trial)
+  const point=E.point(trial).map(n=>num(n,2)).join(', ')
+  const status='Preview · Node '+trial+' at '+frame.time+' ms · (x, y, z) = ('+point+') mm · '+
+   signed(frame.potential(trial),4)+' mV relative to the area-weighted mean skin potential.'+
+   (occupied?(trial===active()?' Current position.':' '+occupied[0]+' already occupies this node.'):'')+
+   (visible?'':layer.value==='inside'?' Choose a skin view to see this node.':' Outside view. Rotate the torso.')
+  if(reading.textContent!==status)reading.textContent=status
+  place.disabled=!!occupied
+  place.classList.toggle('primary',!occupied)
+  if(!visible||trial===active())return
+  const r=frame.width*.019
+  ctx.save()
+  ctx.beginPath();ctx.arc(frame.x[trial],frame.y[trial],r,0,Math.PI*2)
+  ctx.lineWidth=r*.52;ctx.strokeStyle='#102a43';ctx.stroke()
+  ctx.lineWidth=r*.24;ctx.strokeStyle='white';ctx.setLineDash([r*.52,r*.27]);ctx.stroke()
+  ctx.restore()
  }
  function paint(preview=false){
   const angle=Math.PI/180
@@ -49,6 +119,7 @@
     ctx.fillText(s.replace(/^C/,''),x[id],y[id]+r*.03)
    }
   }
+  if(trial!==null)showTrial()
   notice()
   if(!preview)persist()
  }
@@ -80,6 +151,7 @@
    const next=E.configuration(changes),data=E.compute(next)
    changed=next;now=data
   }catch(e){WB.error(e instanceof RangeError?e.message:'Unable to calculate this placement. The previous recording is still shown.');return}
+  if(!picker.hidden)showPicker(false)
   node.value=active()
   get('tabSites').innerHTML=table([['Site','Node','Standard','x (mm)','y (mm)','z (mm)'],...coordinates().map(r=>[...r.slice(0,3),...r.slice(3).map(n=>num(n,2))])])
   chart();paint()
@@ -142,16 +214,46 @@
  get('out08').onclick=()=>rotate(yaw,pitch,zoom-10)
  get('in08').onclick=()=>rotate(yaw,pitch,zoom+10)
  get('front08').onclick=()=>rotate(0,0,100)
+ reposition.onclick=e=>{
+  if(!picker.hidden){cancelTrial();return}
+  showPicker(true)
+  if(!e.detail){trialInput.focus();trialInput.select()}
+ }
+ trialInput.oninput=()=>{
+  const hadTrial=trial!==null
+  clearTrial()
+  adjacent.value=[...adjacent.options].some(o=>o.value===trialInput.value)?trialInput.value:''
+  if(hadTrial)paint()
+ }
+ adjacent.onchange=()=>{
+  if(!adjacent.value)return
+  trialInput.value=adjacent.value
+  trialInput.oninput()
+ }
+ trialInput.onkeydown=adjacent.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.altKey&&!e.isComposing&&
+     (e.currentTarget===trialInput||adjacent.value)){e.preventDefault();previewNode()}
+ }
+ get('setupReady').addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!picker.hidden&&!e.isComposing){e.preventDefault();cancelTrial()}
+ })
+ get('preview08').onclick=previewNode
+ place.onclick=()=>{
+  if(trial===null||place.disabled)return
+  move(trial)
+  if(picker.hidden)reposition.focus()
+ }
  get('applySite').onclick=()=>move(/^\d{1,5}$/.test(node.value.trim())?Number(node.value.trim()):null)
  node.onkeydown=e=>{if(e.key==='Enter')get('applySite').click()}
  get('undoSite').onclick=()=>move(E.defaults[site.value])
  for(const [id,n] of [['try1',4466],['try2',8455]])get(id).onclick=()=>{
+  if(!picker.hidden)showPicker(false)
   site.value='LL';node.value=active();paint();move(n)
  }
  get('allSites').onclick=()=>setSites({})
  get('resetSites').onclick=()=>restore(false)
  clock.oninput=scrub
- site.onchange=()=>{WB.error('');node.value=active();paint()}
+ site.onchange=()=>{WB.error('');node.value=active();if(!picker.hidden)showPicker(true);paint()}
  lead.onchange=()=>{chart();persist()}
  layer.onchange=()=>{WB.error('');paint()}
  get('link08').onclick=()=>clip(sharePath(url()),get('msg08'))

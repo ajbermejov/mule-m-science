@@ -35,11 +35,11 @@
    offset:lo,duration:hi-lo,pos:s.clock-lo,interval:[Math.min(s.A,s.B)-lo,Math.max(s.A,s.B)-lo],
    series:visible().map(i=>series(i,leadSignal(i).slice(lo/2,hi/2+1),2))})
  }
- function drawCells(){
+ function drawCells(plot=cell){
   const point=E.cellAt(s.active,s.clock)
-  cell.paint({unit:'mV',duration:600,pos:Math.max(point.time,0),title:'Membrane voltage from stimulus onset',
+  plot.paint({unit:'mV',duration:600,pos:Math.max(point.time,0),title:'Membrane voltage from stimulus onset',
    series:visible().map(i=>series(i,E.profiles[i].vm_mV,.1))})
-  p('CellLegend').innerHTML=visible().map(i=>WB.line(label(i),i,i>0)).join('')
+  if(plot===cell)p('CellLegend').innerHTML=visible().map(i=>WB.line(label(i),i,i>0)).join('')
  }
  function cursor(){
   p('Clock').value=s.clock
@@ -57,6 +57,7 @@
    WB.stat('APD90',num(E.profiles[i].metrics.APD90,2),'ms')
  }
  const pairs=[[1,0],[2,0],[2,1]]
+ const visiblePairs=()=>pairs.filter(([i,j])=>s.visible[i]&&s.visible[j])
  function difference(results,i,j){
   const a=results[i].peak,b=results[j].peak
   const defined=!a.error&&!b.error
@@ -67,7 +68,7 @@
   }
  }
  function comparisons(){
-  const shown=pairs.filter(([i,j])=>s.visible[i]&&s.visible[j])
+  const shown=visiblePairs()
   p('DifferenceTitle').textContent=shown.length?'Pairwise differences · '+s.lead:'Select two or more profiles to compare peaks.'
   p('Differences').hidden=!shown.length
   p('Differences').innerHTML=shown.length?table([
@@ -83,19 +84,53 @@
   if(p('Twelve').open)allDifferences()
  }
  function allDifferences(){
-  const shown=pairs.filter(([i,j])=>s.visible[i]&&s.visible[j])
+  const shown=visiblePairs()
   if(!shown.length||!p('Twelve').open)return
+  p('AllDifferences').innerHTML=peakTable(shown)
+ }
+ function peakTable(shown){
   const headers=shown.map(([i,j])=>label(i)+' − '+label(j))
   const values=E.leads.map((lead,k)=>{
    const results=signals.map(v=>E.measure(v.lead_uV[k],s.kind,s.A,s.B))
+   if(!shown.length){
+    const peak=results[s.active].peak
+    return [lead,peak.error?error[peak.error]:voltage(peak.value),peak.error?'—':peak.time]
+   }
    return [lead,...shown.flatMap(([i,j])=>{
     const d=difference(results,i,j)
     return d.value===null?['—','—']:[voltage(d.value)+(d.status==='opposite polarity'?' ▲':''),signed(d.time,0)]
    })]
   })
-  p('AllDifferences').innerHTML=table([
-   ['Lead',...headers.flatMap(name=>[name+' (µV)',name+' (ms)'])],...values
-  ])
+  if(!shown.length)return table([['Lead','Peak (µV)','Time (ms)'],...values])
+  return table([['Lead',...headers.flatMap(name=>[name+' (µV)',name+' (ms)'])],...values])
+ }
+ function setupReport(){
+  const report=p('Report'),plot=WB.plot('profPrintCell',()=>{})
+  function prepare(){
+   if(get('profileView').hidden||!signals)return
+   const shown=visible(),compared=visiblePairs()
+   p('PrintRegion').textContent=region()+' · '+p('Distribution').textContent
+   p('PrintLegend').innerHTML=shown.map(i=>WB.line(label(i),i,i>0)).join('')
+   p('PrintCursor').textContent='ECG cursor · '+label(s.active)+' at '+s.clock+' ms'
+   p('PrintLead').textContent='Lead '+s.lead+' · T-wave measurements'
+   p('PrintValues').replaceChildren(p('Table').firstElementChild.cloneNode(true))
+   p('PrintAB').textContent='A at '+s.A+' ms · B at '+s.B+' ms · Peak window 180–560 ms'
+   p('PrintTitle').textContent=compared.length?'T-wave peak differences':'T-wave peaks · '+label(s.active)
+   p('PrintCriterion').textContent=p('Kind').selectedOptions[0].textContent+' · 180–560 ms'
+   p('PrintPeaks').innerHTML=peakTable(compared)
+   p('PrintNote').textContent=(compared.length?'▲ marks opposite polarities. Peak times may refer to different lobes. ':'')+
+    'A dash indicates an unavailable measurement. Peak timing and APD90 describe different events.'
+   grid.print()
+   // Give the plot a fixed paper width even before the print styles take effect.
+   report.classList.add('preparing')
+   try{
+    drawCells(plot)
+    plot.showCursor(E.cellAt(s.active,s.clock).value!==null)
+   }finally{report.classList.remove('preparing')}
+  }
+  window.addEventListener('beforeprint',prepare)
+  window.matchMedia('print').addEventListener('change',e=>{if(e.matches)prepare()})
+  p('Print').onclick=()=>window.print()
  }
  function exportComparisons(){
   const data=[['Lead','Profile 1','Profile 2','Peak 1 (µV)','Peak 2 (µV)','Peak 1 time (ms)','Peak 2 time (ms)',
@@ -183,7 +218,7 @@
    paint();commit()
    p('Msg').textContent=loaded.notice
   }catch{
-   p('Msg').textContent='Session not loaded. Choose an unmodified profile JSON from MULE-M 1.8.2 or 1.9.0, up to 6 MB.'
+   p('Msg').textContent='Session not loaded. Choose an unmodified profile JSON from MULE-M 1.8.2, 1.9.0, or 1.9.1, up to 6 MB.'
   }finally{p('Import').disabled=false}
  }
  function setup(){
@@ -215,6 +250,7 @@
   p('Link').onclick=()=>clip(sharePath(url()),p('Msg'))
   p('CSV').onclick=csv
   p('ComparisonsCSV').onclick=exportComparisons
+  setupReport()
   p('DifferenceBlock').insertAdjacentHTML('afterend',
    '<details id="profTwelve" class="fold"><summary>Peak differences across all twelve leads</summary>'+
    '<p>Each pair compares signed peak voltage (µV) and peak time (ms). ▲ marks opposite polarities. A dash indicates an unavailable peak.</p>'+

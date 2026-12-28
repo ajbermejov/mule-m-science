@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.3.1
+
+The website now supports laboratory 1.9.1. It offers keyboard previews of electrode positions, printing the T-wave comparison on a common scale, and opening verified 1.9.1 profile sessions. The J-point exercise displays imposed and measured changes together on small screens. The [reading guide](education.html#problem-47) links to the revised workbook and the settings for problem 47. The original model and dataset references remain unchanged.
+
 ## 1.3.0
 
 The transient ischemia experiment calculates ST displacement in all twelve leads. The ventricular profile comparison displays twelve ECGs with a shared cursor. The J-point exercise exports samples and measurements. Both comparisons can restore compatible settings from a session file.
