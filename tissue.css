@@ -1,0 +1,89 @@
+#tissue{position:relative;--ts-height:clamp(210px,29vh,312px)}
+#tissue .tsInputs{display:grid;grid-template-columns:1fr .74fr 1.2fr 1fr;gap:8px clamp(14px,2.1vw,30px);align-items:end;background:var(--mist);border-top:1px solid var(--rule);padding:11px 16px 13px}
+#tissue .tsInputs .picker,#tissue .tsInputs .knob{padding:0;margin:0}
+#tissue .knob>div{font-weight:590;margin-bottom:5px}
+#tissue .knob input{height:39px;min-height:0}
+#tissue .knob output{font-size:.875rem;white-space:nowrap}
+#tissue .tsPlots{display:grid;grid-template-columns:.94fr 1.18fr;gap:16px clamp(20px,2.8vw,42px);margin-top:16px}
+#tissue .chartHead{min-height:38px;margin-top:8px;gap:6px}
+#tissue h2{margin:0}
+#tissue .tsChoice{display:flex;gap:0}
+#tissue .tsChoice button{font-size:.91rem;padding:6px 11px;min-height:36px;border-radius:4px 0 0 4px;position:relative}
+#tissue .tsChoice button+button{border-radius:0 4px 4px 0;margin-left:-1px}
+#tissue .tsChoice button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue);z-index:1}
+#tissue .tsChoice button:focus-visible{z-index:2}
+#tissue .tsScale,#tissue .tsTicks{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+#tissue .tsScale{margin:5px 0 3px;min-height:28px}
+#tsCoords,#tsPercent{font:400 .86rem var(--mono);color:var(--muted)}
+#tissue .tsImage,#tsKey{width:min(100%,calc(var(--ts-height)*1.5 + 6.6rem));margin-inline:auto}
+#tissue .tsImage{position:relative;line-height:1}
+#tsMap{width:100%;height:auto;aspect-ratio:3/2;display:block;image-rendering:pixelated;background:#e6edf2}
+#tissue .tsImage::after{content:"";position:absolute;inset:0;border:1px solid #26476644;pointer-events:none}
+#tissue .tsProbe{position:absolute;transform:translate(-50%,-50%);border:2px solid white;color:white;width:1.75em;height:1.75em;border-radius:50%;display:grid;place-items:center;font:650 .91rem/1 Plex,Arial,sans-serif;background:#0045ca;box-shadow:0 0 0 1px #0f274b}
+#tissue #tsB{background:#ae4408}
+#tissue .tsRamp{height:9px;margin-top:10px;background:linear-gradient(90deg,#24398b,#137cb6,#19a58f,#cdba56,#ec822d,#a6342b)}
+#tissue .tsTicks{font:400 .82rem var(--mono);margin-top:3px}
+#tissue .tsShades{display:inline-block;width:.85em;height:.85em;border:1px solid #8a9eb0;vertical-align:-.05em;background:#e6edf2;margin-right:4px}
+#tissue .tsBlock{background:#212936;border-color:#212936;margin-left:10px}
+#tissue .wave{height:var(--ts-height)}
+#tissue .tsPlayback{display:flex;align-items:center;gap:16px;margin-top:3px}
+#tissue .scrub{flex:1;grid-template-columns:auto minmax(0,1fr) 4rem;gap:10px}
+#tsPlay{min-width:5rem}
+#tissue .metrics{grid-template-columns:repeat(4,1fr)}
+#tissue .metrics>div{padding-inline:10px 0}
+#tissue .metrics>div:first-child{padding-left:0}
+#tissue .metrics strong{font-size:clamp(1rem,1.3vw,1.21rem)}
+#tissue .hint{margin:8px 0 0}
+#tissue .saveBar{margin-top:12px;padding-top:12px}
+#tsWarning{padding:8px 12px;color:#823800;background:#fff2df}
+#tsProgress{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:95%;background:white;color:var(--ink);padding:10px 16px;border:1px solid #849fbb;text-align:center;box-shadow:0 4px 20px #0001}
+#tissue[aria-busy=true] .tsBody{opacity:.23;pointer-events:none}
+#tissue[aria-busy=true] .tsProbe{visibility:hidden}
+@media (max-width:1060px) {
+ #tissue .tsInputs{grid-template-columns:1fr 1fr}
+ #tissue .tsPlots{grid-template-columns:.91fr 1.09fr}
+ #tissue .metrics{grid-template-columns:repeat(2,1fr);padding-block:7px;gap:6px}
+ #tissue .metrics>div:nth-child(odd){padding-left:0;border:0}
+ #tissue .metrics strong{margin-top:1px}
+ #tissue .knob input{height:28px}
+}
+@media (max-width:800px){
+ #tissue .tsPlots{grid-template-columns:1fr}
+ #tissue .tsImage,#tsKey{width:min(100%,540px)}
+ #tissue .tsInputs{padding:10px}
+ #tissue .tsInputs .picker{font-size:.91rem}
+ #tissue .knob>div{font-size:.91rem}
+ #tissue .tsScale{font-size:.87rem}
+ #tsCoords,#tsPercent{font-size:.8rem}
+ #tissue .tsChoice button{font-size:.87rem;padding:6px 9px}
+ #tissue .tsPlayback{gap:9px}
+ #tissue .tsPlayback button{min-width:4rem;padding-inline:8px}
+}
+@media (max-width:580px){
+ #tissue .tsInputs{grid-template-columns:1fr 1fr;gap:6px 11px}
+ #tissue .tsInputs select{padding-inline:5px;font-size:.94rem}
+ #tissue .tsInputs .knob{grid-column:span 2}
+ #tissue .knob>div{margin-bottom:0}
+ #tissue .tsInputs .picker{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+}
+@media (max-width:430px){
+ #tissue .tsInputs{grid-template-columns:1fr}
+ #tissue .tsInputs .knob{grid-column:auto}
+ #tissue .tsInputs .picker{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:8px;align-items:center}
+ #tissue .tsTicks{font-size:.75rem}
+ #tsCoords{width:100%}
+}
+@media print{
+ #tissue{--ts-height:150pt}
+ #tissue .tsInputs,.wb #tissue .tsPlayback{display:none}
+ #tissue .tsPlots{display:grid;grid-template-columns:1fr 1.2fr;gap:12pt}
+ #tissue .chartHead{min-height:18pt}
+ #tissue h2{font-size:12pt}
+ #tissue .metrics{grid-template-columns:1fr 1fr;font-size:9pt}
+ #tissue .metrics>div:nth-child(odd){padding-left:0;border:0}
+ #tissue .metrics strong,#tissue .metrics span,#tissue .hint,#tsCoords,#tsPercent,#tissue .tsTicks,#tissue .tsScale{font-size:9pt}
+ #tissue .tsImage,#tsKey,#tissue .tsShades{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #tsPrinted{display:block!important}
+ #tissue .wave svg{height:auto;max-height:150pt}
+ #tissue .wave{height:auto}
+}

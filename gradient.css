@@ -1,0 +1,42 @@
+.grControls,.grPlots,.grBelow{display:grid;align-items:start;gap:clamp(16px,2.1vw,36px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.grControls{align-items:center;background:var(--mist);padding:12px 20px;margin-bottom:18px;grid-template-columns:.75fr 1.3fr 1.4fr 1.35fr}
+.grControls .grBeat{display:flex;align-items:center;justify-content:space-between;font-weight:600;gap:6px}
+.wb .grControls button{min-height:32px;padding:3px 11px}
+.grPlots .chartHead h2,.grBelow h2{margin:0}
+.grPlots .chartHead{margin-bottom:5px}
+.grPlots .grChart{cursor:crosshair;touch-action:pan-y;height:clamp(192px,27vh,305px);user-select:none}
+.grChart svg{display:block;width:100%;height:100%}
+.wb #grKey{justify-content:center;margin:8px 0 15px}
+.grBelow{grid-template-columns:1.55fr 1fr}
+.grRead{overflow-x:auto}
+.grRead table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.32}
+.grRead caption{text-align:left;font-size:1.06rem;font-weight:600;color:var(--navy);margin:0 0 8px}
+.grRead th,.grRead td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+.grRead thead{background:#edf4fb}
+.grRead th:first-child{text-align:left}
+.grRead tbody th{font-weight:490}
+.grRead td:last-child{font-weight:600;color:#0646a9}
+.grBelow aside{border-top:2px solid #006e67;padding:12px 3px}
+.grBelow p{margin:8px 0}
+.grBelow h2{color:#006e67}
+@media(max-width:1030px){.grControls{grid-template-columns:1fr 1fr}.grBelow{grid-template-columns:1fr}.grRead th,.grRead td{padding:6px 5px}}
+@media(max-width:735px){.grPlots{grid-template-columns:1fr}.grPlots .grChart{height:195px}.grControls{padding:10px;gap:5px 12px}.grControls .picker select{width:100%;padding-inline:6px}.grRead thead th{white-space:normal}.grRead table{font-size:.92rem}.grRead th,.grRead td{padding:5px 3px}.grRead tbody th{white-space:normal}.grRead td{font-size:.87rem}.grControls .grBeat{font-size:.88rem}}
+@media(max-width:490px){.grControls{grid-template-columns:1fr}.grControls .picker{grid-template-columns:35% minmax(0,1fr);align-items:center}.grPlots .chartHead h2{font-size:1rem}.grPlots .chartHead output{font-size:.85rem}}
+@media print{.grPlots{grid-template-columns:1fr 1fr;gap:10px}.grPlots .grChart{height:160px}.grControls{grid-template-columns:1fr 1.4fr 1.6fr 1fr;gap:7px;padding:5px}.grBelow{grid-template-columns:1fr}.grRead th,.grRead td{padding:4px}.grPlots .chartHead output{display:block}.grBelow,.grPlots{break-inside:avoid}}
+
+@media print {
+ #gradient{page-break-inside:auto;break-inside:auto}
+ .wb .grControls{padding:5pt 7pt;gap:6pt;margin-bottom:8pt;grid-template-columns:1fr 1.4fr 1.55fr .65fr}
+ .wb .grControls .picker,.wb .grControls .grBeat,.wb .grControls select{font-size:9.5pt}
+ .wb .grControls select{padding:2pt;min-height:20pt}
+ .wb #gradient h2{font-size:12pt}
+ .wb .grPlots .chartHead{margin:6pt 0 2pt;gap:3pt}
+ .wb .grPlots .chartHead output,.wb #grKey{font-size:9.5pt}
+ .wb #grKey{margin:3pt 0 6pt;min-height:14pt}
+ .grRead{overflow:visible}
+ .grRead caption{font-size:10pt;margin-bottom:4pt}
+ .grRead th,.grRead td{font-size:9.5pt;padding:3pt 4pt}
+ .grBelow{gap:9pt;display:block;break-inside:auto}
+ .grBelow aside{margin-top:9pt;padding:6pt 0;break-inside:avoid}
+ .grBelow p,.wb #grCaveat{margin:4pt 0;line-height:1.32;font-size:10pt}
+}

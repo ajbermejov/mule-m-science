@@ -130,7 +130,7 @@ function anchorTo(){
  let id=location.hash.slice(1).split('?')[0],e=get(id)
  if(!e)return
  for(let n=e;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true
- if(id)e.scrollIntoView()
+ if(id&&!e.matches('main[data-study] > [data-settings]'))e.scrollIntoView()
 }
 for(let panel of allNodes('details[id]'))if(['answer','v6','tworesults','limb','rubric','solution','reference'].includes(panel.id))panel.addEventListener('toggle',()=>{
  let parts=new URLSearchParams(),id=location.hash.slice(1).split('?')[0]
@@ -139,3 +139,24 @@ for(let panel of allNodes('details[id]'))if(['answer','v6','tworesults','limb','
  remember(location.href.split(/[?#]/)[0]+'#'+id+(parts.size?'?'+parts:''))
 })
 window.addEventListener('load',anchorTo);window.addEventListener('hashchange',anchorTo)
+
+// Resolve current experiment links against the public page only while printing local copies.
+if((location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname))&&
+   document.querySelector('main[data-study], main #experiments')){
+ const canonical=document.querySelector('link[rel="canonical"][href^="https://mule-m.org/"]')
+ const originals=new Map()
+ window.addEventListener('beforeprint',()=>{
+  if(!canonical)return
+  for(const link of document.querySelectorAll('main a[href]')){
+   const path=link.getAttribute('href')
+   if(!path||/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path))continue
+   const target=new URL(path,canonical.href).href
+   originals.set(link,{path,target})
+   link.setAttribute('href',target)
+  }
+ })
+ window.addEventListener('afterprint',()=>{
+  for(const [link,{path,target}] of originals)if(link.getAttribute('href')===target)link.setAttribute('href',path)
+  originals.clear()
+ })
+}

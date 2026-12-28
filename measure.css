@@ -525,3 +525,8 @@
 
 #case08 .practiceTag{font-size:.875rem;font-weight:600;color:#25496f;border-right:1px solid #9db4ca;padding-right:10px}
 @media screen and (max-width:760px){#case08 .question08{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}#case08 .practiceTag{border:0;padding:0;line-height:1.2}#case08 #m8-step{grid-area:1/2/3/3}#case08 .question08[hidden]{display:none}}
+
+@media print {
+ #thorax .benchHead p{display:block;font-size:10pt;margin:0}
+ #thorax .benchHead p span{display:none}
+}

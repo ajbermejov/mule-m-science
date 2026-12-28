@@ -314,3 +314,13 @@
  .wb .mapTools{margin-top:8px}
  .wb #torso08{max-width:min(100%,61vh)}
 }
+
+@media print {
+ .wb:is(.formationpage,.selectionpage,.gradientpage,.inversepage) .wbtitle{padding:0 0 9pt;gap:4pt}
+ .wb:is(.formationpage,.selectionpage,.gradientpage,.inversepage) h1{font-size:18pt}
+ .wb:is(.formationpage,.selectionpage,.gradientpage,.inversepage) .wbtitle p{margin:4pt 0 0;font-size:10.5pt;line-height:1.32}
+ .wb:is(.formationpage,.selectionpage,.gradientpage,.inversepage) .fold summary{padding:5pt 0;font-size:10pt}
+ .wb:is(.formationpage,.selectionpage,.gradientpage,.inversepage) .notice{font-size:9.5pt;line-height:1.35;padding:6pt 0 0;margin:4pt 0 0;break-inside:avoid}
+ .wb[data-study] .fold[open]{break-inside:auto}
+ .wb[data-study] .fold[open] summary{break-after:avoid}
+}

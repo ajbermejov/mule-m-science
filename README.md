@@ -1,10 +1,20 @@
-# MULE-M scientific website 1.3.1
+# MULE-M scientific website 1.4.0
 
 [Visit mule-m.org](https://mule-m.org/) | [Teaching exercises](https://mule-m.org/education.html) | [Research protocols](https://mule-m.org/research.html) | [Laboratory software](https://github.com/ajbermejov/MULE-M)
 
 MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates how electrical activity in the myocardium gives rise to the 12-lead electrocardiogram (ECG). This repository contains the website source code, teaching materials, and reference data for independent analysis.
 
 The [browser experiments](laboratory.html#experiments) include the isolated cell, [twelve-lead T-wave comparison](cell.html#profiles?grid=1), electrode placement, cardiac mesh viewer, lead weighting, [ST displacement](st.html) and [J-point alignment](research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
+
+## Experiments in 1.4.0
+
+- [Tissue propagation](tissue.html) computes a Mitchell–Schaeffer wave on an idealized sheet.
+- [ECG lead equations](formation.html) calculates all leads from the ten electrode potentials. Module 08 passes the selected sites to the matrix.
+- [Lead selection](selection.html) compares fixed predictions across leads and records.
+- [Ventricular gradient](gradient.html) recalculates the paired contrasts from the archived O’Hara–Rudy beats.
+- [Recovery maps](inverse.html) compares selected I11-A examples and their per-lead electrical errors.
+
+The last three experiments reuse archived simulations or error tables from MULE-M laboratory 1.9.1. See the methods in each experiment for data sources, assumptions and scope.
 
 ## Offline use
 

@@ -15,6 +15,7 @@
  const url=()=>localLink({site:site.value,...changed,lead:lead.value,at:at(),yaw,pitch,zoom,layer:layer.value},'setup')
  const persist=()=>{
   remember(url())
+  get('form08').href='formation.html#formation?'+new URLSearchParams({...changed,lead:lead.value,at:at()})
   get('back08').href='index.html#thorax?'+new URLSearchParams({thorax:lead.value,t08:at(),yaw08:yaw,tilt08:pitch,zoom08:zoom,map08:layer.value})
  }
  const active=()=>positions()[site.value]

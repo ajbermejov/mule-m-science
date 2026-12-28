@@ -1,0 +1,35 @@
+.wb #formation h2{margin:0}.wb #formation .knobs{display:grid;align-content:start;gap:12px}
+#formation .knobs p,#formation .knobHead{margin:0}
+#lfTerms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#lfTerms div{background:#fff;padding:6px 10px;color:var(--muted);font-size:.92rem}
+#lfTerms b{display:block;color:var(--ink);font:500 1rem var(--mono)}
+#lfResult{color:#0043b4;font-weight:600}
+.lfTable{overflow-x:auto;margin:8px 0 20px}
+.lfTable table{border-collapse:collapse;font:400 .93rem var(--mono);width:100%;min-width:740px}
+.lfTable td,.lfTable th{padding:4px;text-align:center;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lfTable th{font-family:Plex,Arial,sans-serif}.lfTable th:first-child{position:sticky;left:0;background:#fff}
+.lfTable button{min-width:62px;min-height:31px;padding:4px 8px}
+.lfTable .pos{color:#005a50;background:#e4f6f1}.lfTable .neg{color:#933e09;background:#fff0dd}
+.lfTable tr.active{outline:2px solid #1854b9;outline-offset:-2px}
+.lfTable td:last-child,.lfTable td:nth-last-child(2){text-align:right;padding-right:10px}
+@media print{.lfTable table{min-width:0;font-size:8pt}.lfTable td,.lfTable th{padding:2px}.lfTable button{display:inline!important;min-width:0;border:0;color:black;background:white;min-height:0;font-size:8pt}.lfTable{overflow:visible;break-inside:avoid}.lfTable th:first-child{position:static}#lfGraph{height:170px}.wb #formation .knobs{gap:4px}}
+
+@media print {
+ .wb #formation .chartHead{margin:6pt 0 0}
+ .wb #formation h2{font-size:13pt}
+ .wb #formation .inline,.wb #formation .scrub{min-height:20pt;font-size:10pt}
+ .wb #formation .picker{display:flex;align-items:center;gap:8pt;font-size:10pt}
+ .wb #formation select{width:auto;min-height:18pt;padding:1pt 5pt;font-size:10pt}
+ .wb #formation .legend{min-height:16pt;font-size:10pt}
+ #lfGraph{height:142pt}
+ .wb #lfStats{padding:7pt 0;margin-top:3pt}
+ .wb #lfStats dt,.wb #formation .hint{font-size:9.5pt}
+ .wb #lfStats dd{font-size:12pt}
+ .wb #lfHint{margin:6pt 0 9pt}
+ .wb #formation .knobs{padding:8pt 10pt;gap:4pt;line-height:1.34}
+ #lfTerms{grid-template-columns:repeat(4,minmax(0,1fr));gap:4pt}
+ #lfTerms div,#lfTerms b{font-size:10pt}
+ .wb #formation>.chartHead{page-break-before:always;break-before:page;margin:0 0 6pt}
+ #lfMatrix table,#lfMatrix button{font-size:9pt}
+ #lfMatrix th,#lfMatrix td{padding:5pt 1pt}
+}

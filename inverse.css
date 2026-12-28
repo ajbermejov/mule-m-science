@@ -1,0 +1,88 @@
+#inverse .invLayout{display:grid;grid-template-columns:1.13fr 1fr;gap:clamp(22px,3vw,48px)}
+#inverse .chartHead{margin:11px 0}
+#inverse .chartHead h2{margin:0}
+#inverse .chartHead label{display:flex;align-items:center;gap:10px;font-weight:550;flex-wrap:wrap}
+#inverse .chartHead select{width:auto}
+#inverse .chartHead .inline{gap:7px}
+#inverse button[aria-pressed=true]{color:white;background:#0040bd;border-color:#0040bd}
+#inverse .invStage{background:#0b2137;color:white;padding:10px 12px 14px}
+#inverse .invImages{display:grid;grid-template-columns:1fr 1fr}
+#inverse .invImages figure{margin:0;padding:0;display:block}
+#inverse .invImages figure+figure{border-left:1px solid #43576a}
+#inverse .invImages figcaption{font-size:.98rem;text-align:center;color:#fff;padding:0}
+#inverse .invImages canvas{display:block;width:100%;height:auto;max-width:min(100%,36vh);margin:auto;aspect-ratio:1}
+#inverse .invRamp{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;font-size:.88rem;font-variant-numeric:tabular-nums;margin:4px auto 0;max-width:570px}
+#inverse .invRamp i{height:11px;background:linear-gradient(to right,#4948af,#137ab1,#00b7c8,#99d79f,#ffe374,#f18b44,#ce3b36)}
+#inverse .invRamp span:first-child{margin-right:8px}
+#inverse .invStats{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;color:var(--muted);font-size:.94rem;border-block:1px solid var(--rule)}
+#inverse .invStats div+div{padding-left:16px;border-left:1px solid var(--rule)}
+#inverse .invStats strong{display:block;color:var(--navy);font:440 clamp(1.05rem,1.42vw,1.38rem)/1.4 var(--mono);letter-spacing:-.03em}
+#inverse .invStats small{font:400 .93rem Plex,Arial,sans-serif}
+#inverse .scrub{grid-template-columns:auto minmax(0,1fr) 5.3rem;gap:9px}
+#inverse .scrub input{width:100%;margin:0}
+#inverse .invTest .scrub{padding:0 12px;background:var(--mist)}
+#inverse .invAxis,#inverse #invBars label{display:grid;grid-template-columns:4.7rem 1fr 5.25rem;gap:8px;align-items:center;line-height:1.22}
+#inverse .invAxis{font-size:.86rem;color:var(--muted);font-weight:520;margin:10px 0 5px}
+#inverse .invAxis span:nth-child(2){display:flex;justify-content:space-between}
+#inverse .invAxis b{font-weight:400}
+#inverse .invAxis span:last-child,#invBars .invValue{text-align:right}
+#inverse #invBars label{min-height:clamp(27px,3.55vh,34px);cursor:pointer;font-size:.94rem}
+#inverse #invBars label:hover{background:#edf5fa}
+#invBars .invKey{display:flex;align-items:center;gap:8px;font-weight:530}
+#invBars input{margin:0;width:17px;height:17px;flex-shrink:0}
+#invBars .invValue{font:400 .9rem var(--mono)}
+#invBars .invTrack{position:relative;background:#edf2f7;height:11px}
+#invBars .invTrack::after{content:"";position:absolute;top:-35%;height:170%;left:var(--tolerance);border-left:2px solid #0b2238}
+#invBars i{height:100%;display:block;background:#205fb9}
+#invBars .excluded i{background:#aec0d2}
+#invBars .excluded{color:#536679}
+#invBars .excess {color:#963609}
+#invBars .excess i{background:#b34816}
+#invVerdict{border-top:1px solid var(--rule);margin-top:8px;padding:10px 0 0;display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+#invCount{font-size:.91rem;color:var(--muted);margin-left:4px}
+#invStatus{color:#00645e;font-weight:620}
+#invStatus.over{color:#963609}
+#invSignals{margin:18px 0}
+#invSignals .wave{height:clamp(210px,30vh,274px)}
+#invSensitivity .scrolltable{margin-bottom:14px}
+#invSensitivity #invChecks tr:nth-child(3)>*{background:#e8f3fc}
+#invWarning{border-left:3px solid #af3f04;background:#fff2eb;color:#853006;padding:10px}
+@media screen and (max-width:950px){
+ #inverse .invLayout{grid-template-columns:1fr;gap:10px}
+ #inverse #invBars label{min-height:36px}
+}
+@media screen and (max-width:510px){
+ #inverse .invStage{padding:9px 5px}
+ #inverse .invRamp{grid-template-columns:auto 1fr auto;margin-inline:8px}
+ #inverse .invRamp span:first-child{grid-column:1/-1;text-align:center;margin:0}
+ #inverse .invStats div+div{padding-left:8px}
+ #inverse .invAxis,#inverse #invBars label{grid-template-columns:3.85rem 1fr 4.65rem;gap:5px}
+ #inverse .chartHead label{width:100%}
+ #inverse .chartHead select{flex:auto}
+ #inverse .invStats strong{font-size:clamp(.89rem,4vw,1.14rem)}
+}
+@media print{
+ #inverse .invLayout{grid-template-columns:1fr 1fr;gap:14pt}
+ #inverse .invLayout,#invSignals,#invSensitivity table{break-inside:avoid}
+ #inverse .invStage,#inverse #invBars,#inverse #invBars *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #inverse .invImages canvas{max-width:100%}
+ #inverse .invRamp{grid-template-columns:auto 1fr auto;font-size:8pt}
+ #inverse .invRamp span:first-child{grid-column:1/-1;text-align:center}
+ #inverse .invAxis,#inverse #invBars label{grid-template-columns:34pt 1fr 47pt;font-size:8.5pt;gap:4pt;min-height:15pt}
+ #inverse .invAxis b,#invBars .invValue,#inverse .hint,#inverse .invStats,#inverse #invVerdict,#inverse #invCount,#inverse .scrub output,#inverse .chartHead select{font-size:9pt}
+ #inverse .invStats strong{font-size:10pt}
+ #inverse .invStats div+div{padding-left:6pt}
+ #inverse .chartHead h2{font-size:11pt}
+ #inverse .chartHead{margin:6pt 0}
+ #inverse .scrub{min-height:21pt;padding:2pt}
+ #invSensitivity .scrolltable{overflow:visible}
+ #invSensitivity table :is(th,td){white-space:normal;font-size:8pt;padding:3pt}
+ #invBars .invKey{gap:2pt}
+ #invBars input{width:9pt;height:9pt}
+ #invSignals .wave{height:138pt}
+}
+
+@media print {
+ #invSignals{page-break-before:always;break-before:page}
+ #inverse #invAvailability{margin:6pt 0}
+}

@@ -13,3 +13,18 @@
 @media(max-width:980px){#experiments{grid-template-columns:1fr}#experiments a{grid-template-columns:minmax(96px,21%) 1fr auto;padding-block:13px}}
 @media(max-width:560px){#experiments a{grid-template-columns:minmax(0,1fr) 80px;gap:8px}#experiments a svg{grid-column:2;grid-row:1}#experiments b{display:none}#experiments strong{font-size:1.06rem}#experiments span{font-size:.92rem}}
 @media print{#experiments{display:block}#experiments a{break-inside:avoid;display:block;padding:7pt 0}#experiments strong{font-size:11pt}#experiments svg,#experiments b{display:none}#experiments small,#experiments span{font-size:9pt}}
+
+@media print {
+ .p-laboratory main .intro{padding:0 0 6pt}
+ .p-laboratory main .intro h1{max-width:none;margin:5pt 0;font-size:18pt}
+ .p-laboratory main .intro .lead{font-size:10.5pt;margin:5pt 0;line-height:1.35}
+ #experiments a{padding:5pt 0}
+ #experiments strong{margin:2pt 0}
+ #experiments a[href$="experiment.html"],.p-laboratory .entries>section:last-child{page-break-before:always;break-before:page}
+ .p-laboratory main :is(.entries>*,aside,#pilots){margin:10pt 0 0;padding:9pt 0 0}
+ .p-laboratory main :is(.entries,aside,#pilots) p{max-width:none;font-size:10.5pt;line-height:1.4;margin:6pt 0}
+ .p-laboratory main h2{font-size:13pt;margin:0 0 5pt}
+ .p-laboratory main h3{font-size:11pt;margin:6pt 0}
+ .p-laboratory #pilots{page-break-inside:auto;break-inside:auto}
+ .p-laboratory #pilots .book{break-inside:avoid}
+}

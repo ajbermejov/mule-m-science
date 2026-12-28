@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.4.0
+
+The browser now simulates tissue propagation, displays the lead transformation matrix, compares limb-lead pairs and individual lead weights, computes paired ventricular gradient contrasts, and tests the electrical compatibility of selected recovery maps. Module 08 passes electrode sites to the lead calculation. The examples include CSV data and reproducible settings links.
+
 ## 1.3.1
 
 The website now supports laboratory 1.9.1. It offers keyboard previews of electrode positions, printing the T-wave comparison on a common scale, and opening verified 1.9.1 profile sessions. The J-point exercise displays imposed and measured changes together on small screens. The [reading guide](education.html#problem-47) links to the revised workbook and the settings for problem 47. The original model and dataset references remain unchanged.
