@@ -4,7 +4,7 @@
 
 MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates how electrical activity in the myocardium gives rise to the 12-lead electrocardiogram (ECG). This repository contains the website source code, teaching materials, and reference data for independent analysis.
 
-The [browser experiments](https://mule-m.org/laboratory.html#experiments) include a [comparison of T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), measurements of [ST displacement](https://mule-m.org/st.html), and a test of how [signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
+The [browser experiments](https://mule-m.org/laboratory.html#experiments) [compare T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), [measure ST displacement](https://mule-m.org/st.html), and [test how signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
 
 ## Experiments in 1.4.0
 
@@ -22,7 +22,7 @@ Extract the complete website archive and open [index.html](index.html) with Java
 
 ## Reconstruct lead II from electrode potentials
 
-In [Heart and thorax](https://mule-m.org/#thorax), select lead II at 202 ms with the electrodes in their default positions. At this point in the simulated beat, the left leg electrode is at a lower potential than the right arm electrode, so lead II is negative.
+In [Heart and thorax](https://mule-m.org/#thorax), select lead II with the electrodes in their default positions. At 202 ms, lead II is negative because the left leg electrode is at a lower potential than the right arm electrode.
 
 In [kcl01-08.csv](kcl01-08.csv), find the row where `t_ms` equals 202. Subtract `RA_mV` from `LL_mV` before rounding and compare the result with `II_mV`. Both give **−0.440 mV** to three decimal places. Rotating the view leaves the electrodes in place and the voltage unchanged. Advancing the simulation by 1 ms changes the voltage to **−0.475 mV**.
 
@@ -30,7 +30,7 @@ The [reconstruction protocol](https://mule-m.org/reproducibility.html#thorax) gi
 
 ## How does lead selection affect model ranking?
 
-Module 12 compares predictions from the KCL 01 and Gerach models against five ECGs from PTB-XL. The [source table](https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/results/seleccion/errores.csv) gives the root mean square error (RMSE) for each model, recording, and lead.
+Module 12 compares the predictions of KCL 01 and Gerach with five PTB-XL recordings. The [source table](https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/results/seleccion/errores.csv) gives the root mean square error (RMSE) for each model, recording, and lead.
 
 Keep the predictions fixed and assign a weight of 1 to leads I, II, and V1–V6. Run the comparison twice, assigning leads III, aVR, aVL, and aVF a weight of 0 on the first pass and 1 on the second. For each model, take the square root of the weighted mean of the squared RMSE values across recordings and leads. Subtract the pooled RMSE for Gerach from that for KCL 01.
 
@@ -39,7 +39,7 @@ Keep the predictions fixed and assign a weight of 1 to leads I, II, and V1–V6.
 | 0 | −2.382 µV | KCL 01 |
 | 1 | +1.864 µV | Gerach |
 
-Including the four additional leads reversed the [model ranking](https://ajbermejov.github.io/forward-ecg-modeling.html#comparison) in this sample. To assess the influence of individual recordings, [repeat the comparison](https://mule-m.org/reproducibility.html#weighting) five times, omitting one recording at a time. The [independent verification protocol](https://mule-m.org/contribute.html#replication) describes how to check for a weight at which the models have equal error.
+Including the four additional leads reversed the [model ranking](https://ajbermejov.github.io/forward-ecg-modeling.html#comparison) in this sample. To assess the influence of individual recordings, [repeat the comparison](https://mule-m.org/reproducibility.html#weighting) five times, omitting one recording at a time. Use the [independent verification protocol](https://mule-m.org/contribute.html#replication) to determine whether any lead weight gives both models the same pooled RMSE.
 
 ## Research and teaching
 
