@@ -1,5 +1,7 @@
 # MULE-M scientific website 1.4.2
 
+**Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
+
 [Visit mule-m.org](https://mule-m.org/) | [Teaching exercises](https://mule-m.org/education.html) | [Research protocols](https://mule-m.org/research.html) | [Laboratory software](https://github.com/ajbermejov/MULE-M)
 
 MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates how electrical activity in the myocardium gives rise to the 12-lead electrocardiogram (ECG). This repository contains the website source code, teaching materials, and reference data for independent analysis.

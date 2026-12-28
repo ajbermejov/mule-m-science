@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## APD islands and layers · KCL 03 r1
+
+Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A.
+
 ## 1.4.2
 
 In module 05, opening a new configuration updates the electrode sites in the calculation and the CSV. Returning through module 08 retains the reference and the arm connections. The Education page displays leads II and III at a shared time point and shows how moving the left leg electrode changes lead II. The instructor guides give worked values for J-point timing and lead weighting.
