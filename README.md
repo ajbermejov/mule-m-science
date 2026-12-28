@@ -50,4 +50,4 @@ See the [terms of use and component licenses](https://mule-m.org/licenses.html) 
 
 ## Author and contact
 
-[Alejandro Jesús Bermejo Valdés](https://github.com/ajbermejov) | [ORCID](https://orcid.org/0000-0002-8407-487X) | [Research inquiries](https://mule-m.org/#contact)
+[Alejandro Jesús Bermejo Valdés](https://ajbermejov.github.io/) | [Publications and data](https://ajbermejov.github.io/publications.html) | [GitHub](https://github.com/ajbermejov) | [ORCID](https://orcid.org/0000-0002-8407-487X) | [Research inquiries](https://mule-m.org/#contact)
