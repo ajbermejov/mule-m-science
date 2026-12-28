@@ -41,6 +41,7 @@ globalThis.ProfileGrid=(()=>{
   const leadIndex=engine.leads.indexOf(lead),selected=s.lead===lead
   const trace=i=>signals[i].lead_uV[leadIndex]
   const activeColor=WB.colors[s.active]
+  const accessibleName=()=> 'Select lead '+lead+', '+engine.profiles[s.active].short+' profile, '+clockValue(trace(s.active)[s.clock/2])+' at '+s.clock+' ms'
   function marker(){
    const x=X(s.clock),v=trace(s.active)[s.clock/2]
    return label(w-9,18,clockValue(v),compact?12:14,'end',activeColor,500)+
@@ -53,7 +54,7 @@ globalThis.ProfileGrid=(()=>{
    for(let t=data.lo;t<=data.hi;t+=2)points.push(X(t)+','+Y(line[t/2]))
    body+=`<polyline fill="none" stroke="${WB.colors[i]}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${i===s.active?2.3:1.75}" stroke-dasharray="${dash[i]||'none'}" points="${points.join(' ')}"/>`
   }
-  return {body,marker}
+  return {body,marker,accessibleName}
  }
  function figure(data){
   const {s,shown,engine,region,lo,hi,limit}=data
@@ -109,9 +110,13 @@ globalThis.ProfileGrid=(()=>{
    markers=buttons.map(button=>{
     const lead=button.dataset.lead,r=row(data,box,lead)
     button.setAttribute('aria-pressed',String(data.s.lead===lead))
+    button.setAttribute('aria-label',r.accessibleName())
     button.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" font-family="Arial,sans-serif">${r.body}<g class="gridMarker">${r.marker()}</g></svg>`
     const mark=button.querySelector('.gridMarker')
-    return ()=>{mark.innerHTML=r.marker()}
+    return ()=>{
+     mark.innerHTML=r.marker()
+     button.setAttribute('aria-label',r.accessibleName())
+    }
    })
   }
   const observer=new ResizeObserver(()=>{

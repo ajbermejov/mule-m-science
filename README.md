@@ -1,4 +1,4 @@
-# MULE-M scientific website 1.4.1
+# MULE-M scientific website 1.4.2
 
 [Visit mule-m.org](https://mule-m.org/) | [Teaching exercises](https://mule-m.org/education.html) | [Research protocols](https://mule-m.org/research.html) | [Laboratory software](https://github.com/ajbermejov/MULE-M)
 
@@ -6,7 +6,7 @@ MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates ho
 
 The [browser experiments](https://mule-m.org/laboratory.html#experiments) [compare T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), [measure ST displacement](https://mule-m.org/st.html), and [test how signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
 
-## Experiments in 1.4.1
+## Experiments in 1.4.2
 
 - Simulate [wave propagation in cardiac tissue](https://mule-m.org/tissue.html) with the Mitchell–Schaeffer model.
 - Use the [ECG lead equations](https://mule-m.org/formation.html) to examine how the reference potential and electrode connections affect each lead.

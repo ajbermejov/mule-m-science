@@ -1,0 +1,82 @@
+MULE-M | CSV measurement dictionary
+Edition 1.0 | Website 1.4.2
+
+Module 01. Isolated cell
+------------------------
+Both models use t_ms for elapsed time in milliseconds. The integration step
+is 0.01 ms. Successive CSV samples are 0.1 ms apart. The first stimulus
+starts at 40 ms. param_width gives the pulse duration in milliseconds.
+If param_second is 1, param_interval gives the time in milliseconds
+between stimulus onsets.
+
+The column names identify the model even if the file has been renamed.
+
+MULE-M-01-br.csv | Beeler–Reuter
+  Vm_mV           Membrane potential in mV
+  Istim_uA_cm2    Applied stimulus current density in µA/cm²
+  param_amplitude Pulse amplitude in µA/cm², default 50
+
+MULE-M-01-ms.csv | Mitchell–Schaeffer
+  v               Dimensionless membrane voltage
+  Jstim_per_ms    Stimulus term in the voltage equation in ms⁻¹
+  param_amplitude Pulse amplitude in ms⁻¹, default 0.2
+
+The two amplitude parameters have different physical dimensions.
+The stimulus columns report the value at each sample. param_amplitude
+records the pulse setting throughout the run.
+
+Module 02. Tissue propagation
+-----------------------------
+MULE-M-02-<experiment>-traces.csv and MULE-M-02-<experiment>-activation.csv
+
+The Mitchell–Schaeffer model advances in 0.05 ms steps on a grid with
+0.5 mm spacing. D_long_mm2_per_ms, Dx_mm2_per_ms and Dy_mm2_per_ms give
+diffusion coefficients in mm²/ms. The trace file reports dimensionless
+voltages v_A and v_B at 0.5 ms intervals for 200 ms.
+
+For each active grid point, first_activation_ms gives the first upward
+crossing of 0.5. If v0 < 0.5 and v1 ≥ 0.5 at consecutive integration
+times t0 and t1, the crossing time in milliseconds is
+
+  t0 + (t1 − t0) × (0.5 − v0) / (v1 − v0).
+
+A_activation_ms and B_activation_ms use this same interpolation at the
+two probes. B_minus_A_ms is the signed time difference. A blank time
+indicates that no crossing was recorded. The blocked column identifies
+excluded grid points.
+
+Example. For a plane wave with fiber_axis = x, D_long_mm2_per_ms = 0.2
+and ratio = 3, probe A activates at 28.561345 ms. Interpolation between
+the two exported samples that bracket the crossing gives 28.563238 ms.
+The latter estimate uses a sampling interval ten times the integration
+step. Use the activation columns to reproduce the reported delay.
+
+Ventricular gradient. Paired beats
+----------------------------------
+MULE-M-ORd-88-pairs.csv
+
+Each row pairs baseline (B) and intervention (I) at the same pacing site
+and beat number. pace = −1 denotes pacing at −X and pace = 1 at +X.
+There are 44 beats per site. The first 14 columns retain their original
+order. The eight columns after source give volume-weighted mean action
+potential durations at 90% repolarization (APD90) in milliseconds.
+
+Column pattern    <condition>_mean_APD90_<marker>_<hemisphere>_ms
+condition         B or I
+marker            threshold (rest + 50 mV) or slope (maximum upstroke slope)
+hemisphere        minusX (−X) or plusX (+X), independent of pacing site
+
+For each condition and marker, subtract the +X mean from the −X mean.
+For each marker, subtract the baseline contrast from the intervention
+contrast. ddAPD_ms reports the change for threshold and ddSlope_ms for
+slope. The bipolar integral Gₓ uses the same signal for both markers.
+dG_mV_ms equals I_Gx_mV_ms minus B_Gx_mV_ms, in mV·ms.
+
+Example. For beat 44 paced at −X, the baseline threshold means are
+252.15936 ms at −X and 245.26948 ms at +X. The contrast is 6.88988 ms.
+These values are rounded for display. Recalculate with the full CSV
+precision before rounding.
+
+Archived beat data and methods | MULE-M Laboratory 1.9.1
+https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-beats.csv
+https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-methods.md

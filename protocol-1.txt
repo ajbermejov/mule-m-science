@@ -16,7 +16,7 @@ Report discrepancies from the recalculation in a table. The overlapping subsets 
 Input and methods
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/results/seleccion/errores.csv
 
-Local exercise
-experiment.html?mode=free&w=0.35
+Web exercise (MULE-M website 1.4.2)
+https://mule-m.org/experiment.html?mode=free&w=0.35
 
 The terms for each source apply. The archive supports recalculation only. Regenerating the simulations requires additional resources.

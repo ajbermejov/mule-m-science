@@ -17,14 +17,14 @@
 #tsCoords,#tsPercent{font:400 .86rem var(--mono);color:var(--muted)}
 #tissue .tsImage,#tsKey{width:min(100%,calc(var(--ts-height)*1.5 + 6.6rem));margin-inline:auto}
 #tissue .tsImage{position:relative;line-height:1}
-#tsMap{width:100%;height:auto;aspect-ratio:3/2;display:block;image-rendering:pixelated;background:#e6edf2}
+#tsMap{width:100%;height:auto;aspect-ratio:3/2;display:block;image-rendering:pixelated;background:#f6f8fa}
 #tissue .tsImage::after{content:"";position:absolute;inset:0;border:1px solid #26476644;pointer-events:none}
 #tissue .tsProbe{position:absolute;transform:translate(-50%,-50%);border:2px solid white;color:white;width:1.75em;height:1.75em;border-radius:50%;display:grid;place-items:center;font:650 .91rem/1 Plex,Arial,sans-serif;background:#0045ca;box-shadow:0 0 0 1px #0f274b}
 #tissue #tsB{background:#ae4408}
-#tissue .tsRamp{height:9px;margin-top:10px;background:linear-gradient(90deg,#24398b,#137cb6,#19a58f,#cdba56,#ec822d,#a6342b)}
+#tissue .tsRamp{height:9px;margin-top:10px;background:linear-gradient(90deg,#111747,#194a72,#067d85,#439f88,#8cbd79,#f5d75b)}
 #tissue .tsTicks{font:400 .82rem var(--mono);margin-top:3px}
-#tissue .tsShades{display:inline-block;width:.85em;height:.85em;border:1px solid #8a9eb0;vertical-align:-.05em;background:#e6edf2;margin-right:4px}
-#tissue .tsBlock{background:#212936;border-color:#212936;margin-left:10px}
+#tissue .tsShades{display:inline-block;width:.85em;height:.85em;border:1px solid #8a9eb0;vertical-align:-.05em;background:#f6f8fa;margin-right:4px}
+#tissue .tsBlock{background:repeating-linear-gradient(135deg,#212936 0 3px,#b4c1ce 3px 6px);border-color:#212936;margin-left:10px}
 #tissue .wave{height:var(--ts-height)}
 #tissue .tsPlayback{display:flex;align-items:center;gap:16px;margin-top:3px}
 #tissue .scrub{flex:1;grid-template-columns:auto minmax(0,1fr) 4rem;gap:10px}

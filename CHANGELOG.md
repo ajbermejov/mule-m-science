@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.4.2
+
+In module 05, opening a new configuration updates the electrode sites in the calculation and the CSV. Returning through module 08 retains the reference and the arm connections. The Education page displays leads II and III at a shared time point and shows how moving the left leg electrode changes lead II. The instructor guides give worked values for J-point timing and lead weighting.
+
 ## 1.4.1
 
 Website 1.4.1 clarifies ECG measurement protocols, the interpretation of ST recovery, and comparisons of model errors and ventricular recovery. The teaching exercises and downloadable worksheets use the same measurement conventions. The numerical models and reference data are unchanged.

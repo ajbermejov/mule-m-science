@@ -31,8 +31,8 @@
  }
  function drawECG(){
   const lo=start(),hi=end()
-  ecg.paint({unit:'µV',title:'Simulated lead '+s.lead+', '+region()+', '+lo+' to '+hi+' ms',
-   offset:lo,duration:hi-lo,pos:s.clock-lo,interval:[Math.min(s.A,s.B)-lo,Math.max(s.A,s.B)-lo],
+  ecg.paint({unit:'µV',title:'Simulated lead '+s.lead+', '+region()+', '+lo+' to '+hi+' ms, cursor A at '+s.A+' ms, cursor B at '+s.B+' ms',
+   cursors:[s.A-lo,s.B-lo],offset:lo,duration:hi-lo,pos:s.clock-lo,interval:[Math.min(s.A,s.B)-lo,Math.max(s.A,s.B)-lo],
    series:visible().map(i=>series(i,leadSignal(i).slice(lo/2,hi/2+1),2))})
  }
  function drawCells(plot=cell){
@@ -153,7 +153,7 @@
   rows=signals.map((_,i)=>E.measure(leadSignal(i),s.kind,s.A,s.B))
   comparisons()
   showTime('ATime',s.A);showTime('BTime',s.B)
-  p('Delta').textContent=label(s.active)+' · B − A = '+voltage(rows[s.active].dv)+' µV over '+signed(s.B-s.A,0)+' ms'
+  p('Delta').textContent=label(s.active)+' · B − A = '+voltage(rows[s.active].dv)+' µV'+(s.A===s.B?' · Cursors coincide at '+s.A:' over '+signed(s.B-s.A,0))+' ms'
   p('TableTitle').textContent='Lead '+s.lead+' · '+p('Kind').selectedOptions[0].textContent
   p('Table').innerHTML=table([['Profile','APD90 (ms)','Peak (µV)','Time (ms)','Width (ms)','B − A (µV)'],...visible().map(i=>{
    const r=rows[i],v=r.peak

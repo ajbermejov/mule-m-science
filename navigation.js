@@ -2,14 +2,29 @@
 (()=>{
  const btn=get('openNav'),panel=get('side'),menu=get('modules')
  const small=matchMedia('(max-width:1120px)')
- function responsive(){return small.matches||!get('case08')}
+ const page=location.pathname.split('/').pop()
+ if(page==='research-objectives.html')document.querySelector('.toprow nav a[href="research.html"]')?.classList.add('sectionActive')
+ if(['tissue.html','formation.html','selection.html','experiment.html'].includes(page)){
+  const current=menu.querySelector('a[href="'+page+'"]')
+  if(current){
+   current.setAttribute('aria-current','page')
+   const group=current.closest('details')||menu.querySelector('[data-module="12"]')?.closest('details')
+   if(group)for(const d of allNodes('details',menu))d.open=d===group
+  }
+ }
+ const background=[]
  function open(b,back=true){
   document.body.classList.toggle('drawer',b)
   btn.setAttribute('aria-expanded',String(b))
-  for(let n of allNodes('#siteHeader,#finder,main,footer,.skip'))n.inert=b
   if(b){
+   for(const n of allNodes('#siteHeader,#finder,main,footer,.skip,#scientific-collaborators')){
+    if(!n.inert){n.inert=true;background.push(n)}
+   }
    get('closeNav').focus();menu.scrollTop=0
-  }else if(back)btn.focus({preventScroll:true})
+  }else{
+   for(const n of background.splice(0))n.inert=false
+   if(back)btn.focus({preventScroll:true})
+  }
  }
  btn.hidden=false
  btn.onclick=()=>open(true)

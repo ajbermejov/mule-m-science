@@ -8,7 +8,7 @@ Protocol
 Allocate 30 minutes to each study arm, with a guided activity in one arm and a worked example in the other. Assess each learner at baseline, on a previously unseen problem, and at a delayed retest. Analyze learner-level scores with adjustment for clustering by class.
 
 Evidence and decision
-The unrounded reference calculation agrees within 10⁻⁸ mV. No learning outcomes have been collected. Prespecify a meaningful difference in scores and the uncertainty interval to report. A difference below that margin would not support the proposed benefit.
+The unrounded lead voltages agree with the corresponding CSV values to within 10⁻⁸ mV. No learning outcomes have been collected. Prespecify a meaningful difference in scores and the uncertainty interval to report. A difference below that margin would not support the proposed benefit.
 
 Independent check and limitations
 A separate team of educators could score masked sample responses. Obtain approval before recruitment. The public exercise stores no learner data.
@@ -16,7 +16,7 @@ A separate team of educators could score masked sample responses. Obtain approva
 Input and methods
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/TORSO.md
 
-Local exercise
-lesson.html?mode=free&at=186
+Web exercise (MULE-M website 1.4.2)
+https://mule-m.org/lesson.html?mode=free&at=186
 
 The terms for each source apply. The archive supports recalculation only. Regenerating the simulations requires additional resources.

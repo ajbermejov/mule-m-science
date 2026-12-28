@@ -9,13 +9,19 @@
  let trial=null
  const graph=WB.plot('leadGraph',t=>{clock.value=Math.round(t);scrub()})
  let frame,drag,changed={},now=ref,yaw=0,pitch=0,zoom=100,pending=0
+ // These settings belong to module 05. Module 08 only edits physical sites.
+ const form=get('form08'),note=form.parentElement.querySelector('.note'),defaultNote=note.textContent
+ let connection={}
  const at=()=>clock.valueAsNumber
  const positions=()=>({...E.defaults,...changed})
  const coordinates=()=>E.sites.map(s=>[s,positions()[s],E.defaults[s],...E.point(positions()[s])])
- const url=()=>localLink({site:site.value,...changed,lead:lead.value,at:at(),yaw,pitch,zoom,layer:layer.value},'setup')
+ const url=()=>localLink({site:site.value,...changed,lead:lead.value,at:at(),yaw,pitch,zoom,layer:layer.value,...connection},'setup')
  const persist=()=>{
   remember(url())
-  get('form08').href='formation.html#formation?'+new URLSearchParams({...changed,lead:lead.value,at:at()})
+  const params=new URLSearchParams({...changed,lead:lead.value,at:at()})
+  if(connection.reference05)params.set('reference',connection.reference05)
+  if(connection.swap05)params.set('swap','1')
+  form.href='formation.html#formation?'+params
   get('back08').href='index.html#thorax?'+new URLSearchParams({thorax:lead.value,t08:at(),yaw08:yaw,tilt08:pitch,zoom08:zoom,map08:layer.value})
  }
  const active=()=>positions()[site.value]
@@ -174,6 +180,11 @@
   pitch=read?WB.value('pitch',-85,85,0):0
   zoom=read?WB.value('zoom',70,210,100):100
   if(read){
+   connection={}
+   const reference=allowed('reference05',['WCT','RL'],null)
+   if(reference)connection.reference05=reference
+   if(single('swap05')==='1')connection.swap05=1
+   note.textContent=reference||connection.swap05?'Module 08 uses the standard arm connections and skin mean. Module 05 retains its connection settings.':defaultNote
    for(const k of E.sites)if(searchState().has(k))changes[k]=WB.value(k,0,17317,-1)
    try{changes=E.configuration(changes)}catch{changes={};invalid=true}
   }
@@ -271,7 +282,7 @@
  get('mapWait').hidden=true
  get('setupReady').hidden=false
  restore(true)
- addEventListener('hashchange',()=>restore(true))
+ addEventListener('hashchange',()=>{if(!location.hash||/^#setup(?:\?|$)/.test(location.hash))restore(true)})
 })().catch(e=>{
  get('mapWait').hidden=true;get('setupReady').hidden=true
  WB.error('The KCL 01 torso could not be calculated. Check the local files and reload this page.')

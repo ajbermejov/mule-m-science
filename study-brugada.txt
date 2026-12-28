@@ -1,5 +1,5 @@
 Reproducibility of the Brugada ECG pattern
-MULE-M scientific website 1.4.1 · Research objective 08
+MULE-M scientific website 1.4.2 · Research objective 08
 
 100 Hz teaching diagram · MULE-M 1.8.0
 Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
@@ -24,9 +24,9 @@ Teaching diagram. Use the first V1 and V2 example at 100 Hz with the reference a
 
 At 240 ms, V1 is 0.4600 mV above the reference. V2 is 0.5796 mV above the reference by construction. Check within 0.0001 mV. This is a geometric diagram.
 
-Alignment and the J point at 1,000 Hz · MULE-M 1.9.0 on the scientific website 1.4.1
+Alignment and the J point at 1,000 Hz · MULE-M 1.9.0 on the scientific website 1.4.2
 
-research-objectives.html#alignment
+https://mule-m.org/research-objectives.html#alignment
 
 Keep the original 100 Hz marker check above as a separate exercise. For this comparison, use the two synthetic signals at 1,000 Hz. Eight synthetic ECG leads determine the shift independently of the Y signal.
 
@@ -56,7 +56,7 @@ The preliminary check evaluates a measurement or modeling assumption. The propos
 
 Teaching diagram at 100 Hz · MULE-M 1.8.0
 
-compare.html?case=brugada&mode=free
+https://mule-m.org/compare.html?case=brugada&mode=free
 
 Protocol for the 100 Hz diagram
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md

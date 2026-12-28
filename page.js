@@ -42,7 +42,7 @@ const actions={
 function publicReference(){
  const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
  const cite=el('intent').value;
- let reference='Web page: '+canonical+'\nMULE-M scientific website 1.4.1. The laboratory and teaching materials are at version 1.9.1. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The synthetic ST model comes from laboratory 1.9.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
+ let reference='Web page: '+canonical+'\nMULE-M scientific website 1.4.2. The laboratory and teaching materials are at version 1.9.1. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The synthetic ST model comes from laboratory 1.9.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
  const chooser=el('requestScope');
  chooser.hidden=cite!=='paper'||!el('model10');
  if(!chooser.hidden){
@@ -114,9 +114,21 @@ document.querySelectorAll('.copy[data-target="letter"],.copy[data-target="questi
  }
  status.textContent=ok?(field.id==='question'?'Copied. Review the text before posting it on GitHub.':'Draft copied. Edit it in your email app before sending.'):'Text selected. Copy using the keyboard or device menu.';
 });
+let suggestedDraft;
 function openAnchor(){
- const t=el(location.hash.slice(1));if(!t)return;
+ const hash=location.hash.slice(1);
+ const t=el(hash.startsWith('post?')?'post':hash);if(!t)return;
+ if(t.id==='post'){
+  const field=el('question');
+  const protocol=/^post\?protocol=([123])$/.exec(hash)?.[1];
+  const title=protocol&&t.getAttribute('data-protocol-'+protocol);
+  if(field&&(field.value===field.defaultValue||field.value===suggestedDraft||(!field.value&&title))){
+   suggestedDraft=title?'Protocol '+protocol+'. '+title+'\n\n'+field.defaultValue:field.defaultValue;
+   field.value=suggestedDraft;
+  }
+ }
  for(let p=t;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}
  if(location.hash)t.scrollIntoView();
 }
 window.addEventListener('hashchange',openAnchor);window.addEventListener('load',openAnchor);
+window.addEventListener('pageshow',e=>{if(e.persisted&&location.hash.startsWith('#post?'))openAnchor()});

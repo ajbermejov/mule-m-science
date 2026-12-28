@@ -7,16 +7,12 @@
  const formulas=['LA − RA','LL − RA','LL − LA','RA − (LA + LL)/2','LA − (RA + LL)/2','LL − (RA + LA)/2',...leads.slice(6).map((_,i)=>'C'+(i+1)+' − WCT')]
  const symbols=new Map([[1,'+1'],[-1,'−1'],[-.5,'−½'],[-1/3,'−⅓']])
  const lead=get('lfLead'),clock=get('lfAt'),ref=get('lfRef'),swap=get('lfSwap')
- const query=searchState(),sites={}
+ const csv=get('lfCsv'),copy=get('lfCopy'),move=get('lfMove')
+ csv.disabled=copy.disabled=true
  const engine=leadEngine08(await prepareThorax({scale:1.5}))
- let data,samples,solution,referenceError,einError
+ let sites,data,samples,solution,referenceError,einError,applied
  const g=WB.plot('lfGraph',v=>{clock.value=Math.round(v);read()})
  WB.picker('lfLead',leads)
- for(const name of names)if(query.has(name))sites[name]=WB.value(name,0,17317,-1)
- try{data=engine.compute(sites)}catch{
-  for(const name of names)delete sites[name]
-  data=engine.compute();WB.error('Invalid or overlapping electrode sites. Standard positions restored.')
- }
  const position=()=>({...engine.defaults,...sites})
  const url=()=>localLink({...sites,lead:lead.value,at:clock.value,reference:ref.value,swap:+swap.checked},'formation')
  const rowHTML=leads.map((name,i)=>'<tr><th scope="row"><button data-channel="'+name+'">'+name+'</button></th>'+names.map((n,j)=>{
@@ -65,23 +61,47 @@
   get('lfTerms').innerHTML=names.map((n,i)=>rows[j][i]?'<div>'+n+' · '+symbols.get(rows[j][i])+'<b>'+signed(shifted[i],4)+' mV</b></div>':'').join('')
   get('lfResult').textContent=formulas[j]+' = '+signed(values[j],5)+' mV'
   leads.forEach((n,i)=>{get('lfV'+i).textContent=signed(values[i],4);get('lfD'+i).textContent=signed(values[i]-data[n][t],4)})
-  get('lfMove').href='electrodes.html#setup?'+new URLSearchParams({...sites,lead:k,at:t})
-  get('lfMsg').textContent='';remember(url())
+  const setup=new URLSearchParams({...sites,lead:k,at:t})
+  if(ref.value!=='mean')setup.set('reference05',ref.value)
+  if(swap.checked)setup.set('swap05','1')
+  move.href='electrodes.html#setup?'+setup
+  get('lfMsg').textContent='';remember(url());applied=location.href
  }
  function restore(read){
+  csv.disabled=copy.disabled=true
+  WB.error('')
+  const requested={}
+  if(read){
+   const query=searchState()
+   for(const name of names)if(query.has(name))requested[name]=WB.value(name,0,17317,-1)
+  }
+  try{sites=engine.configuration(requested)}catch{
+   sites={}
+   WB.error('Invalid or overlapping electrode sites. Standard positions restored.')
+  }
+  data=engine.compute(sites)
   lead.value=read?allowed('lead',leads,'II'):'II';clock.value=read?WB.value('at',0,700,202):202
   ref.value=read?allowed('reference',['mean','WCT','RL'],'mean'):'mean'
   swap.checked=read&&single('swap')==='1'
   solve()
+  csv.disabled=copy.disabled=false
+ }
+ // A settings link can change before the browser delivers its hashchange event.
+ function sync(){
+  if(location.href!==applied&&(!location.hash||/^#formation(?:\?|$)/.test(location.hash)))restore(true)
  }
  clock.oninput=read;lead.onchange=plot;ref.onchange=swap.onchange=solve
- get('lfReset').onclick=()=>{for(const n of names)delete sites[n];data=engine.compute();WB.error('');restore(false)}
- get('lfCopy').onclick=()=>clip(sharePath(url()),get('lfMsg'))
- get('lfCsv').onclick=()=>{
+ get('lfReset').onclick=()=>restore(false)
+ move.addEventListener('click',sync)
+ copy.onclick=()=>{sync();clip(sharePath(url()),get('lfMsg'))}
+ csv.onclick=()=>{
+  sync()
   const header=['t_ms','reference','offset_mV','RA_LA_exchanged',...names.map(n=>n+'_mV'),...leads.map(n=>n+'_mV'),...leads.map(n=>'baseline_'+n+'_mV'),...names.map(n=>n+'_physical_node'),'source']
   const positions=position()
-  const records=samples.map(({shifted,values,z},t)=>[t,ref.value,z,+swap.checked,...shifted,...values,...leads.map(n=>data[n][t]),...names.map(n=>positions[n]),'KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0, doi:10.5281/zenodo.7253863 · MULE-M web 1.4.1'])
+  const records=samples.map(({shifted,values,z},t)=>[t,ref.value,z,+swap.checked,...shifted,...values,...leads.map(n=>data[n][t]),...names.map(n=>positions[n]),'KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0, doi:10.5281/zenodo.7253863 · MULE-M web 1.4.2'])
   download('MULE-M-05-08-leads.csv',linesCSV([header,...records]),'text/csv')
  }
  restore(true)
+ addEventListener('hashchange',sync)
+ addEventListener('pageshow',e=>{if(e.persisted)sync()})
 })().catch(()=>WB.error('The KCL 01 torso could not be loaded. Reload this page. If you are working offline, keep the website files together.'))

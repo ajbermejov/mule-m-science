@@ -32,7 +32,7 @@ The preliminary check evaluates a measurement or modeling assumption. The propos
 
 Experiment
 
-compare.html?case=apd&mode=free
+https://mule-m.org/compare.html?case=apd&mode=free
 
 Protocol
 

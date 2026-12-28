@@ -146,8 +146,8 @@ main.agenda article>h2,main.agenda .item p,main.agenda .question{max-width:72ch}
 
 @media print {
  main.agenda #protocol {break-before:page;break-inside:avoid}
- main.agenda #brugada>.item {margin-top:4pt;padding-top:4pt}
- main.agenda #brugada>.item p {margin-block:3pt}
+ main.agenda .brugada-study>.item {margin-top:4pt;padding-top:4pt}
+ main.agenda .brugada-study>.item p {margin-block:3pt}
  main.agenda #alignment:not([open]) {margin:4pt 0}
  main.agenda #alignment:not([open]) summary {padding:2pt 0;line-height:1.2}
  main.agenda #alignment:not([open]) summary::after {display:none}

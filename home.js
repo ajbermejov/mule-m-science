@@ -425,7 +425,11 @@ by('play').onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBeat()});
 by('track').oninput=e=>seek(e.target.value);
 by('timeBox').onchange=e=>seek(e.target.value);
-by('timeBox').onkeydown=e=>{if(e.key==='Enter'){seek(e.target.value);e.target.blur()}};
+by('timeBox').onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing){
+  e.preventDefault();seek(e.target.value);announce()
+ }
+};
 by('timeBox').onfocus=stopBeat;
 by('back').onclick=()=>{seek(t-1);announce()};by('forward').onclick=()=>{seek(t+1);announce()};
 by('fixed').onchange=draw;

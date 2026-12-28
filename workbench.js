@@ -45,7 +45,7 @@ function plot(id,onPoint){
   const bottom=Math.floor(lo/step)*step,top=Math.ceil(hi/step)*step||((lo===hi)?step:0)
   const textNum=v=>String(Number(v.toPrecision(5))).replace('-','−')
   const digits=Math.max(textNum(top-step).length,textNum(bottom).length,textNum(top).length,textNum(bottom+step).length)
-  const x0=Math.max(42,Math.round((digits*.62+.9)*font)),x1=w-13,y0=font+13,y1=h-2*font-4
+  const x0=Math.max(42,Math.round((digits*.62+.9)*font)),x1=w-13,y0=font+13+(c.cursors?font+4:0),y1=h-2*font-4
   const X=t=>x0+t*(x1-x0)/duration,Y=v=>y0+(top-v)/(top-bottom)*(y1-y0)
   box={x0,x1,w,duration}
   const label=(x,y,text,anchor='middle',fill='#334e69')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}">${safe(text)}</text>`
@@ -65,7 +65,21 @@ function plot(id,onPoint){
    svg+=grid(X(t),y0,X(t),y1,i%5?'#e7edf3':'#cedbe7',i%5?.7:1)
    if(!(i%5))svg+=label(X(t),y1+font*1.52,Math.round(t+(c.offset||0)),!i?'start':i===ticks*5?'end':'middle')
   }
-  svg+=label(x0,y0-10,unit,'start')+label(x1,y0-10,'Time (ms)','end')
+  const axisY=c.cursors?font+3:y0-10
+  svg+=label(x0,axisY,unit,'start')+label(x1,axisY,'Time (ms)','end')
+  if(c.cursors){
+   const [a,b]=c.cursors.map(X),ink='#075c56',y=y0-3
+   const middle=(a+b)/2,arrow=a<b?'→':'←'
+   svg+='<g class="measurementCursors">'+grid(a,y0,a,y1,ink,1.3)
+   if(a!==b)svg+=grid(b,y0,b,y1,ink,1.3)
+   if(Math.abs(b-a)<font*3){
+    const text=a===b?'A = B':a<b?'A → B':'B ← A'
+    svg+=label(clamp(middle,x0+font*1.6,x1-font*1.6),y,text,'middle',ink)
+   }else{
+    svg+=label(a,y,'A','middle',ink)+label(middle,y,arrow,'middle',ink)+label(b,y,'B','middle',ink)
+   }
+   svg+='</g>'
+  }
   if(pulses)pulses.forEach((v,i)=>{
    svg+=grid(X(v),y0,X(v),y1,'#b34a10',1.3)
    svg+=label(X(v)+3,y0+font+3,i?'S₂':'S₁','start','#9f3900')

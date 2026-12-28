@@ -77,6 +77,14 @@ function restore(initial){
  view.value=initial?allowed('view',['delta','both'],'delta'):'delta'
  update()
 }
+const readings=document.querySelector('.grRead')
+readings?.addEventListener('keydown',e=>{
+ if(e.target!==readings||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+ if(readings.scrollWidth<=readings.clientWidth)return
+ e.preventDefault()
+ readings.scrollLeft+=e.key==='ArrowRight'?40:-40
+})
 pole.onchange=marker.onchange=view.onchange=update
 slider.oninput=()=>select(+slider.value)
 get('grReset').onclick=()=>restore(false)
@@ -84,12 +92,15 @@ get('grNext').onclick=()=>select(+slider.value+1)
 get('grPrev').onclick=()=>select(+slider.value-1)
 get('grLink').onclick=()=>clip(sharePath(url()),get('grMsg'))
 get('grCSV').onclick=()=>{
- const rows=[['pace','beat','B_Gx_mV_ms','I_Gx_mV_ms','dG_mV_ms','B_contrast_threshold_ms','I_contrast_threshold_ms','ddAPD_ms','B_contrast_slope_ms','I_contrast_slope_ms','ddSlope_ms','displayed_marker','selected','source']]
+ const rows=[['pace','beat','B_Gx_mV_ms','I_Gx_mV_ms','dG_mV_ms','B_contrast_threshold_ms','I_contrast_threshold_ms','ddAPD_ms','B_contrast_slope_ms','I_contrast_slope_ms','ddSlope_ms','displayed_marker','selected','source',
+  'B_mean_APD90_threshold_minusX_ms','B_mean_APD90_threshold_plusX_ms','I_mean_APD90_threshold_minusX_ms','I_mean_APD90_threshold_plusX_ms',
+  'B_mean_APD90_slope_minusX_ms','B_mean_APD90_slope_plusX_ms','I_mean_APD90_slope_minusX_ms','I_mean_APD90_slope_plusX_ms']]
  for(const side of ['minus','plus']){
   const slope=pairs(side,'slope')
   pairs(side,'threshold').forEach((p,i)=>{
    const q=slope[i]
-   rows.push([places[side],i+1,p.B[3],p.I[3],p.d[3],p.B[2],p.I[2],p.d[2],q.B[2],q.I[2],q.d[2],marker.value,+(pole.value===side&&i+1===+slider.value),'MULE-M 1.9.1 ord-beats.csv · contrast −X minus +X · change I minus B'])
+   rows.push([places[side],i+1,p.B[3],p.I[3],p.d[3],p.B[2],p.I[2],p.d[2],q.B[2],q.I[2],q.d[2],marker.value,+(pole.value===side&&i+1===+slider.value),'MULE-M 1.9.1 ord-beats.csv · contrast −X minus +X · change I minus B',
+    p.B[0],p.B[1],p.I[0],p.I[1],q.B[0],q.B[1],q.I[0],q.I[1]])
   })
  }
  download('MULE-M-ORd-88-pairs.csv',linesCSV(rows),'text/csv')

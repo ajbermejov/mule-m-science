@@ -1,8 +1,8 @@
 'use strict'
 ;(()=>{
 const catalog=[
- ['Module 02   Tissue propagation','tissue.html','Module 02 Conduction velocity diffusion fiber anisotropy tissue sheet Mitchell Schaeffer barrier activation'],
- ['Module 05   Equations for the 12 ECG leads','formation.html','Module 05 Formation twelve electrode potentials ECG lead equations reference arm exchange Wilson matrix RA LA RL WCT module 08'],
+ ['Module 02   Tissue propagation','tissue.html','Module 02 Propagation in cardiac tissue Conduction velocity diffusion fiber anisotropy tissue sheet Mitchell Schaeffer barrier activation'],
+ ['Module 05   Equations for the 12 ECG leads','formation.html','Module 05 Formation of the 12 leads twelve electrode potentials ECG lead equations reference arm exchange Wilson matrix RA LA RL WCT module 08'],
  ['Module 12   Lead selection and model ranking','selection.html','Module 12 PTB-XL fifteen pairs of limb leads metrics Pearson MAE RMSE sensitivity KCL Gerach'],
  ['Ventricular gradient and APD90','gradient.html','O’Hara Rudy ORd 44 beats Problem 47 integral bipolar Gx activation marker'],
  ['Recovery maps and ECG nonuniqueness','inverse.html','Inverse problem recovery I11-A sensitivity RMS bounds lead tolerance'],
@@ -10,7 +10,7 @@ const catalog=[
  ['ST displacement in twelve leads','st.html','Synthetic transient ischemia injury vector ST segment elevation depression 12 lead recovery J reference CSV'],
 
  ['Module 08   Electrode placement and the 12-lead ECG','electrodes.html','Module 08 8 move electrodes 3569 electrode placement Reposition keyboard preview skin node cardiac heart thorax KCL LL node 4466 Wilson 12 leads local experiment simulation calculation'],
- ['ECG leads and electrode potentials','index.html#thorax','Module 08 Heart and thorax 8 twelve leads 12 derivations lead II at 202 203 ms Left lateral chest precordial Figure 1 KCL 01 Einthoven voltage 08 torso thorax electrodes Wilson terminal QRS I II III aVR aVL aVF V1 V2 V3 V4 V5 V6 ECG EKG'],
+ ['Heart and thorax','index.html#thorax','Module 08 ECG leads and electrode potentials 8 twelve leads 12 derivations lead II at 202 203 ms Left lateral chest precordial Figure 1 KCL 01 Einthoven voltage 08 torso thorax electrodes Wilson terminal QRS I II III aVR aVL aVF V1 V2 V3 V4 V5 V6 ECG EKG'],
  ['Lead II at 202 and 203 ms','education.html#orientation','Module 08 Lead II at 202 ms Left lateral lead III exercise KCL 01'],
  ['Classroom activities and worksheets','education.html#activities','Exercise activity student teacher worksheet answer solutions Teachers students worksheet handout printed activities practice answer keys instructor guides education'],
  ['Research objectives','research-objectives.html','Open clinical research questions collaboration studies methods'],
@@ -58,7 +58,7 @@ const catalog=[
  ['Privacy and clinical limits','licenses.html#disclosures','Disclosures privacy clinical limits Disclosure privacy disclaimer health data clinical use limitations'],
  ['About MULE-M','about.html','Author Alejandro Bermejo Valdes name project scope licenses'],
  ['Discussion topics','discussions/index.html','Forum GitHub directory bookmarks Q&A Science Ideas Modules Collaborations Announcements'],
- ['Release history','updates.html','Versions updates changelog GitHub changes new features sessions JSON 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.0.0 1.2.0 1.2.1 1.4.1 1.4.0 1.3.1 1.3.0 1.1.0 scientific website history release laboratory'],
+ ['Release history','updates.html','Versions updates changelog GitHub changes new features sessions JSON 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.0.0 1.2.0 1.2.1 1.4.2 1.4.1 1.4.0 1.3.1 1.3.0 1.1.0 scientific website history release laboratory'],
 ["Module 01   Action potential in an isolated cardiac cell", "cell.html", "Module 01 Cardiac cell Beeler Reuter Mitchell Schaeffer second pulse CSV stimulus APD90 simulation"],
 ["Module 01   Cell profiles and 12-lead ECG", "cell.html#profiles", "Module 01 Cardiac cell T wave ventricular profiles O Hara Rudy cursor JSON CSV projection calculation"],
 ["Chapter 20   Cellular action potentials and the T wave", "education.html#cell-profiles", "cardiac cell from a to the Cell profiles 12 lead ECG manual chapter 20 textbook T wave teaching"], ["Module 02   Tissue propagation (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#tejido", "Module 02 Tissue propagation"], ["Module 03   Bidomain (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#bidominio", "Module 03 Bidomain"], ["Module 04   Torso potentials (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#torso", "Module 04 Torso potentials"], ["Module 05   Twelve leads (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#ecg", "Module 05 Twelve leads"], ["Module 06   Integrated ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#integracion", "Module 06 Integrated ECG"], ["Module 07   3D heart (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#corazon", "Module 07 3D heart"], ["Module 09   Multiscale integration (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#multiescala", "Module 09 Multiscale integration"], ["Module 10   3D bidomain", "index.html#model10", "Module 10 3D bidomain"], ["Module 11   Measured ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#validacion", "Module 11 Measured ECG"], ["Module 12   Optimization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion", "Module 12 Optimization"], ["Module 13   Personalization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#personalizacion", "Module 13 Personalization"], ["Module 14   Imaging anatomy (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#imagenes", "Module 14 Imaging anatomy"], ["Module 15   Individual assessment (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#validacion3d", "Module 15 Individual assessment"], ["Module 16   3D fitting (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion3d", "Module 16 3D fitting"], ["Module 17   Paired ECGs (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#clinica", "Module 17 Paired ECGs"], ["Module 18   Simulated centers (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#multicentrica", "Module 18 Simulated centers"], ["Module 19   Simulated registry (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#prospectiva", "Module 19 Simulated registry"], ["Module 20   Simulated countries (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#internacional", "Module 20 Simulated countries"], ["Move an electrode in the full laboratory", "https://ajbermejov.github.io/MULE-M/laboratorio.html#torax", "move an electrode change position lead thorax adjust"], ["Rotate the torso and measure a lead", "index.html#thorax", "rotation heart view simulation zoom play cursor presentation"]
@@ -70,6 +70,7 @@ const fold=s=>s.toLowerCase().replace(/\bmodules\b/g,'module').normalize('NFD').
  .replace(/\b([1-9]\d{0,2})[,. \u00a0\u2009\u202f](\d{3})(?=[\s\u2010\u2011-]*hz\b|\s*$)/g,'$1$2')
  .replace(/(\d)hz\b/g,'$1 hz')
  .replace(/[^a-z0-9]+/g,' ').trim()
+ .replace(/\bmodule ?([1-9])\b/g,'module 0$1')
 function update(){
  const term=fold(input.value),tokens=term.split(' ').filter(Boolean)
  let found=catalog.filter(([label,url,tags])=>{
@@ -83,10 +84,18 @@ function update(){
  const directory=catalog.find(item=>item[1]==='laboratory.html')
  const matching=catalog.filter(item=>item!==directory&&isMatch(item))
  found=matching
- if(number===9)found.sort((a,b)=>Number(b[1]==='education.html#beat')-Number(a[1]==='education.html#beat'))
+ const first={8:'index.html#thorax',9:'education.html#beat',10:'index.html#model10'}[number]
+ const priority=([label,url,tags])=>url===first?0:tags.startsWith('Module '+String(number).padStart(2,'0')+' ')?1:2
+ found.sort((a,b)=>priority(a)-priority(b))
  found.push(directory)
  }else if(term)found.sort((a,b)=>Number(fold(b[0]).includes(term))-Number(fold(a[0]).includes(term)))
  else found=found.slice(0,6)
+ const seen=new Set()
+ found=found.filter(([,url])=>{
+  if(seen.has(url))return false
+  seen.add(url)
+  return true
+ })
  list.replaceChildren()
  for(const [label,url] of found){
  let a=document.createElement('a'),li=document.createElement('li')

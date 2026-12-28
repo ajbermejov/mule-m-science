@@ -5,7 +5,7 @@
  const graph=WB.plot('tsGraph',t=>{if(E.current){stop();seek(Math.round(t))}})
  const canvas=$('Map'),ctx=canvas.getContext('2d'),image=ctx.createImageData(nx,ny)
  const controls=['Mode','Axis','Ratio','D']
- const stops=[[36,57,139],[19,124,182],[25,165,143],[205,186,86],[236,130,45],[166,52,43]]
+ const stops=[[17,23,71],[25,74,114],[6,125,133],[67,159,136],[140,189,121],[245,215,91]]
  const palette=Array.from({length:256},(_,j)=>{
    const x=j*5/255,i=Math.min(4,Math.floor(x))
    return stops[i].map((c,k)=>Math.round(c+(x-i)*(stops[i+1][k]-c)))
@@ -60,16 +60,17 @@
    $('Unit').textContent=activation?'Activation time (ms)':'Normalized voltage v'
    const ticks=activation?[0,50,100,150,200]:[0,.25,.5,.75,1]
    $('Key').querySelector('.tsTicks').innerHTML=ticks.map(n=>'<span>'+n+'</span>').join('')
-   $('KeyText').innerHTML=(activation?'<span class="tsShades"></span>No activation by the cursor time':'Blue indicates rest. Warmer colors indicate higher v.')+
-     (state.mode==='barrier'?'<span class="tsShades tsBlock"></span>Insulating barrier':'')
+   $('KeyText').innerHTML=(activation?'<span class="tsShades"></span>No activation by the cursor time':'Dark blue indicates rest. Lighter colors indicate higher voltage.')+
+     (state.mode==='barrier'?'<span class="tsShades tsBlock"></span>Hatched insulating barrier':'')
  }
  function paintField(r){
    let active=0,eligible=0
    const t=state.t,activation=state.view==='activation'
-   const blocked=[33,41,54],waiting=[230,237,242]
+   const blocked=[33,41,54],hatch=[180,193,206],waiting=[246,248,250]
    for(let i=0;i<size;i++){
-     let color=blocked
-     if(!r.blocked[i]){
+     let color
+     if(r.blocked[i])color=(i%nx+Math.floor(i/nx))%4<2?blocked:hatch
+     else{
        eligible++
        const fired=r.arrival[i]<=t
        if(fired)active++

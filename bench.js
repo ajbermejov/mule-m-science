@@ -2,6 +2,7 @@
 const defaults=location.pathname.endsWith('experiment.html')?'weight':location.pathname.endsWith('compare.html')?'position':'lead'
 const m=measurements,labUrl='https://ajbermejov.github.io/MULE-M/'
 let activity,mode,shown,settings,lesson,guess=''
+const drafts=new Map()
 const opts=(id,label,pairs)=>'<label>'+label+'<select id="'+id+'">'+pairs.map(([v,t])=>'<option value="'+v+'">'+safe(t)+'</option>').join('')+'</select></label>'
 const listChoice=(id,label,vs)=>opts(id,label,vs.map(v=>[v,v]))
 const slider=(id,label,a,b,d=1)=>'<div class="slide"><label for="'+id+'">'+label+'</label> <output for="'+id+'" id="'+id+'Text"></output><input type="range" id="'+id+'" min="'+a+'" max="'+b+'" step="'+d+'"></div>'
@@ -31,7 +32,7 @@ function setup(key,style,read=false){
  const [name,fig,mod,mins,req,goal,question,task,answer,err,next,review,ref,lab]=lesson
  document.title=get('subject').textContent=name;document.title+=' | MULE-M'
  get('mod').innerHTML='<b>'+safe(fig)+'</b><span>'+safe(mod==='08 to 10'?'Modules 08 to 10':/^[0-9]/.test(mod)?'Module '+mod:mod)+'</span><span>'+mins+' min</span>';get('problem').textContent=question
- get('task').textContent=task;get('reason').value='';get('exercise').value=key
+ get('task').textContent=task;get('reason').value=drafts.get(key)||'';get('exercise').value=key
  get('forecast').hidden=mode==='free'
  for(const n of ['free','guided'])get(n).setAttribute('aria-pressed',mode===n)
  get('openlab').href=labUrl+lab
@@ -218,12 +219,13 @@ function initBench(){
  let key=allowed('case',Object.keys(curriculum),defaults)
  setup(key,allowed('mode',['guided','free'],single('w')!==null||single('omit')!==null?'free':'guided'),true)
 }
-window.addEventListener('pagehide',()=>{get('reason').value=''})
+get('reason').oninput=e=>drafts.set(activity,e.target.value)
+window.addEventListener('pagehide',()=>{drafts.clear();get('reason').value=''})
  get('exercise').onchange=e=>setup(e.target.value,mode)
 get('guided').onclick=()=>setup(activity,'guided')
 get('free').onclick=()=>{mode='free';shown=true;get('free').setAttribute('aria-pressed','true');get('guided').setAttribute('aria-pressed','false');get('forecast').hidden=true;render()}
 get('reveal').onclick=()=>{shown=!shown;render();if(shown)get('resultText').scrollIntoView({block:'nearest'})}
-get('reset').onclick=()=>setup(activity,mode)
+get('reset').onclick=()=>{drafts.delete(activity);setup(activity,mode)}
 get('present').onclick=()=>{get('present').setAttribute('aria-pressed',document.body.classList.toggle('present'));if(mode==='free'&&!document.body.classList.contains('present'))shown=true;render()}
 window.addEventListener('hashchange',()=>{
  if(!location.hash.includes('?'))return
