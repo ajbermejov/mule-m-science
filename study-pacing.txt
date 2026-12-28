@@ -16,15 +16,15 @@ The study requires paired recordings. A narrow paced QRS alone cannot establish 
 
 Reproducible preliminary check
 
-Mesh refinement provides a test of the sensitivity of the pacing results to discretization.
+For each mesh, determine whether the intervention increases or decreases the APD90 contrast and the bipolar integral.
 
 Simulation. In ord-checks.csv, calculate the hemispheric contrast as −X minus +X, then subtract B from I. Use beat 1, pacing at −X, runs u and v, and a time step of 0.00625 ms.
 
-The threshold contrast changes by +0.012 and −0.009 ms. The change in Gx is positive on both meshes. Check displayed times within 0.001 ms. Two meshes do not establish convergence.
+With the threshold marker, the hemispheric contrast changes by +0.012 ms in run u and −0.009 ms in run v. The change in Gₓ is positive on both meshes. Check the displayed times to within 0.001 ms. Two meshes do not establish convergence.
 
 Independent contribution
 
-Repeat the mesh comparison at a second pacing site. A sign reversal in Gx would challenge its apparent stability. This test precedes any comparison of capture mechanisms.
+Repeat the comparison at a second pacing site. On each mesh, calculate ΔGₓ as the intervention value of Gₓ minus its baseline value. A reversal in the sign of ΔGₓ across meshes would challenge the robustness of this result. Perform this check before comparing capture mechanisms.
 
 Scope
 

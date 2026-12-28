@@ -221,7 +221,7 @@ function refresh(save=true){
     $('stWarning').hidden=true;
     remember(url());
   }
-  $('interpret').textContent=$('align').checked?'Alignment subtracts each phase’s pre-QRS baseline from its trace. The curves no longer show the diastolic contribution.':'Varying the diastolic fraction shifts the ST level and the pre-QRS baseline equally. Their difference remains constant.';
+  $('interpret').textContent=$('align').checked?'For display, each trace is referenced to its own pre-QRS baseline. This removes the diastolic offset from the plot and leaves ΔST unchanged.':'Within each phase, changing the diastolic fraction shifts the median voltages in the ST and pre-QRS windows by the same amount. Their difference remains constant.';
   dial();draw();
 }
 function csv(){

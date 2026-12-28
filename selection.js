@@ -84,7 +84,7 @@ function setup(){
   field.oninput=()=>{
    if(!field.valueAsNumber&&sum(state.weights)===state.weights[i]){
     field.value=state.weights[i]
-    by('Limit').textContent='Keep at least one lead above zero.'
+    by('Limit').textContent='At least one lead must have a positive weight.'
     return
    }
    state.weights[i]=field.valueAsNumber

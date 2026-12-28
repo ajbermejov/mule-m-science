@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.4.1
+
+Website 1.4.1 clarifies ECG measurement protocols, the interpretation of ST recovery, and comparisons of model errors and ventricular recovery. The teaching exercises and downloadable worksheets use the same measurement conventions. The numerical models and reference data are unchanged.
+
 ## 1.4.0
 
 The browser now simulates tissue propagation, displays the lead transformation matrix, compares limb-lead pairs and individual lead weights, computes paired ventricular gradient contrasts, and tests the electrical compatibility of selected recovery maps. Module 08 passes electrode sites to the lead calculation. The examples include CSV data and reproducible settings links.

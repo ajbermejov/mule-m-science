@@ -63,7 +63,7 @@ function select(n){
   '<tr><th scope="row">'+m+'</th>'+['B','I','d'].map(key=>'<td>'+signed(p[key][k],5)+'</td>').join('')+'</tr>').join('')
  get('grSummary').textContent=v[2]*v[3]<0?'Opposite changes':'Changes in the same direction'
  get('grInterpret').textContent='At beat '+beat+', the APD90 contrast '+(v[2]<0?'decreases':'increases')+' by '+num(Math.abs(v[2]),5)+' ms. Gₓ increases by '+num(v[3],5)+' mV·ms.'
- get('grCaveat').textContent=beat===1&&pole.value==='minus'?'This first beat is sensitive to spatial resolution. The change in APD90 contrast reverses sign on a finer mesh.':'Across both pacing sites, the changes have opposite signs in 87 of 88 pairs. Compare the first beat paced from −X.'
+ get('grCaveat').textContent=beat===1&&pole.value==='minus'?'This first beat is sensitive to spatial resolution. The change in APD90 contrast reverses sign on a finer mesh.':'The changes in APD90 contrast and Gₓ have opposite signs in 87 of 88 pairs across the two pacing sites. The exception is the first beat paced from −X.'
  get('grKey').innerHTML=view.value==='both'?WB.line('Baseline B')+WB.line('Intervention I',1,true):WB.line('Intervention minus baseline')
  get('grFull').href='https://ajbermejov.github.io/MULE-M/ord.html?'+new URLSearchParams({pairPole:pole.value,pairBeat:beat,pairMarker:marker.value})+'#pairs'
  get('grMsg').textContent=''

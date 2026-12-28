@@ -10,7 +10,7 @@ Compare the time to detection of acute ischemia on serial ECGs and on a single t
 
 The first analysis would examine sensitivity to the ST reference, alignment, lead placement, and baseline drift during controlled occlusions. A second analysis would compare a single ECG with serial recordings in consecutive patients assessed for suspected acute coronary syndromes.
 
-Measure detection time and sensitivity at a prespecified false-positive rate. Use independent clinical adjudication for ischemia and a prespecified angiographic definition for occlusion. Report potential verification bias when only selected patients undergo angiography.
+The study would measure time to detection and sensitivity at a prespecified false-positive rate. Independent clinical adjudication would establish ischemia status. A prespecified angiographic definition would determine occlusion status. If only selected patients undergo angiography, the analysis would report the potential for verification bias.
 
 The laboratory provides a measurement framework and aggregate STAFF III results. A separate clinical cohort is required to assess performance in emergency care.
 

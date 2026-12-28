@@ -8,7 +8,7 @@ Research objective
 
 Determine whether similar QT intervals can accompany different effects on ionic currents.
 
-The comparison would use matched cellular models at the same pacing rate and document how the tissue model generates each ECG. Independent recordings with characterized drug exposure would provide a test of the selected features.
+The comparison would use matched cellular models at the same pacing rate and document how the tissue model generates each ECG. The study would evaluate the selected features in independent recordings with documented drug exposure.
 
 Compare QT duration alone with QT duration supplemented by measures of T-wave morphology and early repolarization. Report discrimination and uncertainty in new data.
 
@@ -16,15 +16,15 @@ The existing cellular examples motivate the comparison. Predicting clinical arrh
 
 Reproducible preliminary check
 
-The comparison tests whether the region with the shorter mean duration determines the sign of Gx.
+The simulation tests whether the sign of the regional APD90 contrast predicts the sign of the bipolar integral Gₓ. Here the contrast is the mean APD90 in the +X hemisphere minus the mean in the −X hemisphere.
 
 Simulation. In svg-reference.csv, select the sphere (ball) without a shell, pacing at −X, λ = 0 and 1, dx = 1 mm, and dt = 0.1 ms. Calculate the contrast as +X minus −X.
 
-The APD90 contrast changes sign. Gx remains negative (−14.786 and −5.337 mV·ms, within 0.001 mV·ms). Changes in waveform shape are not isolated.
+The APD90 contrast changes sign. Gₓ remains negative (−14.786 and −5.337 mV·ms, within 0.001 mV·ms). Changes in waveform shape are not isolated.
 
 Independent contribution
 
-Repeat the calculation with a smaller time step. A reversal of Gx would warrant further numerical checks before drawing a physiological inference.
+Repeat the calculation with a smaller time step. A reversal of Gₓ would warrant further numerical checks before drawing a physiological inference.
 
 Scope
 

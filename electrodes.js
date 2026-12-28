@@ -138,7 +138,7 @@
   const lines=[{v:now[l],dt:1}]
   const same=now[l].every((v,i)=>Math.abs(v-ref[l][i])<1e-12)
   if(!same)lines.push({v:ref[l],dt:1,color:1,dash:'6 5',width:2})
-  get('legend08').innerHTML=same?WB.line('Current and standard coincide'):WB.line('Current placement')+WB.line('Standard',1,true)
+  get('legend08').innerHTML=same?WB.line('Current and standard waveforms overlap'):WB.line('Current placement')+WB.line('Standard',1,true)
   graph.paint({series:lines,unit:'mV',duration:700,pos:at(),title:'Lead '+l+' · current and standard electrode placement'})
   metric()
  }
@@ -201,7 +201,7 @@
   if(!drag||drag.id!==e.pointerId)return
   const moved=drag.moved;drag=null
   if(moved){paint();return}
-  if(layer.value==='inside'){WB.error('Choose a skin view to place an electrode.');return}
+  if(layer.value==='inside'){WB.error('Select Skin or Skin + heart to place an electrode by clicking the torso.');return}
   const r=canvas.getBoundingClientRect()
   move(E.pick(frame,(e.clientX-r.left)*frame.width/r.width,(e.clientY-r.top)*frame.height/r.height))
  }

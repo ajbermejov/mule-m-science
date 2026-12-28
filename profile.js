@@ -174,7 +174,7 @@
   p('Matrix').hidden=!s.grid
   p('GridToggle').setAttribute('aria-pressed',String(s.grid))
   p('DetailToggle').setAttribute('aria-pressed',String(!s.grid))
-  p('Intro').textContent=s.grid?'The twelve leads share one voltage scale and a common time cursor.':'The cursors move together. Cell time begins at the stimulus.'
+  p('Intro').textContent=s.grid?'All 12 leads share a voltage scale and a time cursor. Each lead displays the voltage of the active profile at the cursor.':'Cell time starts at stimulus onset. The linked cursors align cellular activation with the earliest ventricular activation.'
   p('GridZoom').checked=p('Zoom').checked=s.zoom
   p('Clock').min=start();p('Clock').max=end()
   points.forEach(i=>{p('Show'+i).checked=s.visible[i];p('Show'+i).disabled=s.visible[i]&&visible().length===1})
@@ -218,7 +218,7 @@
    paint();commit()
    p('Msg').textContent=loaded.notice
   }catch{
-   p('Msg').textContent='Session not loaded. Choose an unmodified profile JSON from MULE-M 1.8.2, 1.9.0, or 1.9.1, up to 6 MB.'
+   p('Msg').textContent='The session could not be loaded. Select an unmodified JSON profile session from MULE-M 1.8.2, 1.9.0, or 1.9.1. The file size limit is 6 MB.'
   }finally{p('Import').disabled=false}
  }
  function setup(){

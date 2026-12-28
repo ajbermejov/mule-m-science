@@ -35,7 +35,7 @@ function compute(){
   if(base.checked&&reference?.model!==model.value)reference=E.simulate(model.value,E.defaults(model.value))
  }catch{
   trace=null
-  WB.error('This combination could not be integrated. Change a parameter or reset the cell.')
+  WB.error('The solver could not compute a voltage trace with these settings. Adjust a parameter or select Reset cell.')
  }
  for(const id of ['saveAP','saveAPFig','linkAP','apClock'])get(id).disabled=!trace
  if(!trace){
@@ -48,7 +48,7 @@ function compute(){
  get('cellLegend').innerHTML=WB.line(name())+(base.checked?WB.line('Default · S₁ only',1,true):'')
  ap.paint({series,unit:unit()||'Normalized v',duration:trace.duration,pos:+clock.value,title:name()+' · action potential',pulses:p.second?[E.start,E.start+p.interval]:[E.start]})
  const m=trace.metrics
- get('apCaption').textContent=(!m.captured?'No capture at S₁.':m.apd===null?'S₁ captured. Repolarization is incomplete in the measurement window.':'S₁ captured.')+(p.second?' S₂ at '+(E.start+p.interval)+' ms.':'')+(base.checked&&m.apd!==null?' APD90 change from default '+signed(m.apd-reference.metrics.apd,1)+' ms.':'')
+ get('apCaption').textContent=(!m.captured?'No capture at S₁.':m.apd===null?'S₁ captured. The trace did not reach 90% repolarization within the measurement window.':'S₁ captured.')+(p.second?' S₂ at '+(E.start+p.interval)+' ms.':'')+(base.checked&&m.apd!==null?' APD90 change from default '+signed(m.apd-reference.metrics.apd,1)+' ms.':'')
  read()
 }
 function setup(restore){
@@ -118,7 +118,7 @@ async function show(restore){
  }catch(e){
   loading=null
   get('profileWait').hidden=true
-  WB.error('The ventricular signals could not be loaded. Check that the local files are together and reload this page.')
+  WB.error('The ventricular signals could not be loaded. Reload this page. If you are working offline, keep the website files together.')
   console.error(e)
  }
 }

@@ -143,3 +143,20 @@ main.agenda article>h2,main.agenda .item p,main.agenda .question{max-width:72ch}
   main.agenda #alignment .aj-boundary p+p {margin-top:2pt}
   main.agenda #alignment p {line-height:1.32}
 }
+
+@media print {
+ main.agenda #protocol {break-before:page;break-inside:avoid}
+ main.agenda #brugada>.item {margin-top:4pt;padding-top:4pt}
+ main.agenda #brugada>.item p {margin-block:3pt}
+ main.agenda #alignment:not([open]) {margin:4pt 0}
+ main.agenda #alignment:not([open]) summary {padding:2pt 0;line-height:1.2}
+ main.agenda #alignment:not([open]) summary::after {display:none}
+ .p-education main .intro {padding-block:0 4pt}
+ .p-education main .intro h1, .p-education main .intro p.lead {margin-block:5pt}
+ .p-education main #orientation {padding-top:6pt;margin-top:3pt}
+ .p-education main #orientation :is(h2,p,ol,details) {margin-block:5pt}
+ .p-education main #orientation li {margin-block:3pt}
+ .p-education main #orientation summary {padding-block:4pt}
+ main.agenda #ischemia>.item {margin-top:3pt;padding-top:3pt}
+ main.agenda #ischemia>.item p {margin-block:2pt}
+}

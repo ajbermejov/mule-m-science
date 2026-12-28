@@ -78,7 +78,7 @@ globalThis.ProfileGrid=(()=>{
  }
  function printGrid(data){
   const box=shape(data,168,105)
-  get('profPrintScale').textContent=`Time ${data.lo}–${data.hi} ms · Common scale ±${data.limit} µV · Shading from A to B`
+  get('profPrintScale').textContent=`Time ${data.lo}–${data.hi} ms · Common scale ±${data.limit} µV · Shading between cursors A and B`
   get('profPrintGrid').innerHTML=order.map(lead=>{
    const r=row(data,box,lead)
    return `<svg viewBox="0 0 ${box.w} ${box.h}" role="img" aria-label="Lead ${lead}" font-family="Arial,sans-serif">${r.body}${r.marker()}</svg>`

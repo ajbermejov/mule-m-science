@@ -16,11 +16,11 @@ The study requires collaboration between electrophysiology and heart failure tea
 
 Reproducible preliminary check
 
-The preliminary comparison uses QRS voltage at the same time in two simulation protocols.
+The preliminary comparison uses the QRS voltage in lead II at 202 ms on each simulation’s own time scale. The two samples may represent different phases of ventricular activation.
 
 Simulation. Compare kcl01-08.csv and kcl01-3mm.csv at 202 ms. Grid spacing for module 10 is 3 mm.
 
-Lead II measures −0.440 and +0.266 mV, respectively, within 0.001 mV. These protocols differ in more than one respect.
+Lead II measures −0.440 and +0.266 mV, respectively, within 0.001 mV. The voltage difference alone cannot establish a change in conduction.
 
 Independent contribution
 

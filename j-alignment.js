@@ -182,7 +182,7 @@ function update(save=true){
       causes.push('At least five informative leads must agree. Restore more leads in B.');
     }
     if(!causes.length)causes.push('The signals do not meet the alignment criteria.');
-    write('feedback','Measurement withheld. '+causes.join(' ')+' The graph shows the original timing.');
+    write('feedback','Indeterminate. Measurement withheld. '+causes.join(' ')+' The graph shows the original timing.');
     panel.dataset.state='check';
   }else{
     const value=Alineacion.media(q.b,95+jb+applied)-Alineacion.media(q.a,95+ja);
@@ -191,7 +191,7 @@ function update(save=true){
     panel.dataset.state=activa&&inBand(value-delta)?'ok':'check';
     const note=!activa?'The estimated shift has not been applied.':da===db?
       'Both windows use the same timing adjustment.':'The windows sample different parts of the waveform.';
-    write('feedback',(activa?'Aligned. ':'Unaligned. ')+'Measured ΔY is '+signed(value)+'. Error relative to the imposed change is '+signed(value-delta)+'. '+note);
+    write('feedback',(activa?'Aligned. '+direction+'. ':'Unaligned. ')+'Measured ΔY is '+signed(value)+'. Measured ΔY minus imposed ΔY is '+signed(value-delta)+'. '+note);
   }
   write('input-preview',control('delta-out').textContent);
   write('preview',control('measured').textContent);
@@ -219,8 +219,8 @@ for(const [id,delta] of [['plus',5],['minus',-5]]){
 // The session stores only the inputs. All measurements are recalculated locally.
 const qualityModes={all:'todas',mixed:'dos',flat:'cuatro'};
 const settingsKeys=['shift','delta','a','b','quality','align'];
-const sessionInfo={format:'MULE-M/J-point/1',website:'1.4.0',laboratory:'1.9.0',sample_rate_Hz:1000};
-const filename='MULE-M-1.4.0-J-point';
+const sessionInfo={format:'MULE-M/J-point/1',website:'1.4.1',laboratory:'1.9.0',sample_rate_Hz:1000};
+const filename='MULE-M-1.4.1-J-point';
 const variant=()=>Object.keys(qualityModes).find(k=>qualityModes[k]===control('quality').value);
 function settings(){
   return {shift:+control('shift').value,delta:+control('delta').value,
@@ -279,12 +279,12 @@ control('file').onchange=async e=>{
     if(file.size>4096)throw Error();
     const data=JSON.parse(await file.text());
     if(!exactKeys(data,[...Object.keys(sessionInfo),'settings'])||
-      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&['1.3.0','1.3.1'].includes(data[k])))||!valid(data.settings))throw Error();
+      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&['1.3.0','1.3.1','1.4.0'].includes(data[k])))||!valid(data.settings))throw Error();
     applySettings(data.settings);
     update();
     write('status','Session restored. The exercise recalculated the measurements.');
   }catch{
-    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0, 1.3.1, or 1.4.0.');
+    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0, 1.3.1, 1.4.0, or 1.4.1.');
   }
 };
 function exportCSV(){

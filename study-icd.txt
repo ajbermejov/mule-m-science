@@ -8,7 +8,7 @@ Research objective
 
 Distinguish sensing errors that trigger inappropriate detection from those that delay recognition of ventricular arrhythmia.
 
-Independent adjudication of each episode would provide a reference for reviewing stored electrograms, marker channels, and device settings. Independent monitoring would help identify missed events that the device never stored.
+Reviewers would assess stored electrograms, marker channels, and device settings against an independent adjudication of each episode. Independent monitoring could identify missed events absent from the device memory.
 
 Measure missed and delayed detections, time to detection, and false detections. Report inappropriate antitachycardia pacing and shocks separately, accounting for observation time and clustering by patient.
 
@@ -20,7 +20,7 @@ The timing analysis examines how shifting a sensing marker affects the measured 
 
 Teaching diagram. Use the synthetic V1 example at 500 Hz. Count beats beginning at 2,068 ms, 280 ms apart, in [2,000, 5,360) ms.
 
-Twelve markers define 11 intervals. The episode lasts 3,360 ms and the mean cycle length is 280 ms. Check timestamps within one sample (2 ms).
+The episode lasts 3,360 ms. The first and last of the 12 beat markers are 3,080 ms apart, giving 11 intervals with a mean cycle length of 280 ms. Check each timestamp to within one sample (2 ms).
 
 Independent contribution
 

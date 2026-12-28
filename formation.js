@@ -53,7 +53,7 @@
   get('lfLegend').innerHTML=WB.line('Current')+(same?'<span>Overlaps baseline</span>':WB.line('Baseline',1,true))
   get('lfTitle').textContent='Lead '+k+' = '+formulas[j]
   g.paint({series:[...(same?[]:[{v:data[k],dt:1,color:1,dash:'6 4'}]),{v:solution[j],dt:1,color:0}],unit:'mV',duration:700,pos:+clock.value,title:'Lead '+k+' over 700 ms, current and baseline'})
-  get('lfHint').textContent=swap.checked?'Exchanging RA and LA reverses I and exchanges II with III and aVR with aVL. The Wilson terminal and all six chest leads stay unchanged.':'A common offset changes the displayed electrode potentials. It cancels in every lead because the coefficients sum to zero.'
+  get('lfHint').textContent=swap.checked?'Swapping RA and LA reverses the polarity of lead I and interchanges II with III and aVR with aVL. Lead aVF, the Wilson central terminal, and all six precordial leads remain unchanged.':'Subtracting the same reference potential from all channels leaves every lead voltage unchanged because the coefficients in each row sum to zero.'
   buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===j));b.closest('tr').classList.toggle('active',i===j)})
   read()
  }
@@ -80,8 +80,8 @@
  get('lfCsv').onclick=()=>{
   const header=['t_ms','reference','offset_mV','RA_LA_exchanged',...names.map(n=>n+'_mV'),...leads.map(n=>n+'_mV'),...leads.map(n=>'baseline_'+n+'_mV'),...names.map(n=>n+'_physical_node'),'source']
   const positions=position()
-  const records=samples.map(({shifted,values,z},t)=>[t,ref.value,z,+swap.checked,...shifted,...values,...leads.map(n=>data[n][t]),...names.map(n=>positions[n]),'KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0, doi:10.5281/zenodo.7253863 · MULE-M web 1.4.0'])
+  const records=samples.map(({shifted,values,z},t)=>[t,ref.value,z,+swap.checked,...shifted,...values,...leads.map(n=>data[n][t]),...names.map(n=>positions[n]),'KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0, doi:10.5281/zenodo.7253863 · MULE-M web 1.4.1'])
   download('MULE-M-05-08-leads.csv',linesCSV([header,...records]),'text/csv')
  }
  restore(true)
-})().catch(()=>WB.error('The KCL 01 torso could not be loaded. Open the complete website folder and reload this page.'))
+})().catch(()=>WB.error('The KCL 01 torso could not be loaded. Reload this page. If you are working offline, keep the website files together.'))

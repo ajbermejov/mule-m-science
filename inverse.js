@@ -186,7 +186,7 @@ function init(){
   const mask=allNodes('#invBars input').map(x=>x.checked?'1':'0').join('')
   if(!mask.includes('1')){
    e.target.checked=true
-   warn('Select at least one lead. The last active lead remains selected.')
+   warn('At least one lead must remain selected. Select another lead before clearing this one.')
    return
   }
   warn('');state.mask=mask;analyze();store()

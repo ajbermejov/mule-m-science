@@ -41,7 +41,7 @@ globalThis.ProfileSession=(()=>{
   if(section.open)notes.push('The spatial section is available in the advanced laboratory.')
   if(!state.zoom&&x.window_ms[0]!==0)notes.push('The full beat is shown to preserve the cursor time.')
   if(x.scale==='lead')notes.push('The grid uses a common voltage scale.')
-  if(!a)notes.push('The file has no T-wave settings. Lead V1 and the default markers are selected.')
+  if(!a)notes.push('The file contains no T-wave settings. The viewer uses lead V1 with cursor A at 300 ms and cursor B at 400 ms.')
   return {state,notice:['Session '+x.version+' verified. All twelve leads match the recalculated signals.',...notes].join(' ')}
  }
  return Object.freeze({encode,decode})

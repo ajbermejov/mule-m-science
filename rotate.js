@@ -28,7 +28,7 @@ function loadSurface(encoded){
     wire.setAttribute('aria-pressed','false')
     get('ten-degrees').textContent='0°'
     turn.setAttribute('aria-valuetext','0°')
-    fault.textContent='3D view unavailable. Select a preset view or retry.'
+    fault.textContent='The 3D view could not load. Select a preset view or try again.'
     retry.hidden=false
     storeState()
   }

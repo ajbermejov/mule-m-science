@@ -13,7 +13,7 @@ if(get('instant')){
     trace=recordedLeads[lead.value]
     const hi=trace.indexOf(Math.max(...trace)),lo=trace.indexOf(Math.min(...trace))
     get('stitle').textContent='Module 10, simulated lead '+lead.value
-    get('sdesc').textContent='Maximum at '+hi+' ms, minimum at '+lo+' ms. Use ECG time to read individual samples.'
+    get('sdesc').textContent='Maximum at '+hi+' ms, minimum at '+lo+' ms. Use the ECG time slider to inspect each sample.'
     plot.querySelector('polyline').setAttribute('points',trace.map((v,i)=>i*.75+','+(150-150*v).toFixed(4)).join(' '))
     read()
   }

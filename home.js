@@ -106,7 +106,7 @@ function drawSurface(){
  const side=({0:'Anterior',90:'Left lateral',180:'Posterior',270:'Right lateral'})[yaw]
  const pose=side&&!pitch?side:yaw+'° / '+pitch+'°'
  by('view').textContent=pose+(zoom===1?'':' '+Math.round(100*zoom)+'%')
- scene.setAttribute('aria-label',by('view').textContent+'. Rotate with the arrow keys. Use plus or minus to zoom. Home resets the view.')
+ scene.setAttribute('aria-label',by('view').textContent+'. The arrow keys rotate the torso. Plus and minus adjust the zoom. Home restores the anterior view and resets the zoom.')
  for(let b of all('[data-y]'))b.setAttribute('aria-pressed',String((Number(b.dataset.y)+360)%360===yaw&&pitch===0))
  guide()
  if(!engine)return
@@ -251,7 +251,7 @@ by('download').onclick=()=>{
    get('pngStatus').textContent='PNG ready.'
   }catch{
    get('pngStatus').textContent='Image export failed.'
-   document.querySelector('#thorax .feedback').textContent='The browser could not save the image. Try again.'
+   document.querySelector('#thorax .feedback').textContent='The browser could not generate the PNG. Try again.'
   }finally{
    button.removeAttribute('aria-busy');button.disabled=!engine;button.textContent=caption
   }
@@ -308,18 +308,18 @@ function guide(){
  let message,action
  if(!exercise||playFrame){
   message='Does the viewing angle affect lead II?'
-  action='Test at 202 ms'
+  action='Set lead II at 202 ms'
  }else if(t===203){
   message='At 203 ms, lead II is more negative than at 202 ms.'
   action='Back to 202 ms'
  }else if(!rotated){
   message='At 202 ms, will rotating the view change lead II voltage?'
-  action='Rotate left'
+  action='Show left lateral view'
  }else if(compared){
   message=by('eq').hidden?'Back at 202 ms. Show the calculation to explain the sign.':'LL has a lower potential than RA, so LL − RA is negative.'
   action='Anterior view'
  }else{
-  message='The camera moved. The electrodes and voltage stayed fixed.'
+  message='The view has rotated. The electrode positions and lead II voltage are unchanged.'
   action='Advance 1 ms'
  }
  if(prompt.textContent!==message)prompt.textContent=message
@@ -357,7 +357,7 @@ function update(){
  }
  const pair=pairs[lead],ref=pair.slice(1),pos=pair[0];
  by('track').setAttribute('aria-valuetext',t+' milliseconds, lead '+lead+(blind?'':', '+v));
- by('chart').setAttribute('aria-label','Simulated lead '+lead+(blind?'':', '+v)+' at '+t+' ms. Main range ±'+(by('chart')._plot?.lim||3)+' mV. Select the sample using the time control.');
+ by('chart').setAttribute('aria-label','Simulated lead '+lead+(blind?'':', '+v)+' at '+t+' ms. Main range ±'+(by('chart')._plot?.lim||3)+' mV. Use the time control to select a sample.');
  const tokens=pair.map(x=>x+' '+formatSignal(data[x][t],4));
  if(ref.length>1)tokens.push((ref.length===3?'WCT':'Mean')+' '+formatSignal(ref.reduce((n,k)=>n+data[k][t],0)/ref.length,4));
  by('terms').innerHTML=tokens.map(x=>'<span>'+x+' mV</span>').join('');

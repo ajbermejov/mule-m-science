@@ -2,10 +2,10 @@ MULE-M 1.8.0
 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 
 Mesh resolution and regional duration contrast
-This comparison tracks the sign of the difference between substrates as the mesh is refined.
+Determine whether the intervention increases or decreases the regional APD90 contrast on each mesh.
 
 Protocol
-For beat 1 paced at −X, pair substrates B and I within each run (u and v). Calculate I minus B with each activation marker at a fixed time step of 0.00625 ms. Compare the duration contrast (dmean, ms) and bipolar integral (gx, mV·ms).
+For beat 1 paced at −X, pair substrates B and I separately within runs u and v. Keep the time step fixed at 0.00625 ms. Calculate I − B for the regional duration contrast (dmean, ms) with each activation marker. Calculate I − B for the bipolar integral (gx, mV·ms) once per pair.
 
 Evidence and decision
 The difference in duration contrast (I minus B) changes sign for both markers. The difference in the bipolar integral remains positive. An unchanged sign for the duration difference would contradict the reported result. Reproduce the table calculations within 10⁻⁸ in the reported units.

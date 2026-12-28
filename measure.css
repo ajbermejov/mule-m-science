@@ -530,3 +530,10 @@
  #thorax .benchHead p{display:block;font-size:10pt;margin:0}
  #thorax .benchHead p span{display:none}
 }
+
+@media screen {
+ #case08 .work {container-name:ecg-work;container-type:inline-size}
+ @container ecg-work (max-width:38rem) {
+  #case08 .work>.anatomy, #case08 .work>.signals {grid-column:1 / -1;min-width:0;width:100%}
+ }
+}

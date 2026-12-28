@@ -60,7 +60,7 @@
    $('Unit').textContent=activation?'Activation time (ms)':'Normalized voltage v'
    const ticks=activation?[0,50,100,150,200]:[0,.25,.5,.75,1]
    $('Key').querySelector('.tsTicks').innerHTML=ticks.map(n=>'<span>'+n+'</span>').join('')
-   $('KeyText').innerHTML=(activation?'<span class="tsShades"></span>Below threshold until this time':'Blue indicates rest. Warmer colors indicate higher v.')+
+   $('KeyText').innerHTML=(activation?'<span class="tsShades"></span>No activation by the cursor time':'Blue indicates rest. Warmer colors indicate higher v.')+
      (state.mode==='barrier'?'<span class="tsShades tsBlock"></span>Insulating barrier':'')
  }
  function paintField(r){

@@ -5,7 +5,7 @@ Transfer of ECG lead calculations to unfamiliar configurations
 The primary task is to calculate a lead voltage for an electrode configuration that students have not seen during instruction.
 
 Protocol
-Compare guided instruction with a worked example of equal duration (30 minutes per arm). Assess learners at baseline, on a previously unseen problem, and at a delayed retest. Analyze individual learners and account for clustering by class.
+Allocate 30 minutes to each study arm, with a guided activity in one arm and a worked example in the other. Assess each learner at baseline, on a previously unseen problem, and at a delayed retest. Analyze learner-level scores with adjustment for clustering by class.
 
 Evidence and decision
 The unrounded reference calculation agrees within 10⁻⁸ mV. No learning outcomes have been collected. Prespecify a meaningful difference in scores and the uncertainty interval to report. A difference below that margin would not support the proposed benefit.

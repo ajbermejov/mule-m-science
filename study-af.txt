@@ -16,7 +16,7 @@ This extension requires an atrial model and independent mapping data. Repeated o
 
 Reproducible preliminary check
 
-The simulation isolates the effect of electrode position on a lead by holding the cardiac source fixed.
+In the simulated sinus beat, the cardiac source remains fixed as the left leg electrode moves from node 3569 to node 4466. The change in lead II isolates the effect of electrode position.
 
 Simulation. Use kcl01-08.csv and kcl-ll-4466.csv to compare lead II at t = 202 ms with the left leg electrode (LL) at nodes 3569 and 4466.
 

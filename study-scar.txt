@@ -8,7 +8,7 @@ Research objective
 
 Assess how reliably noninvasive electrical maps localize regions of low voltage.
 
-The proposed analysis registers the three modalities in a common geometry, quantifies registration uncertainty, and evaluates each comparison separately.
+The analysis would align the reconstructed electrical map, the invasive voltage map, and the cardiac magnetic resonance image in a common geometry. Investigators would quantify registration uncertainty and evaluate each comparison separately.
 
 Report regional sensitivity, spatial overlap, and boundary error. Test whether apparent agreement persists outside the development cohort.
 

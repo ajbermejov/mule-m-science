@@ -10,7 +10,7 @@ Characterize the recordings that remain difficult to classify after standard ECG
 
 In regular monomorphic tachycardias, the study would compare established ECG algorithms with measures of ventricular activation and atrioventricular timing. Electrophysiology studies would provide the reference where available. The analysis would document referral bias.
 
-Report sensitivity for ventricular tachycardia, specificity, interobserver agreement, and the proportion of indeterminate cases. Assign all episodes from each patient to the same analysis group.
+All episodes from a given patient would remain in the same analysis group. The study would report sensitivity for ventricular tachycardia, specificity, agreement between observers, and the proportion of indeterminate cases.
 
 The Leipzig example illustrates interval measurement. Its eight episodes come from one recording and cannot establish diagnostic accuracy. The proposed study needs cases with different mechanisms and independent adjudication.
 
@@ -20,7 +20,7 @@ The annotated episode provides a reference count of measurable intervals.
 
 Teaching diagram. Use the synthetic V1 example at 500 Hz. Count beats beginning at 2,068 ms, 280 ms apart, in [2,000, 5,360) ms.
 
-Twelve markers define 11 intervals. The episode lasts 3,360 ms and the mean cycle length is 280 ms. Check timestamps within one sample (2 ms).
+The episode lasts 3,360 ms. The first and last of the 12 beat markers are 3,080 ms apart, giving 11 intervals with a mean cycle length of 280 ms. Check each timestamp to within one sample (2 ms).
 
 Independent contribution
 

@@ -16,7 +16,7 @@ Forward simulations can define test cases. Validation requires paired electrical
 
 Reproducible preliminary check
 
-The archived analysis bounds differences between two recovery maps subject to a voltage constraint on each lead.
+The archived analysis bounds how far two ventricular recovery maps can differ when the root mean square (RMS) difference between their predicted ECG waveforms stays within the specified limit on every lead.
 
 Archived sensitivity analysis I11-A. Use KCL 01 with shared activation. Apply the root mean square (RMS) limit to each of 12 leads using 161 samples from 180 to 500 ms. Compare 50 and 75 µV.
 

@@ -94,7 +94,7 @@ function calculate(key,s){
  pair(r,v,'I + III after rounding','Rounded II',t)
  rows=[['Lead','Original (mV)','Displayed (mV)'],...['I','III','II'].map(l=>[l,num(torso[l][t],9),num(torso[l][t],j)])]
  data[0].push('I (mV)','III (mV)','II (mV)');torso.I.forEach((v,i)=>data[i+1].push(v,torso.III[i],torso.II[i]))
- info='The traces overlap wherever the values agree. In all 701 samples, the unrounded voltages satisfy Einthoven’s law to within 10⁻⁸ mV. Add LA − RA and LL − LA before rounding to recover LL − RA. <a href="kcl01-08.csv">Electrode data</a>.'
+ info='The two traces overlap at samples where the displayed values agree. Before rounding, lead I (LA − RA) plus lead III (LL − LA) equals lead II (LL − RA) to within 10⁻⁸ mV at all 701 samples. <a href="kcl01-08.csv">Electrode data</a>.'
  }else if(key==='position'||key==='protocol'){
  let shift=key==='position',l=shift?'II':ch,a=torso[l],b=shift?m.ll:recordedLeads[l].slice(0,701)
  if(!shift)origin='Simulation. MULE-M modules 08 and 10, KCL 01. Qian and Bishop, CC BY 4.0, adapted by MULE-M.'
@@ -102,7 +102,7 @@ function calculate(key,s){
  pair(a,b,ca,cb,t)
  desc='Lead '+l+' at '+t+' ms. A = '+signed(a[t])+' mV. B = '+signed(b[t])+' mV. B − A = '+signed(b[t]-a[t])+' mV. Differences use unrounded values.'
  rows=[['Condition','Lead '+l+' (mV)','Time (ms)'],[ca,signed(a[t],6),t],[cb,signed(b[t],6),t]]
- info=shift?'LL moved from (107, 94, −127) to (59, 117, −107) mm. The other nine electrodes stayed fixed. <a href="kcl01-08.csv">Original CSV</a> and <a href="kcl-ll-4466.csv">relocated CSV</a>.':'Only the shared interval of 0 to 700 ms is shown. Module 10 uses a 3 mm grid. For a separate comparison, pause module 09 at 319 ms with the Beeler–Reuter model. Read the cell (−62.5 mV), tissue site B (−11.6 mV), ventricular root (+14.8 mV), and lead II (−0.384 mV) on their own scales. These readings belong to a third protocol.'
+ info=shift?'LL moved from (107, 94, −127) to (59, 117, −107) mm. The other nine electrodes stayed fixed. <a href="kcl01-08.csv">Original CSV</a> and <a href="kcl-ll-4466.csv">relocated CSV</a>.':'The plot spans 0 to 700 ms in each simulation. The time axes have separate origins. Module 10 uses a 3 mm grid. For a separate comparison, pause module 09 at 319 ms with the Beeler–Reuter model. Read the cell (−62.5 mV), tissue site B (−11.6 mV), ventricular root (+14.8 mV), and lead II (−0.384 mV) on their own scales. These readings belong to a third protocol.'
  }else if(key==='st'){
  origin='Teaching diagram. MULE-M ST segment model, synthetic inflation.'
  let a=m.st[0],b=m.st[s.fraction===40?1:2]
@@ -119,7 +119,7 @@ function calculate(key,s){
  svg=compareBars(z,'ms',desc)
  rows=[['Run','Change in contrast (ms)','Change in Gx (mV·ms)'],...z.map(([a,b,c])=>[a,signed(b,6),signed(c,6)])]
  data=[['Run','Case','Marker','Mean −X (ms)','Mean +X (ms)','Contrast (ms)','Gx (mV·ms)'],...r.map(v=>[v.run,v.case,v.metric,v.mean_minus,v.mean_plus,v.dmean,v.gx])]
- info='For each run, subtract B-1 from I-1. Compare spatial steps of 1/12 mm (u) and 1/16 mm (v). Gx is the integral of the bipolar signal. Changing the marker changes the duration estimate on the same pair of simulations.'
+ info='For each mesh, the change is I-1 minus B-1. Run u uses a spatial step of 1/12 mm and run v uses 1/16 mm. Gₓ is the integral of the bipolar signal. The activation marker affects the duration estimate for the same pair of simulations.'
  }else if(key==='apd'){
  origin='Simulation. MULE-M coupled spheres, pacing at −X, no shell.'
  let z=m.sphere.slice(2*s.pair,2*s.pair+2).map(([v,a,b,g],i)=>[i?'B':'A',v,a,b,b-a,g])
@@ -128,14 +128,14 @@ function calculate(key,s){
  svg=compareBars(z.map(r=>[r[0],r[4]]),'ms',desc)
  data=[['Sphere','λ','Mean −X (ms)','Mean +X (ms)','Contrast (ms)','Gx (mV·ms)'],...z]
  rows=[data[0],...z.map(([a,b,...rest])=>[a,b,...rest.map(v=>num(v))])]
- info='Report the sign of Gx separately. Here the order of subtraction is the reverse of the order in the mesh exercise. Reversing the order changes the sign of the contrast.'
+ info='The sphere experiment defines APD90 contrast as the +X mean minus the −X mean. The mesh exercise uses the opposite order, which reverses the sign for the same two means. Report the sign of Gₓ separately.'
  }else if(key==='brugada'){
  origin='Teaching diagram. MULE-M Brugada pattern, first example.'
  let i=t/10,a=m.br,b=a.map(x=>1.26*x);pair(a,b,'V1','V2',i,10)
  const read=x=>[num(x[i]-x[18],4),num((x[i+8]-x[i])/.08,4)]
  rows=[['Lead','J minus reference (mV)','Slope (mV/s)'],['V1',...read(a)],['V2',...read(b)]]
  desc='At '+t+' ms relative to the 180 ms reference, V1 measures '+read(a)[0]+' mV and V2 measures '+read(b)[0]+' mV.'
- info='Slope = [V(J + 80 ms) − V(J)] / 0.080 s. The sampling rate is 100 samples per second.'
+ info='Slope = [V(J + 80 ms) − V(J)] / 0.080 s. At 100 Hz, one sample interval spans 10 ms.'
  }else if(key==='vt'){
  origin='Teaching diagram. MULE-M synthetic wide-complex tachycardia, 500 Hz.'
  pair(m.vt,m.vt.map(v=>-.68*v),'V1','II',first/2,2)
@@ -157,8 +157,8 @@ function calculate(key,s){
  if(!Number.isInteger(1000*w))data.splice(Math.ceil(1000*w)+1,0,[w,q.k,q.g,q.d,q.mean])
  rows=[['w','KCL 01 (µV)','Gerach (µV)','Pooled Δ (µV)','Lower pooled error','Mean Δ (µV)','Lower mean error'],...Array.from(new Set([0,w,1])).map(x=>{let r=pooled(x,omit);return [+x.toPrecision(12),num(r.k),num(r.g),prec(r.d),value(r.d),prec(r.mean),value(r.mean)]})]
  get('tie').disabled=!tie
- info=(tie?'Pooled errors tie at w ≈ '+q.tie.toFixed(9)+'.':'The pooled errors never coincide between 0 and 1. The calculated root is '+num(q.tie,6)+'.')+' The slider moves in steps of 0.001. The calculation uses the unrounded root for the tie and computes differences before rounding. The example at 0.35 was selected after inspecting the five records.'+
- '<h3>Repeat the calculation</h3><p>Number the records in order of appearance in the <a href="'+refRoot+'results/seleccion/errores.csv">source CSV</a>. Each row gives the RMSE for one lead in one record. Sum squared errors for I, II, and V1 through V6 in A and for III, aVR, aVL, and aVF in B (µV²). Exclude all twelve rows of the omitted record. Let n be the number of records retained.</p><p><b>RMSE(w) = √[(A + w B) / (n (8 + 4w))]</b>. Subtract Gerach from KCL 01. Alternatively, calculate each record’s RMSE first and average the differences. The square root is nonlinear. Pooling the squared errors before taking the root gives larger errors more influence. The models can switch rank even when the predictions stay fixed.</p><p>For a pooled tie, w = (A<sub>Gerach</sub> − A<sub>KCL</sub>) / (B<sub>KCL</sub> − B<sub>Gerach</sub>). If B is equal for both, a tie requires equal A. The leads are related and the subsets overlap. This recalculation uses published errors for 281 samples with unit gain. It does not rerun either simulation or estimate population performance.</p><a href="groups.csv" download>Download the four sums per record</a>'
+ info=(tie?'Pooled errors tie at w ≈ '+q.tie.toFixed(9)+'.':'The pooled errors never coincide between 0 and 1. The calculated root is '+num(q.tie,6)+'.')+' The slider step is 0.001. The tie calculation uses the unrounded root, and all differences are computed before rounding. The example at w = 0.35 was selected after inspection of the five records.'+
+ '<h3>Repeat the calculation</h3><p>Number the records in order of appearance in the <a href="'+refRoot+'results/seleccion/errores.csv">source CSV</a>. Each row gives the RMSE for one lead in one record. If you omit a record, exclude all 12 of its rows. For each model, square the RMSE in each remaining row. Sum these squares over I, II, and V1–V6 to obtain A and over III, aVR, aVL, and aVF to obtain B. Both sums are in µV². Let n be the number of retained records.</p><p><b>RMSE(w) = √[(A + w B) / (n (8 + 4w))]</b>. Subtract Gerach from KCL 01. Alternatively, calculate each record’s RMSE first and average the differences. The square root is nonlinear. Pooling the squared errors before taking the root gives larger errors more influence. The models can switch rank even when the predictions stay fixed.</p><p>For a pooled tie, w = (A<sub>Gerach</sub> − A<sub>KCL</sub>) / (B<sub>KCL</sub> − B<sub>Gerach</sub>). If B is equal for both, a tie requires equal A. The leads are related and the subsets overlap. This recalculation uses published errors for 281 samples with unit gain. It does not rerun either simulation or estimate population performance.</p><a href="groups.csv" download>Download the four sums per record</a>'
  }
  return {id:'MULE-M-'+key,title,origin,desc,svg,link:stateURL,data,info,rows,legend}
 }

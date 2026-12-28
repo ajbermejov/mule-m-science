@@ -8,15 +8,15 @@ Research objective
 
 Rank the sources of prediction error by their effect on the simulated ECG.
 
-The initial analysis would hold the cardiac source fixed and vary one modeling choice at a time. Mesh and time step refinement would establish whether the solution converges before comparison with independently measured potentials. A second experiment would examine interactions.
+With the cardiac source held fixed, the first analysis would vary one modeling choice at a time. Successively finer meshes and smaller time steps would allow the investigators to assess convergence before comparing simulated potentials with independent measurements. A second experiment would examine interactions among modeling choices.
 
-The evaluation would measure amplitude error in µV, timing error in ms, waveform agreement, and computational cost. Independent heart and torso geometries would provide a test of whether any improvements persist.
+The evaluation would measure amplitude error in µV, timing error in ms, waveform agreement, and computational cost. The analysis would then be repeated with independent heart and torso geometries to assess whether any improvements persist.
 
 The torso examples and published error tables support a first sensitivity analysis. Testing new solvers requires access to the relevant implementations and independent measurements.
 
 Reproducible preliminary check
 
-A shift in electrode position provides a test of lead II sensitivity at a fixed time.
+Compare lead II at 202 ms for two positions of the left leg electrode.
 
 Simulation. Use kcl01-08.csv and kcl-ll-4466.csv to compare lead II at t = 202 ms with the left leg electrode (LL) at nodes 3569 and 4466.
 

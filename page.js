@@ -10,14 +10,14 @@ if(el('query')&&el('searchGH')){
    d.hidden=!terms.every(t=>full.includes(t));
    if(!d.hidden)count++;
   });
-  el('found').textContent=count+' of '+qa.length+' project notes. Your search stays on this page.';
+  el('found').textContent=count+' of '+qa.length+' project notes on this page.';
   el('nomatch').hidden=count>0;
   el('searchGH').href=target+(q?'?discussions_q='+encodeURIComponent(q):'');
   el('searchGH').textContent=q?'Search GitHub Discussions ↗':'Browse discussions on GitHub ↗';
  }
  el('query').addEventListener('input',filter);
  filter();
- const prompts=['Identify the step and the result you expected.','State the assumption under discussion and the observation that could distinguish the two explanations.','Describe the current behavior and the proposed change.','Specify the variable, the control condition, and the expected measurement.','State the research objective, your contribution, and the proposed test.'];
+ const prompts=['Identify the step and the result you expected.','State the assumption under discussion. If there are competing explanations, describe an observation that could distinguish them.','Describe the current behavior and the proposed change.','Specify the variable, the control condition, and the expected measurement.','State the research objective, your contribution, and the proposed test.'];
  const sections=['Q&A','Science','Ideas','Modules','Collaborations'];
  function choose(){
   const n=Number(el('topic').value);
@@ -42,7 +42,7 @@ const actions={
 function publicReference(){
  const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
  const cite=el('intent').value;
- let reference='Web page: '+canonical+'\nMULE-M scientific website 1.4.0. The laboratory and teaching materials are at version 1.9.1. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The synthetic ST model comes from laboratory 1.9.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
+ let reference='Web page: '+canonical+'\nMULE-M scientific website 1.4.1. The laboratory and teaching materials are at version 1.9.1. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The synthetic ST model comes from laboratory 1.9.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
  const chooser=el('requestScope');
  chooser.hidden=cite!=='paper'||!el('model10');
  if(!chooser.hidden){
@@ -112,7 +112,7 @@ document.querySelectorAll('.copy[data-target="letter"],.copy[data-target="questi
   field.focus();field.select();
   try{ok=document.execCommand('copy')}catch{}
  }
- status.textContent=ok?(field.id==='question'?'Copied. Review the text before posting it on GitHub.':'Copied. Edit your copy privately before using it.'):'Text selected. Copy using the keyboard or device menu.';
+ status.textContent=ok?(field.id==='question'?'Copied. Review the text before posting it on GitHub.':'Draft copied. Edit it in your email app before sending.'):'Text selected. Copy using the keyboard or device menu.';
 });
 function openAnchor(){
  const t=el(location.hash.slice(1));if(!t)return;
