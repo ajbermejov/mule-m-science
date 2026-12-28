@@ -139,7 +139,7 @@
   p('Matrix').hidden=!s.grid
   p('GridToggle').setAttribute('aria-pressed',String(s.grid))
   p('DetailToggle').setAttribute('aria-pressed',String(!s.grid))
-  p('Intro').textContent=s.grid?'The twelve leads share one voltage scale and a common time cursor.':'The cursors move together. Cell time starts at stimulus onset.'
+  p('Intro').textContent=s.grid?'The twelve leads share one voltage scale and a common time cursor.':'The cursors move together. Cell time begins at the stimulus.'
   p('GridZoom').checked=p('Zoom').checked=s.zoom
   p('Clock').min=start();p('Clock').max=end()
   points.forEach(i=>{p('Show'+i).checked=s.visible[i];p('Show'+i).disabled=s.visible[i]&&visible().length===1})

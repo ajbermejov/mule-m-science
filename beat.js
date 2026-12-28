@@ -116,5 +116,22 @@ if(get('instant')){
     target.hash=fragment
     window.addEventListener('beforeprint',()=>{sampleLink.href=target.href})
     window.addEventListener('afterprint',()=>{sampleLink.href=fragment})
+
+    // Keep references in locally printed PDFs usable away from the test computer.
+    if(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+      const references=new Map()
+      window.addEventListener('beforeprint',()=>{
+        for(const link of document.querySelectorAll('#model10 figcaption a[href], #model10 .ten-study a[href], .library a[href]')){
+          const path=link.getAttribute('href')
+          if(!/^[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/i.test(path))continue
+          references.set(link,path)
+          link.href=new URL(path,home.href).href
+        }
+      })
+      window.addEventListener('afterprint',()=>{
+        for(const [link,path] of references)link.setAttribute('href',path)
+        references.clear()
+      })
+    }
   }
 }

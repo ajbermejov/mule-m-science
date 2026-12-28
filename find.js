@@ -19,7 +19,7 @@ const catalog=[
  ['ST displacement and reference','compare.html?case=st','Figure 2 The ST segment and its reference ST elevation ST segment exercise study reference ischemia injury baseline fraction'],
  ['Mesh resolution and ventricular gradient','compare.html?case=mesh','Figure 3 Resolution and the ventricular gradient O’Hara Rudy ORd regional APD90 integral bipolar change practice mesh'],
  ['Regional action potential duration','compare.html?case=apd','Figure 4 APD APD90 bipolar integral Gx repolarization spheres practice'],
- ['J marker placement','compare.html?case=brugada','Figure 5 Placement of the J marker Brugada V1 V2 segment measurement markers practice'],
+ ['J marker placement at 100 Hz','compare.html?case=brugada&mode=guided','Figure 5 Placement of the J marker Brugada V1 V2 segment measurement markers practice J point'],
  ['Ventricular tachycardia intervals','compare.html?case=vt','Figure 6 VT tachycardia episode R-R wide QRS markers cycle practice'],
  ['Lead weighting and model selection','experiment.html','Figure 7 Module 12 optimization model comparison twelve leads root mean square error KCL Gerach PTB-XL compare models ranking error RMSE pooled w weight practice'],
  ['30-minute class on lead weights','education.html#class','Module 12 lead weighting model selection class plan Class instructor lesson students worksheet teacher handout teach weights RMSE'],
@@ -34,7 +34,7 @@ const catalog=[
  ['Left bundle branch block','research-objectives.html#lbbb','LBBB CRT cardiac resynchronization therapy research'],
  ['Cardiac pacing and conduction system capture','research-objectives.html#pacing','Pacemaker conduction system CSP research'],
  ['Arrhythmia detection in defibrillators','research-objectives.html#icd','ICD implantable cardioverter defibrillator device sensing arrhythmia research'],
- ['Alignment and the J point','research-objectives.html#alignment','Brugada objective 08 synthetic timing interpolation Y 1000 Hz'],
+ ['Alignment and the J point at 1,000 Hz','research-objectives.html#alignment','Brugada objective 08 synthetic timing interpolation Y marker'],
  ['Reproducibility of the Brugada pattern','research-objectives.html#brugada','Research J point ECG'],
  ['Ventricular scar and electrical substrate','research-objectives.html#scar','Research scar MRI mapping fibrosis'],
  ['Activation patterns in atrial fibrillation','research-objectives.html#af','AF AFib research atrial mapping'],
@@ -59,12 +59,15 @@ const catalog=[
 const button=get('openFinder'),box=get('finder'),input=get('find'),list=get('findList')
 if(!button)return
 button.hidden=false
-const fold=s=>s.toLowerCase().replace(/\bmodules\b/g,'module').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const fold=s=>s.toLowerCase().replace(/\bmodules\b/g,'module').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ .replace(/\b([1-9]\d{0,2})[,. \u00a0\u2009\u202f](\d{3})(?=[\s\u2010\u2011-]*hz\b|\s*$)/g,'$1$2')
+ .replace(/(\d)hz\b/g,'$1 hz')
+ .replace(/[^a-z0-9]+/g,' ').trim()
 function update(){
  const term=fold(input.value),tokens=term.split(' ').filter(Boolean)
  let found=catalog.filter(([label,url,tags])=>{
  const index=fold(label+' '+tags).split(' ')
- return tokens.every(token=>index.some(k=>k===token||(token.length>2&&k.startsWith(token))))
+ return tokens.every(token=>index.some(k=>k===token||(token.length>2&&!/^\d+$/.test(token)&&k.startsWith(token))))
  })
  const query=term.match(/^(?:modules? ?)?(0?[1-9]|1\d|20)$/)
  if(query){

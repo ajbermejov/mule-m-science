@@ -14,7 +14,7 @@ Blinded observers would repeat measurements on paired recordings obtained at doc
 
 Measure within-person variability and agreement between readers. Report missing provocation status explicitly.
 
-The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. An ECG pattern alone cannot establish a diagnosis of Brugada syndrome.
+The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. These teaching exercises cannot diagnose Brugada syndrome. Clinical assessment distinguishes a spontaneous type 1 ECG pattern from an induced pattern and rules out other causes.
 
 Preliminary check at 100 Hz · MULE-M 1.8.0
 
@@ -28,7 +28,9 @@ Alignment and the J point at 1,000 Hz · MULE-M 1.9.0 on the scientific website 
 
 research-objectives.html#alignment
 
-Keep the original 100 Hz marker check above as a separate exercise. For this comparison, use the two synthetic signals at 1,000 Hz. Subtract the 30 ms mean Y in A from the mean in B. Eight synthetic ECG leads determine the shift independently of the Y signal.
+Keep the original 100 Hz marker check above as a separate exercise. For this comparison, use the two synthetic signals at 1,000 Hz. Eight synthetic ECG leads determine the shift independently of the Y signal.
+
+For each recording, use the 30 ms window ending at its J marker. Subtract the mean of Y in A from the mean in B. The recordings contain one sample per millisecond. To calculate each mean, evaluate Y every 2 ms from J − 30 ms through J, using linear interpolation between samples when needed. The trapezoidal rule gives the first and last of the 16 values half weight and the other 14 full weight. Divide the weighted sum by 15.
 
 Select Reset exercise. B occurs 17 ms earlier than A. With alignment on and zero imposed change, the measured difference is 0.00 µV. Select B only +5 ms. The difference is +46.24 µV. Select Both +5 ms to recover 0.00 µV. Allow 0.01 µV for rounding.
 
@@ -63,6 +65,9 @@ Protocol for the 1,000 Hz exercise · MULE-M 1.9.0
 https://github.com/ajbermejov/MULE-M/blob/v1.9.0/PILOTOS.md#alignment-and-the-j-point
 
 Sources
+
+2022 ESC guidelines on ventricular arrhythmias, section 7.2.4
+https://academic.oup.com/eurheartj/article/43/40/3997/6675633
 
 https://pmc.ncbi.nlm.nih.gov/articles/PMC12018878/
 

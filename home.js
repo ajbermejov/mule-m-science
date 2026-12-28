@@ -313,7 +313,7 @@ function guide(){
   message='At 203 ms, lead II is more negative than at 202 ms.'
   action='Back to 202 ms'
  }else if(!rotated){
-  message='Will the voltage change if we rotate the torso?'
+  message='At 202 ms, will rotating the view change lead II voltage?'
   action='Rotate left'
  }else if(compared){
   message=by('eq').hidden?'Back at 202 ms. Show the calculation to explain the sign.':'LL has a lower potential than RA, so LL − RA is negative.'
