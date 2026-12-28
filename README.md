@@ -4,17 +4,17 @@
 
 MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates how electrical activity in the myocardium gives rise to the 12-lead electrocardiogram (ECG). This repository contains the website source code, teaching materials, and reference data for independent analysis.
 
-The [browser experiments](laboratory.html#experiments) include the isolated cell, [twelve-lead T-wave comparison](cell.html#profiles?grid=1), electrode placement, cardiac mesh viewer, lead weighting, [ST displacement](st.html) and [J-point alignment](research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
+The [browser experiments](https://mule-m.org/laboratory.html#experiments) include a [comparison of T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), measurements of [ST displacement](https://mule-m.org/st.html), and a test of how [signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
 
 ## Experiments in 1.4.0
 
-- [Tissue propagation](tissue.html) computes a Mitchell–Schaeffer wave on an idealized sheet.
-- [ECG lead equations](formation.html) calculates all leads from the ten electrode potentials. Module 08 passes the selected sites to the matrix.
-- [Lead selection](selection.html) compares fixed predictions across leads and records.
-- [Ventricular gradient](gradient.html) recalculates the paired contrasts from the archived O’Hara–Rudy beats.
-- [Recovery maps](inverse.html) compares selected I11-A examples and their per-lead electrical errors.
+- Simulate [wave propagation in cardiac tissue](https://mule-m.org/tissue.html) with the Mitchell–Schaeffer model.
+- Use the [ECG lead equations](https://mule-m.org/formation.html) to examine how the reference potential and electrode connections affect each lead.
+- Change the [lead selection](https://mule-m.org/selection.html) while keeping the predictions of the KCL 01 and Gerach models fixed.
+- Compare the [ventricular gradient](https://mule-m.org/gradient.html) and regional recovery over 44 simulated beats at each of two pacing sites.
+- Test whether two [ventricular recovery maps](https://mule-m.org/inverse.html) produce ECGs that agree within a specified tolerance.
 
-The last three experiments reuse archived simulations or error tables from MULE-M laboratory 1.9.1. See the methods in each experiment for data sources, assumptions and scope.
+The last three experiments reuse archived simulations or error tables from MULE-M laboratory 1.9.1. See the methods in each experiment for data sources, assumptions, and scope.
 
 ## Offline use
 
@@ -39,7 +39,7 @@ Keep the predictions fixed and assign a weight of 1 to leads I, II, and V1–V6.
 | 0 | −2.382 µV | KCL 01 |
 | 1 | +1.864 µV | Gerach |
 
-Including the four additional leads reversed the ranking in this sample. To assess the influence of individual recordings, [repeat the comparison](https://mule-m.org/reproducibility.html#weighting) five times, omitting one recording at a time. The [independent verification protocol](https://mule-m.org/contribute.html) describes how to check for a weight at which the models have equal error.
+Including the four additional leads reversed the [model ranking](https://ajbermejov.github.io/forward-ecg-modeling.html#comparison) in this sample. To assess the influence of individual recordings, [repeat the comparison](https://mule-m.org/reproducibility.html#weighting) five times, omitting one recording at a time. The [independent verification protocol](https://mule-m.org/contribute.html#replication) describes how to check for a weight at which the models have equal error.
 
 ## Research and teaching
 
