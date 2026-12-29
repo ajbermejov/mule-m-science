@@ -1,5 +1,5 @@
-MULE-M 1.8.0
-10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
+Archived laboratory data · MULE-M 1.8.0
+Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 
 Mesh resolution and regional duration contrast
 Determine whether the intervention increases or decreases the regional APD90 contrast on each mesh.
@@ -16,7 +16,9 @@ A second simulation group could verify the marker conventions and repeat the cal
 Input and methods
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/ord-checks.csv
 
-Web exercise (MULE-M website 1.6.0)
+Web exercise
 https://mule-m.org/compare.html?case=mesh&mode=free
 
 The terms for each source apply. The archive supports recalculation only. Regenerating the simulations requires additional resources.
+
+Original website edition · MULE-M scientific website 1.6.0

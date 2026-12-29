@@ -90,7 +90,8 @@
 </details>
 <details class="fold">
 <summary>Equations, protocol, and limitations</summary>
-<p>This experiment implements module 02 of <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html#tejido" target="_blank" rel="noopener noreferrer">MULE-M Laboratory 1.9.1</a>. It solves the Mitchell–Schaeffer model on a 120 × 80 grid with 0.5 mm spacing and insulated boundaries. The sheet and barrier use a five-point diffusion stencil with zero normal flux. Forward Euler integration uses a 0.05 ms step.</p>
+<p><a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido" target="_blank" rel="noopener noreferrer">Open module 02 in the laboratory ↗</a></p>
+<p>This experiment implements module 02 of <a href="publications.html#software-191">MULE-M Laboratory 1.9.1</a>. It solves the Mitchell–Schaeffer model on a 120 × 80 grid with 0.5 mm spacing and insulated boundaries. The sheet and barrier use a five-point diffusion stencil with zero normal flux. Forward Euler integration uses a 0.05 ms step.</p>
 <p>Normalized voltage follows ∂v/∂t = ∇ · (D∇v) + hv²(1 − v)/0.3 − v/6 + I. The recovery gate follows dh/dt = (1 − h)/120 below v = 0.13 and −h/150 otherwise. Time is in milliseconds. Initially v = 0 and h = 1. The transverse diffusion coefficient equals the longitudinal coefficient divided by the anisotropy ratio.</p>
 <p>The stimulus lasts 2 ms at 0.3 ms⁻¹. Plane and barrier runs stimulate the leftmost 4 mm. The insulating barrier spans x = 29–31 mm and extends 26 mm from the top. Focal stimulation uses a disk of radius 3 mm centered at x = 30.25 mm. Two disks at x = 11.25 and 49.25 mm initiate colliding waves. All disk centers and probes have y = 20.25 mm, measured from the top.</p>
 <p>The solver estimates activation time by linear interpolation at the first upward crossing of v = 0.5 between successive 0.05 ms steps. Probe traces are sampled every 0.5 ms. The map advances in 1 ms steps. Arrival times and the fraction of tissue activated are calculated from the unrounded crossing times. Gray areas on the activation map have not reached threshold at the cursor time. Missing activation times in the CSV indicate blocked tissue or no crossing within 200 ms.</p>
@@ -161,7 +162,7 @@
 <div class="credits">
 <span>MULE-M has not been validated for clinical use.</span>
 <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip">MULE-M 1.14.0 (ZIP)</a> <a href="https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256" aria-label="MULE-M 1.14.0 ZIP checksum (SHA-256)">SHA-256</a> <a href="updates.html#lab-1-14-0">Laboratory releases</a>
-<a class="releaseHistory" href="updates.html#website">Website v1.9.0</a>
+<a class="releaseHistory" href="updates.html#website">Website v1.9.1</a>
 <a href="#main">Back to top</a>
 </div></div>
 </footer></body></html>

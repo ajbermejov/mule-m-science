@@ -1,10 +1,4 @@
 Reproducibility of the Brugada ECG pattern
-MULE-M scientific website 1.6.0 · Research objective 08
-
-100 Hz teaching diagram · MULE-M 1.8.0
-Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
-
-1,000 Hz synthetic timing exercise · MULE-M 1.9.0
 
 Research objective
 
@@ -16,7 +10,8 @@ Measure within-person variability and agreement between readers. Report missing 
 
 The teaching diagram permits a controlled change in marker position. Evaluation of electrode position requires paired recordings with known locations. These teaching exercises cannot diagnose Brugada syndrome. Clinical assessment distinguishes a spontaneous type 1 ECG pattern from an induced pattern and rules out other causes.
 
-Preliminary check at 100 Hz · MULE-M 1.8.0
+Preliminary check at 100 Hz
+https://ajbermejov.github.io/MULE-M/brugada.html?lang=en
 
 Moving the J marker by one sample shifts the measurement time by 10 ms in the 100 Hz teaching diagram and by 1 ms in the 1,000 Hz exercise. Holding the waveform fixed isolates the effect of timing on the measured voltage.
 
@@ -24,8 +19,10 @@ Teaching diagram. Use the first V1 and V2 example at 100 Hz with the reference a
 
 At 240 ms, V1 is 0.4600 mV above the reference. V2 is 0.5796 mV above the reference by construction. Check within 0.0001 mV. This is a geometric diagram.
 
-Alignment and the J point at 1,000 Hz · MULE-M 1.9.0 on the scientific website 1.6.0
+Alignment and the J point at 1,000 Hz
+https://ajbermejov.github.io/MULE-M/brugada.html?lang=en#alignment
 
+The same exercise on the scientific website
 https://mule-m.org/research-objectives.html#alignment
 
 Keep the original 100 Hz marker check above as a separate exercise. For this comparison, use the two synthetic signals at 1,000 Hz. Eight synthetic ECG leads determine the shift independently of the Y signal.
@@ -54,14 +51,18 @@ Scope
 
 The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
-Teaching diagram at 100 Hz · MULE-M 1.8.0
-
+Check V1 and V2 at 230, 240 and 250 ms on the scientific website
 https://mule-m.org/compare.html?case=brugada&mode=free
 
-Protocol for the 100 Hz diagram
+Archived methods
+
+MULE-M scientific website 1.6.0 · Research objective 08
+
+100 Hz diagram · MULE-M 1.8.0
+Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md
 
-Protocol for the 1,000 Hz exercise · MULE-M 1.9.0
+1,000 Hz exercise · MULE-M 1.9.0
 https://github.com/ajbermejov/MULE-M/blob/v1.9.0/PILOTOS.md#alignment-and-the-j-point
 
 Sources
@@ -71,4 +72,5 @@ https://academic.oup.com/eurheartj/article/43/40/3997/6675633
 
 https://pmc.ncbi.nlm.nih.gov/articles/PMC12018878/
 
+Archived teaching notes · MULE-M 1.8.0
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md

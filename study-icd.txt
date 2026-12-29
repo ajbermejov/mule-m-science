@@ -1,7 +1,3 @@
-MULE-M 1.8.0
-
-10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
-
 Arrhythmia detection in implantable cardioverter-defibrillators
 
 Research objective
@@ -30,12 +26,16 @@ Scope
 
 The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
-Experiment
+Inspect the 500 Hz V1 diagram in the laboratory
+https://ajbermejov.github.io/MULE-M/tv.html?lang=en
 
+Check the beat intervals on the scientific website
 https://mule-m.org/compare.html?case=vt&mode=free
 
-Protocol
+Archived methods
 
+MULE-M 1.8.0
+Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/PILOTOS.md
 
 Sources

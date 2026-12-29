@@ -17,7 +17,7 @@
  const coordinates=()=>E.sites.map(s=>[s,positions()[s],E.defaults[s],...E.point(positions()[s])])
  const url=()=>localLink({site:site.value,...changed,lead:lead.value,at:at(),yaw,pitch,zoom,layer:layer.value,...connection},'setup')
  const persist=()=>{
-  remember(url())
+  rememberExperiment(url())
   const params=new URLSearchParams({...changed,lead:lead.value,at:at()})
   if(connection.reference05)params.set('reference',connection.reference05)
   if(connection.swap05)params.set('swap','1')

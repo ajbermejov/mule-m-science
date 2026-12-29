@@ -1,10 +1,20 @@
-# MULE-M scientific website 1.9.0
+# MULE-M scientific website 1.9.1
+
+<a id="mule-m-scientific-website-190"></a>
 
 <a id="mule-m-scientific-website-180"></a>
 
 Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
 
-[Download website 1.9.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.0)
+[Download website 1.9.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.1/MULE-M-Science-1.9.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.1/MULE-M-Science-1.9.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.1)
+
+## Website 1.9.1
+
+Open the [Brugada teaching diagram and J-point exercise](research-objectives.html#brugada) from **Interactive laboratory**. The original methods remain under **Archived protocols**. The [research objectives](research-objectives.html) also link to the ventricular tachycardia diagram and the recovery bounds used in the measurement checks.
+
+Website 1.9.1 keeps the profile exporter from website 1.9.0 for compatibility with MULE-M 1.14.0. The profile JSON identifies that exporter as version 1.9.0. See the [verification guide](reproducibility.html) for the versions associated with each model.
+
+[Archived website 1.9.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.0)
 
 <a id="website-172"></a>
 <a id="website-180"></a>

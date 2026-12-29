@@ -2,6 +2,14 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.9.1
+
+- Open the [100 Hz diagram and 1,000 Hz exercise](research-objectives.html#brugada) in the laboratory or follow the original protocols separately.
+- Use the recovery bounds for the [inverse problem](research-objectives.html#inverse) and [ventricular scar](research-objectives.html#scar). The map comparison remains available.
+- Follow the [teaching links](education.html) to the current exercises and the archived files to reproduce earlier examples.
+- Keep the selected language on links from the home page and reach the contact section after the interactive figures load.
+- Save the Brugada study outline and the V3 data from an extracted website copy.
+
 ## 1.9.0
 
 - The [privacy guide](licenses.html#privacy) explains how to clear local records in [MULE-M 1.14.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0) and which file to keep to reopen a registry.

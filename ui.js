@@ -21,6 +21,18 @@ function localLink(obj,id=''){
  return u.href+'#'+id+(q?'?'+q:'')
 }
 function remember(url){if(location.href!==url)try{history.replaceState(null,'',url)}catch{}}
+// Let the browser reach the page anchor before saving interactive settings.
+let firstExperimentView=true
+function rememberExperiment(url){
+ const keepAnchor=firstExperimentView&&(location.hash==='#contact'||location.hash==='#main')
+ firstExperimentView=false
+ if(!keepAnchor)return remember(url)
+ // Loading the torso can push the footer beyond the initial viewport.
+ if(location.hash==='#contact')requestAnimationFrame(()=>{
+  const footer=get('contact')
+  if(location.hash==='#contact'&&footer&&footer.getBoundingClientRect().top>=innerHeight)footer.scrollIntoView()
+ })
+}
 async function clip(s,where){
  where.replaceChildren()
  try{await navigator.clipboard.writeText(s);where.textContent='Copied.'}catch{
@@ -60,7 +72,7 @@ function curve({a,b=null,t0=0,dt=1,pos=null,range=null,ylabel='mV',xlabel='Time 
 }
 let currentFigure
 function sharePath(link){const u=new URL(link);return u.protocol==='file:'?u.pathname.split('/').pop()+u.hash:u.href}
-const websiteVersion='1.9.0'
+const websiteVersion='1.9.1'
 function figureSource(f){
  // A figure link is built from the active controls, never from a local folder or the incoming query.
  const page=new URL(f.link()).pathname.split('/').pop()

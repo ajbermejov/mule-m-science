@@ -70,7 +70,7 @@ function select(n){
  get('grFull').href='https://ajbermejov.github.io/MULE-M/ord.html?'+params+'#pairs'
  get('grMsg').textContent=''
  draw()
- remember(location.protocol==='file:'?new URL(url()).hash:url())
+ rememberExperiment(location.protocol==='file:'?new URL(url()).hash:url())
 }
 function update(){data=pairs(pole.value,marker.value);select(+slider.value)}
 function restore(initial){

@@ -1,7 +1,3 @@
-MULE-M 1.8.0
-
-10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
-
 Ventricular repolarization and ion channel effects
 
 Research objective
@@ -30,16 +26,18 @@ Scope
 
 The preliminary check evaluates a measurement or modeling assumption. The proposed study remains untested. Use only permitted inputs. Obtain appropriate ethics review and data permissions before any new clinical study.
 
-Experiment
-
+Compare APD90 and the bipolar integral in the two spheres
 https://mule-m.org/compare.html?case=apd&mode=free
 
-Protocol
+Archived methods
 
+MULE-M 1.8.0
+Revision 10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/svg-protocol.md
 
 Sources
 
 https://pubmed.ncbi.nlm.nih.gov/25054430/
 
+Archived laboratory guide · MULE-M 1.8.0
 https://github.com/ajbermejov/MULE-M/blob/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89/GUIA.md

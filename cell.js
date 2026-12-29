@@ -35,7 +35,7 @@ function read(){
  trace.gates.forEach((v,i)=>rows.push([isBR()?['m','h','j','d','f','x1'][i]:'h',num(v[j],6),'1']))
  if(isBR())rows.push(['Intracellular Ca²⁺',num(trace.ca[j],8),'mM'])
  get('apRows').innerHTML=table(rows)
- remember(urls())
+ rememberExperiment(urls())
 }
 function compute(){
  cancelAnimationFrame(pending)
@@ -154,7 +154,7 @@ async function show(restore){
   get('profileWait').hidden=true
   get('profilesReady').hidden=false
   window.profilePane.open(restore)
-  remember(window.profilePane.url())
+  rememberExperiment(window.profilePane.url())
  }catch(e){
   loading=null
   get('profileWait').hidden=true
@@ -170,6 +170,8 @@ for(const id of ['navProfiles','navCell'])get(id).addEventListener('click',e=>{
   try{history.pushState(null,'','#'+next);show(false)}catch{location.hash=next}
  }
 })
-addEventListener('hashchange',()=>show(true))
+addEventListener('hashchange',()=>{
+ if(location.hash!=='#contact'&&location.hash!=='#main')show(true)
+})
 show(true)
 })()
