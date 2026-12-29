@@ -1,4 +1,6 @@
-# MULE-M scientific website 1.4.2
+# MULE-M scientific website 1.5.0
+
+Use the [bilingual experiments](explorar.html?lang=en) to examine two measurement choices. In [ST–T](educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
 
 **Module 12 · [Two paths, one travel time](track-a.html)** · Track A V3. Move two wave fronts, compare the speeds that fit an exact observation and find the range allowed by a tolerance. [Classroom materials](education.html#track-a) and [analytic checks](reproducibility.html#track-a) accompany the [laboratory exercise](https://ajbermejov.github.io/MULE-M/anatomy-speed.html?mode=guided). This idealized teaching example does not estimate conduction speed from a surface ECG.
 
@@ -12,7 +14,7 @@ MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates ho
 
 The [browser experiments](https://mule-m.org/laboratory.html#experiments) [compare T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), [measure ST displacement](https://mule-m.org/st.html), and [test how signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
 
-## Experiments in 1.4.2
+## Additional experiments in 1.5.0
 
 - Simulate [wave propagation in cardiac tissue](https://mule-m.org/tissue.html) with the Mitchell–Schaeffer model.
 - Use the [ECG lead equations](https://mule-m.org/formation.html) to examine how the reference potential and electrode connections affect each lead.

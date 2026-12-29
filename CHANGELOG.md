@@ -2,6 +2,12 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.5.0
+
+Use the [bilingual experiments](explorar.html?lang=en) to examine two measurement choices. In [ST–T](educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
+
+The same studies are available in MULE-M Laboratory 1.10.0. The ST displacement exercise retains its original address. The J-point exercise also accepts website 1.4.2 sessions.
+
 ## Track A V3 · Path length and speed
 
 A new Module 12 activity links the science demonstration, guided exercise, free exploration and printable sheets. Students compare two path hypotheses and examine what happens at the limit of the allowed speed range. The existing lead weighting activity remains available.

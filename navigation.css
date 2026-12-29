@@ -72,3 +72,11 @@ main .library{display:block}main .library>div:last-child{margin-top:12px}}
 .toprow nav{min-width:0;max-width:100%;justify-content:flex-end}
 @media(max-width:76em){.discipline{display:none}}
 @media(max-width:18.5em){.toprow,.toprow nav{justify-content:flex-start}.toprow{padding-block:6px}.toprow nav{margin-left:0}}
+
+main .repStudies{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:14px 0 20px;padding:8px 14px;background:#edf5fa;border-left:4px solid #006a65;scroll-margin-top:95px}
+main .repStudies a{font:550 .98rem/1.45 Plex,Arial,sans-serif;color:#144d82;padding:6px 0;text-underline-offset:.2em;overflow-wrap:anywhere;scroll-margin-top:95px}
+main .repStudies a:first-child{color:#113145;font-weight:650}
+main .repStudies a:hover,main .repStudies a:focus-visible{text-decoration:underline}
+@media(max-width:540px){main .repStudies{align-items:flex-start;flex-direction:column;gap:1px}}
+@media print{main .repStudies{display:none}}
+body.present main .repStudies{display:none}
