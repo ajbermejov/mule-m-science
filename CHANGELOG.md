@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.7.1
+
+Track A uses a vector wordmark and adjusts the reading size to match the other teaching pages without requesting fonts. The links to [the laboratory](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.1) open version 1.12.1. The scientific examples and model data are unchanged.
+
 ## 1.7.0
 
 The home page links ventricular activity to leads I, aVF and V6. Compare simulated V3 traces in [Research](research.html#v3) and inspect limb potentials in [Education](education.html#torso-ii). The [interactive torso](signals.html#thorax) retains the previous camera controls. Laboratory 1.12.0 accepts public simulation settings. The model data and archived editions are unchanged.
