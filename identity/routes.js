@@ -16,5 +16,18 @@
     location.replace(dest);
   }
   resolve();
+  const part=location.hash.slice(1).split('?')[0];
+  if(location.protocol!=='file:'){
+    // Reserve the header's type metrics before the first layout.
+    for(const face of ['barlow','montserrat','plex-sans']){
+      const link=document.createElement('link');
+      link.rel='preload';link.as='font';link.type='font/woff2';link.crossOrigin='anonymous';
+      link.href='identity/'+face+'.woff2';document.head.append(link);
+    }
+    if(['','main','home','top','mesh'].includes(part)){
+      const link=document.createElement('link');
+      link.rel='preload';link.as='script';link.href='identity/ventricles.js';document.head.append(link);
+    }
+  }
   window.addEventListener('hashchange',resolve);
 })();

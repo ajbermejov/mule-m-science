@@ -1,11 +1,17 @@
-# MULE-M scientific website 1.7.2
+# MULE-M scientific website 1.8.0
 
-## Website 1.7.2
+[Download website 1.8.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.8.0/MULE-M-Science-1.8.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.8.0/MULE-M-Science-1.8.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.8.0)
+
+<a id="website-172"></a>
+## Website 1.8.0
+
+Compare [tissue arrival times at fixed probes](tissue.html#spatial-refinement), check the imposed and measured shifts in the [J-point exercise](research-objectives.html#alignment) and exchange [profile sessions](cell.html#profiles?grid=1) with MULE-M 1.13.0. Use the [verification guide](reproducibility.html) to check a session. Record the software version, source model, settings and file checksums separately.
+
+The website keeps the original comparison open when you follow a laboratory link. For an older link without a view, select either the difference or both curves in the laboratory. Earlier releases may lack the current file format or return link.
 
 Extract all files together and open **index.html**. Start with [lead II](index.html#lead-ii), the [ventricular sections](research.html#v3) or the [interactive thorax](signals.html#thorax). The Lab links open advanced experiments over the network. The original measurements, references and archived book editions remain separate from this interface release.
 
-
-[Download MULE-M 1.12.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2)
+[Download MULE-M 1.13.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
 
 The laboratory ZIP includes [Module 12 · Track A V3](track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
 
@@ -81,4 +87,4 @@ See the [terms of use and component licenses](https://mule-m.org/licenses.html) 
 
 ## Author and contact
 
-[Alejandro Jesús Bermejo Valdés](https://ajbermejov.github.io/) | [Publications and data](https://ajbermejov.github.io/publications.html) | [GitHub](https://github.com/ajbermejov) | [ORCID](https://orcid.org/0000-0002-8407-487X) | [Research inquiries](https://mule-m.org/#contact)
+[Alejandro Jesús Bermejo Valdés](https://ajbermejov.github.io/) | [Publications and data](https://ajbermejov.github.io/publications.html) | [GitHub](https://github.com/ajbermejov) | [ORCID](https://orcid.org/0000-0002-8407-487X) · [ORCID public record](https://pub.orcid.org/v3.0/0000-0002-8407-487X/person) | [Research inquiries](https://mule-m.org/#contact)

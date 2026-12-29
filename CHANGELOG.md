@@ -2,6 +2,13 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.8.0
+
+- Check cellular measurements against the integration step and compare tissue arrival times at fixed positions on five meshes. The J-point exercise compares the imposed and measured shifts.
+- Reopen compatible profile sessions in the website or [MULE-M 1.13.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0). Both readers check the stored settings and recalculate signals. Figure and table exports distinguish the software version from the data source.
+- Preserve the lead and time through language links and keep comparisons available when returning from the laboratory. Keyboard controls pause playback for inspection.
+- Defer anatomical resources on pages that do not display them. Use system fonts where loading custom fonts is restricted. Update contact guidance, teaching activities and the instructions for local verification.
+
 ## 1.7.2
 
 The contact columns and the bottom row of download and version links now follow the home page style. The email address stays underlined. Keyboard focus and pointer hover highlight individual controls. The laboratory links point to [MULE-M 1.12.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2). The scientific examples and model data are unchanged.

@@ -95,6 +95,69 @@
    $('Printed').textContent=name()+' · '+state.axis.toUpperCase()+' fibers · D∥ = '+state.d+' mm²/ms · D∥/D⊥ = '+state.ratio+' · '+t+' ms'
    if(updateURL)remember(link())
  }
+ function planePanel(root, check) {
+   function add(parent, tag, content) {
+     const node = document.createElement(tag)
+     if (content) node.textContent = content
+     parent.append(node)
+     return node
+   }
+   const box = add(root, 'details')
+   box.className = 'mm-plane-check fold'
+   add(box, 'summary', 'Plane wave · check convergence')
+   add(box, 'p', 'From rest, stimulate the left 4 mm for 2 ms and follow B at x = ' + check.x +
+     ' mm for up to ' + check.limit + ' ms. Identical rows reduce the uniform sheet to one dimension. The first three runs refine time, then the last two refine space at the same time step.')
+   const button = add(box, 'button', 'Compare arrival times')
+   button.type = 'button'
+   button.className = 'btn quiet'
+   const report = add(box, 'p')
+   report.setAttribute('role','status')
+   const table = add(add(box,'div'), 'table')
+   table.parentElement.className = 'scrolltable'
+   table.hidden = true
+   table.setAttribute('aria-label','Plane wave arrival at B by mesh and time step')
+   const head = add(add(table,'thead'),'tr')
+   for (const label of ['Δx (mm)','Δt (ms)','B (ms)']) add(head,'th',label).scope = 'col'
+   const body = add(table,'tbody')
+   let cancel
+   function stop() {
+     if (!cancel) return
+     cancel()
+     cancel = null
+     button.textContent = 'Compare arrival times'
+     report.textContent = ''
+     table.hidden = true
+     body.replaceChildren()
+   }
+   box.ontoggle = () => { if (!box.open && cancel) stop() }
+   button.onclick = () => {
+     if (cancel) return stop()
+     body.replaceChildren()
+     report.textContent = 'Computing arrival times…'
+     button.textContent = 'Cancel comparison'
+     cancel = check.run((rows, done) => {
+       const {dx,dt,arrival} = rows[rows.length-1]
+       const row = add(body,'tr')
+       for (const value of [dx === 1/6 ? '1/6' : String(dx), String(dt), arrival === null ? '—' : arrival.toFixed(3)]) add(row,'td',value)
+       table.hidden = false
+       if (!done) return
+       cancel = null
+       button.textContent = 'Repeat comparison'
+       const first = rows[0].arrival
+       const later = first === null ? 'No crossing at B by ' + check.limit + ' ms on the original mesh. ' :
+         first > 200 ? 'On the original mesh B crosses at ' + first.toFixed(3) + ' ms, beyond 200 ms. ' : ''
+       const changes = rows.some(r => r.arrival !== null && r.arrival <= 200) &&
+         rows.some(r => r.arrival === null || r.arrival > 200)
+       report.textContent = later + (changes ? 'The grid or time step changes whether B crosses by 200 ms. ' : '') +
+         'These comparisons test sensitivity to resolution. A dash means no crossing by ' + check.limit + ' ms.'
+     },() => {
+       stop()
+       report.textContent = 'Comparison unavailable for these parameters.'
+     })
+   }
+   return () => { stop(); box.remove() }
+ }
+ let closePlane
  function display(r){
    E.current=r
    showKey()
@@ -115,6 +178,10 @@
      pair:'The probes record waves from two sites. Their time difference cannot determine a single propagation speed.'
    }
    $('Note').textContent=notes[state.mode]+(!Number.isFinite(r.delta)?' A dash marks an unavailable measurement within 200 ms.':'')
+   $('Arrival').textContent=Number.isFinite(r.arrivalB)?'':
+     'No threshold crossing at B within 200 ms. The observation window alone cannot establish conduction block.'+
+     (r.mode==='plane'?' Compare arrival times over a longer interval below.':'')
+   if(r.mode==='plane')closePlane=planePanel($('Plane'),E.comparePlane(r))
    seek(state.t,false)
    $('Progress').hidden=true
    panel.querySelector('.tsBody').inert=false
@@ -122,6 +189,8 @@
  }
  function solve(delay=0){
    stop();clearTimeout(job)
+   if(closePlane){closePlane();closePlane=null}
+   $('Arrival').textContent=''
    const runId=++sequence
    E.current=null
    $('Copied').replaceChildren()

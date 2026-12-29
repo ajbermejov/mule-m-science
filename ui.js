@@ -60,6 +60,13 @@ function curve({a,b=null,t0=0,dt=1,pos=null,range=null,ylabel='mV',xlabel='Time 
 }
 let currentFigure
 function sharePath(link){const u=new URL(link);return u.protocol==='file:'?u.pathname.split('/').pop()+u.hash:u.href}
+const websiteVersion='1.8.0'
+function figureSource(f){
+ // A figure link is built from the active controls, never from a local folder or the incoming query.
+ const page=new URL(f.link()).pathname.split('/').pop()
+ const id=['signals.html','experiment.html','compare.html','lesson.html'].includes(page)?page:'experiment.html'
+ return 'https://mule-m.org/'+id+new URL(f.link()).hash
+}
 function setFigure(f){
  f.origin+=' MULE-M 1.8.0. Credit MULE-M and observe source terms in licenses.html.'
  
@@ -86,9 +93,9 @@ function svgFile(f){
  const doc=new DOMParser().parseFromString(f.svg,'image/svg+xml'),svg=doc.documentElement
  const w=svg.viewBox.baseVal.width||+svg.getAttribute('width'),h=svg.viewBox.baseVal.height||+svg.getAttribute('height')
  let lines=[]
- for(const s of [f.title,f.desc,f.legend||'',f.origin,'MULE-M 1.8.0   '+rev]){
+ for(const s of [f.title,f.desc,f.legend||'',f.origin,'MULE-M 1.8.0   '+rev,'Website '+websiteVersion,figureSource(f)]){
  let a=''
- for(const word of s.split(' ')){if(a.length+word.length>77){lines.push(a);a=''}a+=(a?' ':'')+word}lines.push(a)
+ for(const word of s.split(' ').flatMap(token=>token.match(/.{1,68}/gu)||[''])){if(a.length+word.length>77){lines.push(a);a=''}a+=(a?' ':'')+word}lines.push(a)
  }
  let H=h+110+lines.length*22,W=Math.max(810,w+50)
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><title>'+safe(f.title)+'</title><rect width="100%" height="100%" fill="white"/><g transform="translate('+((W-w)/2)+' 24)">'+f.svg+'</g>'+lines.map((s,i)=>'<text x="24" y="'+(h+58+i*22)+'" font-family="Arial" font-size="15" fill="#082344">'+safe(s)+'</text>').join('')+'</svg>'
@@ -96,9 +103,9 @@ function svgFile(f){
 allNodes('[data-do]').forEach(bt=>bt.addEventListener('click',()=>{
  const f=currentFigure;if(!f)return
  const action=bt.dataset.do,zone=bt.parentElement.nextElementSibling
- if(action==='cite')clip('Bermejo Valdés, Alejandro Jesús. MULE-M 1.8.0. '+f.title+'. '+f.desc+' '+f.origin+' https://github.com/ajbermejov/MULE-M/tree/'+rev,zone)
+ if(action==='cite')clip('Bermejo Valdés, Alejandro Jesús. MULE-M 1.8.0. '+f.title+'. '+f.desc+' '+f.origin+' https://github.com/ajbermejov/MULE-M/tree/'+rev+'. Website '+websiteVersion+'. '+figureSource(f),zone)
  if(action==='url')clip(sharePath(f.link()),zone)
- if(action==='csv')download(f.id+'.csv',linesCSV([f.data[0].concat(['Source','Version','Revision','Conditions']),...f.data.slice(1).map(r=>[...r,f.origin,'1.8.0',rev,f.desc+(f.legend?' '+f.legend:'')])]),'text/csv')
+ if(action==='csv')download(f.id+'.csv',linesCSV([f.data[0].concat(['Source','Version','Revision','Conditions','Website version','Figure URL']),...f.data.slice(1).map(r=>[...r,f.origin,'1.8.0',rev,f.desc+(f.legend?' '+f.legend:''),websiteVersion,figureSource(f)])]),'text/csv')
  if(action==='svg')download(f.id+'.svg',svgFile(f),'image/svg+xml')
  if(action==='enlarge'){
  const wrap=bt.closest('section')||get('main')

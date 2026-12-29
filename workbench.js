@@ -45,9 +45,11 @@ function plot(id,onPoint){
   const bottom=Math.floor(lo/step)*step,top=Math.ceil(hi/step)*step||((lo===hi)?step:0)
   const textNum=v=>String(Number(v.toPrecision(5))).replace('-','−')
   const digits=Math.max(textNum(top-step).length,textNum(bottom).length,textNum(top).length,textNum(bottom+step).length)
-  const x0=Math.max(42,Math.round((digits*.62+.9)*font)),x1=w-13,y0=font+13+(c.cursors?font+4:0),y1=h-2*font-4
+  // Long unit labels need their own row above the clock.
+  const clockRow=!c.cursors&&unit.length>8
+  const x0=Math.max(42,Math.round((digits*.62+.9)*font)),x1=w-13,y0=font+13+(c.cursors?font+4:clockRow?font+7:0),y1=h-2*font-4
   const X=t=>x0+t*(x1-x0)/duration,Y=v=>y0+(top-v)/(top-bottom)*(y1-y0)
-  box={x0,x1,w,duration}
+  box={x0,x1,w,duration,clockRow}
   const label=(x,y,text,anchor='middle',fill='#334e69')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}">${safe(text)}</text>`
   const grid=(x,y,xx,yy,col='#d8e2ec',t=1)=>`<path d="M${x} ${y}L${xx} ${yy}" fill="none" stroke="${col}" stroke-width="${t}"/>`
   let svg=`<svg xmlns="http://www.w3.org/2000/svg" aria-label="${safe(title)}" role="img" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${host.closest('.profileGraphs')?'':'<title>'+safe(title)+'</title>'}<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="${font}">`
@@ -65,7 +67,7 @@ function plot(id,onPoint){
    svg+=grid(X(t),y0,X(t),y1,i%5?'#e7edf3':'#cedbe7',i%5?.7:1)
    if(!(i%5))svg+=label(X(t),y1+font*1.52,Math.round(t+(c.offset||0)),!i?'start':i===ticks*5?'end':'middle')
   }
-  const axisY=c.cursors?font+3:y0-10
+  const axisY=font+3
   svg+=label(x0,axisY,unit,'start')+label(x1,axisY,'Time (ms)','end')
   if(c.cursors){
    const [a,b]=c.cursors.map(X),ink='#075c56',y=y0-3
@@ -106,7 +108,8 @@ function plot(id,onPoint){
    if(time>(s.v.length-1)*s.dt+1e-8)continue
    svg+=`<circle cx="${x}" cy="${Y(s.v[j])}" r="5.2" stroke="white" stroke-width="2" fill="${colors[s.color||0]}"/>`
   }
-  if(mid-tagW/2>x0+font*2.7&&mid+tagW/2<x1-font*4.7)svg+=`<rect x="${mid-tagW/2}" y="1" width="${tagW}" height="${font+7}" rx="3" fill="#102c48"/><text x="${mid}" y="${font+1}" fill="white" font-size="${font}" font-family="Arial,sans-serif" text-anchor="middle">${t}</text>`
+  const dy=box.clockRow?font+7:0
+  if(box.clockRow||(mid-tagW/2>x0+font*2.7&&mid+tagW/2<x1-font*5.3))svg+=`<rect x="${mid-tagW/2}" y="${1+dy}" width="${tagW}" height="${font+7}" rx="3" fill="#102c48"/><text x="${mid}" y="${font+1+dy}" fill="white" font-size="${font}" font-family="Arial,sans-serif" text-anchor="middle">${t}</text>`
   host.querySelector('.cursor').innerHTML=svg
  }
  function move(e){if(!box)return;const rect=host.getBoundingClientRect()

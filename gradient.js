@@ -65,9 +65,12 @@ function select(n){
  get('grInterpret').textContent='At beat '+beat+', the APD90 contrast '+(v[2]<0?'decreases':'increases')+' by '+num(Math.abs(v[2]),5)+' ms. Gₓ increases by '+num(v[3],5)+' mV·ms.'
  get('grCaveat').textContent=beat===1&&pole.value==='minus'?'This first beat is sensitive to spatial resolution. The change in APD90 contrast reverses sign on a finer mesh.':'The changes in APD90 contrast and Gₓ have opposite signs in 87 of 88 pairs across the two pacing sites. The exception is the first beat paced from −X.'
  get('grKey').innerHTML=view.value==='both'?WB.line('Baseline B')+WB.line('Intervention I',1,true):WB.line('Intervention minus baseline')
- get('grFull').href='https://ajbermejov.github.io/MULE-M/ord.html?'+new URLSearchParams({pairPole:pole.value,pairBeat:beat,pairMarker:marker.value})+'#pairs'
+ const params=new URLSearchParams({pairPole:pole.value,pairBeat:beat,pairMarker:marker.value})
+ params.set('pairView',view.value)
+ get('grFull').href='https://ajbermejov.github.io/MULE-M/ord.html?'+params+'#pairs'
  get('grMsg').textContent=''
- draw();remember(url())
+ draw()
+ remember(location.protocol==='file:'?new URL(url()).hash:url())
 }
 function update(){data=pairs(pole.value,marker.value);select(+slider.value)}
 function restore(initial){
@@ -92,19 +95,25 @@ get('grNext').onclick=()=>select(+slider.value+1)
 get('grPrev').onclick=()=>select(+slider.value-1)
 get('grLink').onclick=()=>clip(sharePath(url()),get('grMsg'))
 get('grCSV').onclick=()=>{
+ const figure='https://mule-m.org/gradient.html'+new URL(url()).hash
  const rows=[['pace','beat','B_Gx_mV_ms','I_Gx_mV_ms','dG_mV_ms','B_contrast_threshold_ms','I_contrast_threshold_ms','ddAPD_ms','B_contrast_slope_ms','I_contrast_slope_ms','ddSlope_ms','displayed_marker','selected','source',
   'B_mean_APD90_threshold_minusX_ms','B_mean_APD90_threshold_plusX_ms','I_mean_APD90_threshold_minusX_ms','I_mean_APD90_threshold_plusX_ms',
-  'B_mean_APD90_slope_minusX_ms','B_mean_APD90_slope_plusX_ms','I_mean_APD90_slope_minusX_ms','I_mean_APD90_slope_plusX_ms']]
+  'B_mean_APD90_slope_minusX_ms','B_mean_APD90_slope_plusX_ms','I_mean_APD90_slope_minusX_ms','I_mean_APD90_slope_plusX_ms','Website version','Figure URL']]
  for(const side of ['minus','plus']){
   const slope=pairs(side,'slope')
   pairs(side,'threshold').forEach((p,i)=>{
    const q=slope[i]
    rows.push([places[side],i+1,p.B[3],p.I[3],p.d[3],p.B[2],p.I[2],p.d[2],q.B[2],q.I[2],q.d[2],marker.value,+(pole.value===side&&i+1===+slider.value),'MULE-M 1.9.1 ord-beats.csv · contrast −X minus +X · change I minus B',
-    p.B[0],p.B[1],p.I[0],p.I[1],q.B[0],q.B[1],q.I[0],q.I[1]])
+    p.B[0],p.B[1],p.I[0],p.I[1],q.B[0],q.B[1],q.I[0],q.I[1],websiteVersion,figure])
   })
  }
  download('MULE-M-ORd-88-pairs.csv',linesCSV(rows),'text/csv')
 }
+function restoreComparison(){
+ if(location.hash.split('?')[0]==='#gradient')restore(true)
+}
+window.addEventListener('hashchange',restoreComparison)
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreComparison()})
 restore(true)
 new ResizeObserver(draw).observe(get('gradient'))
 })()

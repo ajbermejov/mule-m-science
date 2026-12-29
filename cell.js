@@ -7,6 +7,19 @@ const urls=()=>WB.share({model:model.value,...Object.fromEntries(fields.map(f=>[
 const isBR=()=>model.value==='br'
 const name=()=>model.selectedOptions[0].text
 const unit=()=>isBR()?'mV':''
+function upstrokeText({model, metrics, upstroke: u}) {
+  const format = (rate, at) => rate.toFixed(3) + (model === 'br' ? ' mV/ms' : ' ms⁻¹') + ' at ' + at.toFixed(2) + ' ms'
+  const warning = u.late ? 'Late upstroke. The strongest sampled rise before the S₁ peak falls outside the first 50 ms (' +
+    format(u.lateMax, u.lateAt) + '). ' + (u.alternate === null ? 'Recovery is incomplete.' :
+    'From that rise to the same 90% recovery at ' + u.recovery.toFixed(3) + ' ms, the duration is ' +
+    u.alternate.toFixed(3) + ' ms. The reported APD90 of ' + metrics.apd.toFixed(3) + ' ms uses the original window.') : ''
+  return {
+    warning,
+    sample: 'Trace (' + u.sample + ' ms) · ' + format(metrics.maxRate, u.sampledAt),
+    step: 'Solver (' + u.step + ' ms) · ' + format(u.internalMax, u.internalAt),
+    note: 'Both maxima include the stimulus and use the first 50 ms from S₁ onset. APD90 starts at the trace maximum slope. A narrow upstroke can peak between stored samples, changing the order of slopes across settings.'
+  }
+}
 function read(){
  if(!trace||mode!=='cell')return
  const t=+clock.value,j=Math.round(t*10),m=trace.metrics
@@ -15,7 +28,7 @@ function read(){
  const voltage=v=>signed(v,isBR()?2:4)
  get('apMetrics').innerHTML=WB.stat(isBR()?'Voltage':'Normalized v',voltage(trace.v[j]),unit(),true)+
   WB.stat('Peak · S₁',voltage(m.peak),unit())+
-  WB.stat('Max. slope',num(m.maxRate,isBR()?1:3),isBR()?'mV/ms':'ms⁻¹')+WB.stat('APD90 · S₁',m.apd===null?'—':num(m.apd,1),m.apd===null?'':'ms')
+  WB.stat('Max. sampled slope',num(m.maxRate,isBR()?1:3),isBR()?'mV/ms':'ms⁻¹')+WB.stat('APD90 · S₁',m.apd===null?'—':num(m.apd,1),m.apd===null?'':'ms')
  const current=isBR()?'µA/cm²':'ms⁻¹'
  const rows=[['Variable','Value','Unit'],['Stimulus',signed(trace.stim[j],5),current]]
  trace.ions.forEach((v,i)=>rows.push([(isBR()?['INa','Is','Ix1','IK1']:['Jin','Jout'])[i],signed(v[j],6),current]))
@@ -37,9 +50,10 @@ function compute(){
   trace=null
   WB.error('The solver could not compute a voltage trace with these settings. Adjust a parameter or select Reset cell.')
  }
- for(const id of ['saveAP','saveAPFig','linkAP','apClock'])get(id).disabled=!trace
+ for(const id of ['saveAP','saveUpstroke','saveAPFig','linkAP','apClock'])get(id).disabled=!trace
+ get('apSlope').hidden=!trace
  if(!trace){
-  for(const id of ['apMetrics','apCaption','apRows','apTime','apGraph','cellLegend'])get(id).replaceChildren()
+  for(const id of ['apLate','apSample','apStep','apNote','apMetrics','apCaption','apRows','apTime','apGraph','cellLegend'])get(id).replaceChildren()
   return
  }
  clock.max=trace.duration
@@ -47,7 +61,12 @@ function compute(){
  if(base.checked)series.push({v:reference.v,dt:E.sample,color:1,dash:'6 5',width:2})
  get('cellLegend').innerHTML=WB.line(name())+(base.checked?WB.line('Default · S₁ only',1,true):'')
  ap.paint({series,unit:unit()||'Normalized v',duration:trace.duration,pos:+clock.value,title:name()+' · action potential',pulses:p.second?[E.start,E.start+p.interval]:[E.start]})
- const m=trace.metrics
+ get('slopeStatus').textContent=''
+ const m=trace.metrics, comparison=upstrokeText(trace)
+ get('apLate').textContent=comparison.warning
+ get('apSample').textContent=comparison.sample
+ get('apStep').textContent=comparison.step
+ get('apNote').textContent=comparison.note
  get('apCaption').textContent=(!m.captured?'No capture at S₁.':m.apd===null?'S₁ captured. The trace did not reach 90% repolarization within the measurement window.':'S₁ captured.')+(p.second?' S₂ at '+(E.start+p.interval)+' ms.':'')+(base.checked&&m.apd!==null?' APD90 change from default '+signed(m.apd-reference.metrics.apd,1)+' ms.':'')
  read()
 }
@@ -86,6 +105,27 @@ get('resetCell').onclick=()=>{model.value='br';setup(false)}
 second.onchange=()=>{get('intervalField').hidden=!second.checked;compute()}
 base.onchange=compute
 clock.oninput=read
+get('slopeRecord').onclick=async()=>{
+ const data=trace
+ const bytes=new TextEncoder().encode(E.upstrokeCSV(data))
+ const file='MULE-M-01-'+data.model+'-upstroke'
+ const record={format:'MULE-M/01-upstroke/1',producer:'mule-m-science',version:websiteVersion,
+   model:data.model==='br'?'Beeler–Reuter':'Mitchell–Schaeffer',
+   source:'MULE-M 1.8.2 · Module 01 · Isolated cell',method:'S1, first 50 ms including stimulus',
+   units:{time:'ms',slope:data.model==='br'?'mV/ms':'1/ms',amplitude:data.model==='br'?'µA/cm²':'1/ms'},
+   parameters:data.params,sample_ms:data.upstroke.sample,step_ms:data.upstroke.step,
+   file:file+'.csv',bytes:bytes.length,sha256:null}
+ try{
+   if(globalThis.crypto?.subtle){
+    const hash=await crypto.subtle.digest('SHA-256',bytes)
+    record.sha256=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
+   }
+ }catch{}
+ if(trace!==data||mode!=='cell')return
+ download(file+'.json',JSON.stringify(record,null,2),'application/json')
+ get('slopeStatus').textContent=record.sha256?'Record prepared with the CSV checksum.':'Record prepared. This browser could not calculate the checksum.'
+}
+get('saveUpstroke').onclick=()=>download('MULE-M-01-'+trace.model+'-upstroke.csv',E.upstrokeCSV(trace),'text/csv')
 get('saveAP').onclick=()=>download('MULE-M-01-'+trace.model+'.csv',E.csv(trace),'text/csv')
 get('saveAPFig').onclick=()=>ap.save('MULE-M-01-'+trace.model+'.svg','MULE-M 1.8.2 · '+name()+' · blue'+(base.checked?', orange dashed default':'')+' · '+fields.filter(f=>second.checked||f.key!=='interval').map(f=>f.symbol+' '+trace.params[f.key]+' '+f.unit).join(' · ')+' · S₁ at 40 ms')
 get('linkAP').onclick=()=>clip(sharePath(urls()),get('msgAP'))

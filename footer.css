@@ -47,3 +47,4 @@
  #contact #inquiry,#contact .inquiryLink{display:none!important}
  #contact .correspondence,#contact .correspondence *{color:black!important;background:white!important}
 }
+#contact .office [data-mail-notice]{display:block;max-width:31ch;margin-top:.6em;line-height:1.4;font-size:.875rem;overflow-wrap:anywhere}

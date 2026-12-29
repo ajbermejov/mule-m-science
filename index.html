@@ -18,13 +18,13 @@
 <meta name="twitter:description" content="Interactive cardiac models show how electrode placement and ventricular activity affect the 12-lead ECG.">
 <meta name="twitter:image" content="https://mule-m.org/mule-m-social-d6.jpg">
 <meta name="twitter:image:alt" content="MULE-M, Computational electrocardiology, Dr. Alejandro Bermejo. Blue and amber show the simulated voltage gradient on a ventricular mesh at 200 ms.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","version":"1.7.2","@id":"https://mule-m.org/#website","url":"https://mule-m.org/","name":"MULE-M","alternateName":"Multiscale Laboratory for Electrocardiology – Modeling","description":"MULE-M links cardiac action potentials to the 12-lead ECG through simulations of ventricular activity and body surface potentials.","inLanguage":"en-US","image":"https://mule-m.org/mule-m-social-d6.jpg","author":{"@type":"Person","name":"Alejandro Jesús Bermejo Valdés","alternateName":"Alejandro Bermejo","@id":"https://orcid.org/0000-0002-8407-487X","email":"bermejo@mule-m.org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","version":"1.8.0","@id":"https://mule-m.org/#website","url":"https://mule-m.org/","name":"MULE-M","alternateName":"Multiscale Laboratory for Electrocardiology – Modeling","description":"MULE-M links cardiac action potentials to the 12-lead ECG through simulations of ventricular activity and body surface potentials.","inLanguage":"en-US","image":"https://mule-m.org/mule-m-social-d6.jpg","author":{"@type":"Person","name":"Alejandro Jesús Bermejo Valdés","alternateName":"Alejandro Bermejo","@id":"https://orcid.org/0000-0002-8407-487X","email":"bermejo@mule-m.org"}}</script>
 
 <link rel="canonical" href="https://mule-m.org/"><meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" href="m.svg" type="image/svg+xml">
-<link rel="stylesheet" href="identity/tokens.css"><link rel="stylesheet" href="identity/front.css">
-<script src="legacy.js"></script><script src="identity/routes.js"></script>
+<link rel="stylesheet" href="identity/tokens.css"><link rel="stylesheet" href="identity/front.css?v=1.8.0">
+<script src="legacy.js?v=1.8.0"></script><script src="identity/routes.js?v=1.8.0"></script>
 </head><body id="top">
 <div id="mx-institute" lang="en" aria-label="MULE-M, computational electrocardiology">
 
@@ -70,8 +70,45 @@
    </div>
    <nav class="frequent" aria-label="Laboratory directory">
     <h2>Laboratory</h2>
-    <div id="labpaths"></div>
-    <a class="allpaths" href="laboratory.html#experiments">All 20 modules <svg class="symbol" aria-hidden="true"><use href="#mxArrow"/></svg></a>
+    <div id="labpaths">
+    <details id="moduleTree" name="lab-directory" open><summary>Modules<small>01–20</small></summary>
+    <details name="group-moduleTree"><summary>Foundations<small>01–06</small></summary>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula"><b>01</b><span>Cardiac cell</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido"><b>02</b><span>Tissue propagation</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio"><b>03</b><span>Bidomain</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso"><b>04</b><span>Torso potentials</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg"><b>05</b><span>Twelve leads</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion"><b>06</b><span>Integrated ECG</span></a>
+    </details>
+    <details name="group-moduleTree" open><summary>Heart and torso<small>07–10</small></summary>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon"><b>07</b><span>3D heart</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax"><b>08</b><span>Heart and thorax</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala"><b>09</b><span>Multiscale integration</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio3d"><b>10</b><span>3D bidomain</span></a>
+    </details>
+    <details name="group-moduleTree"><summary>Fitting and assessment<small>11–16</small></summary>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion"><b>11</b><span>Measured ECG</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion"><b>12</b><span>Optimization</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion"><b>13</b><span>Personalization</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes"><b>14</b><span>Imaging anatomy</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d"><b>15</b><span>Individual assessment</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d"><b>16</b><span>3D fitting</span></a>
+    <p>Before 15–16, prepare the geometry in <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes">module 14</a>.</p>
+    </details>
+    <details name="group-moduleTree"><summary>Study design<small>17–20</small></summary>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica"><b>17</b><span>Paired ECGs</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica"><b>18</b><span>Simulated centers</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva"><b>19</b><span>Simulated registry</span></a>
+    <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional"><b>20</b><span>Simulated countries</span></a>
+    <p>Before 17, prepare the geometry in <a href="https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes">module 14</a>.</p>
+    </details>
+    </details>
+    <details id="researchTree" name="lab-directory"><summary>Research</summary></details>
+    <details id="educationTree" name="lab-directory"><summary>Education</summary></details>
+    <details id="evidenceTree" name="lab-directory"><summary>Data and publications</summary></details>
+    <details id="guidesTree" name="lab-directory"><summary>Guides and downloads</summary></details>
+    </div>
+    <a class="allpaths" href="https://ajbermejov.github.io/MULE-M/index.html?lang=en#modules">All 20 modules <svg class="symbol" aria-hidden="true"><use href="#mxArrow"/></svg></a>
    </nav>
    </div>
   <section id="mx-contact" aria-labelledby="contacthead">
@@ -87,6 +124,7 @@
    <div class="movie">
     <div class="organ">
      <div class="waiting" aria-hidden="true"><img src="identity/poster.webp" alt=""></div>
+     <div class="meshNotice" hidden><span role="status">The rotating heart could not load. The still image shows 202 ms.</span> <button type="button">Retry</button></div>
      <canvas class="heartmotion" tabindex="0" role="img" aria-label="Rotating KCL 01 heart mesh. Colors show transmembrane potential during one simulated beat. Drag or use the arrow keys to rotate."></canvas>
      <button class="cutChoice" type="button" aria-pressed="false" title="Open a short-axis section of the ventricles"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4 21 9 12 14Z M3 13 12 18 21 13 M3 17 12 22 21 17"/></svg><span>Section</span></button>
      <div class="wallStage" tabindex="0" role="img" aria-label="Short-axis section of KCL 01. The septum separates the right ventricle (RV) from the left ventricle (LV). Drag or use arrow keys to tilt." hidden>
@@ -161,7 +199,7 @@
   <div class="paths">
    <section class="research" id="mx-research" aria-labelledby="research-name">
     <a class="spotlight" href="research.html" aria-labelledby="research-name research-all" aria-describedby="study-preview">
-     <div class="heading"><h2 id="research-name">Research</h2><span class="browse" id="research-all"><span>Browse all <span class="count"></span> areas</span> <svg class="symbol" aria-hidden="true"><use href="#mxArrow"/></svg></span></div>
+     <div class="heading"><h2 id="research-name">Research</h2><span class="browse" id="research-all"><span>Browse all <span class="count">4</span> areas</span> <svg class="symbol" aria-hidden="true"><use href="#mxArrow"/></svg></span></div>
      <div class="art recovery"><canvas class="pair" id="study-preview" role="img" aria-label="Ventricular repolarization in two simulations of KCL 01, pair Q. Each cut shows membrane voltage at the time marked on both V3 T waves. A is solid white and B is dashed orange."></canvas></div>
     </a>
     <nav aria-label="Selected studies">
@@ -172,7 +210,7 @@
    </section>
    <section id="mx-teaching" aria-labelledby="education-name">
     <a class="spotlight" href="education.html" aria-labelledby="education-name education-all" aria-describedby="frontThorax lead-preview">
-     <div class="heading"><h2 id="education-name">Education</h2><span class="browse" id="education-all"><span>Browse all <span class="count"></span> topics</span> <svg class="symbol" aria-hidden="true"><use href="#mxArrow"/></svg></span></div>
+     <div class="heading"><h2 id="education-name">Education</h2><span class="browse" id="education-all"><span>Browse all <span class="count">6</span> topics</span> <svg class="symbol" aria-hidden="true"><use href="#mxArrow"/></svg></span></div>
      <div class="art torsoLesson"><img id="frontThorax" width="1080" height="900" alt="KCL 01, oblique projection of the rib cage and ten electrodes" src="identity/module08.png"><canvas class="leadLesson" id="lead-preview" role="img" aria-label="Module 08, lead II. At 202 ms, the right arm measures −0.221 mV and the left leg −0.661 mV."></canvas></div>
     </a>
     <nav aria-label="Selected teaching materials">
@@ -303,7 +341,7 @@
   <div class="pathList" id="lessonList"></div>
   <nav class="refs" aria-label="Teaching resources">
    <a href="https://ajbermejov.github.io/MULE-M/guia.html#reading-en">Exercise guide</a>
-   <a href="laboratory.html#experiments">All 20 modules</a>
+   <a href="https://ajbermejov.github.io/MULE-M/index.html?lang=en#modules">All 20 modules</a>
    <a href="publications.html">Publications and data</a>
    <a href="education.html">Teaching resources online</a>
   </nav>
@@ -329,7 +367,7 @@
   <h1>Publications and data</h1>
   <p class="intro">Cite the software and the teaching materials separately. When reporting an experiment, include the module number, data file and settings you used.</p>
   <div class="rulehead"><h2>Software and books</h2><a href="publications.html">Full bibliography</a></div>
-  <article class="citation"><h3>MULE-M</h3><p>Multiscale Laboratory for Electrocardiology – Modeling</p><p class="note">Alejandro Jesús Bermejo Valdés (2026). Software, version 1.12.2.</p><div class="refs"><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2">Release 1.12.2</a><a href="https://doi.org/10.5281/zenodo.25729477">Archive 1.9.2</a><a href="https://github.com/ajbermejov/MULE-M">Source code</a><button type="button" class="linkbutton citecopy">Copy citation</button></div></article>
+  <article class="citation"><h3>MULE-M</h3><p>Multiscale Laboratory for Electrocardiology – Modeling</p><p class="note">Alejandro Jesús Bermejo Valdés (2026). Software, version 1.13.0.</p><div class="refs"><a href="https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0">Release 1.13.0</a><a href="https://doi.org/10.5281/zenodo.25729477">Archive 1.9.2</a><a href="https://github.com/ajbermejov/MULE-M">Source code</a><button type="button" class="linkbutton citecopy">Copy citation</button></div></article>
   <article class="citation"><h3>Computational Electrocardiography</h3><p>Biophysical Foundations and Numerical Methods</p><p class="note">Alejandro Jesús Bermejo Valdés (2026). Textbook and accompanying materials, version 1.9.2.</p><div class="refs"><a href="https://doi.org/10.5281/zenodo.25729586">10.5281/zenodo.25729586</a><a href="education.html#books">Textbook and workbook</a><button type="button" class="linkbutton citecopy">Copy citation</button></div></article>
   <div class="rulehead"><h2 id="fileheading">Simulation data</h2><a href="publications.html#data">Data sources</a></div>
   <p><a href="reproducibility.html#figure-methods">How to reproduce these figures</a></p><div id="filelist">
@@ -348,6 +386,7 @@
    <h2>Alejandro Jesús Bermejo Valdés, M.D.</h2>
    <p>Independent researcher in computational electrocardiology</p>
    <div class="mailrow"><a href="mailto:bermejo@mule-m.org">bermejo@mule-m.org</a><button type="button" class="linkbutton" id="copyaddress">Copy email</button></div>
+   <small data-mail-notice>Use public examples. Omit patient information and attachments.</small>
    <div class="refs"><a href="https://ajbermejov.github.io/">Research profile</a><a href="https://orcid.org/0000-0002-8407-487X">ORCID</a><a href="https://ajbermejov.github.io/publications.html">Publications</a></div>
   </div>
   <article class="contactline"><h2>Research collaborations</h2><div><p>Describe the question you want to test, which data you have and the analysis you propose. Please leave out patient identifiers.</p><a href="https://ajbermejov.github.io/contact.html#replication">Discuss a replication</a></div></article>
@@ -378,6 +417,7 @@
    <a class="profile" href="https://ajbermejov.github.io/">Alejandro Bermejo, M.D.</a>
    <a class="email" href="mailto:bermejo@mule-m.org">bermejo@mule-m.org</a>
    <a href="#contact">Full contact details</a>
+   <small data-mail-notice>Use public examples. Omit patient information and attachments.</small>
   </section>
   <section class="enquiries">
    <h2>Enquiries</h2>
@@ -401,7 +441,7 @@
  </div>
 </footer>
 <dialog class="lightbox" aria-label="Enlarged scientific figure"></dialog>
-<script defer src="identity/heart.js"></script>
+<script defer src="identity/heart.js?v=1.8.0"></script>
 </div>
 
 </body></html>

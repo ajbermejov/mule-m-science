@@ -160,3 +160,16 @@ main.agenda article>h2,main.agenda .item p,main.agenda .question{max-width:72ch}
  main.agenda #ischemia>.item {margin-top:3pt;padding-top:3pt}
  main.agenda #ischemia>.item p {margin-block:2pt}
 }
+
+.retention table{border-collapse:collapse;line-height:1.45;table-layout:fixed;width:100%;margin-block:1.2em}
+.retention caption{text-align:left;font-weight:600;margin-bottom:.6em}
+.retention th,.retention td{text-align:left;vertical-align:top;padding:.65em;border-bottom:1px solid #99b1c2;white-space:normal;overflow-wrap:anywhere}
+.retention thead th{background:#e8f1f7}
+.retention thead th:first-child{width:24%}
+@media(max-width:780px){
+ .retention :is(table,tbody,tr,th,td){display:block;width:auto}
+ .retention thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .retention tbody th{background:#e8f1f7}
+ .retention td{padding:.35em;border:0}
+ .retention tr{margin-block:1em}
+}

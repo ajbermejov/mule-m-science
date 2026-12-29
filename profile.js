@@ -132,7 +132,7 @@
   window.matchMedia('print').addEventListener('change',e=>{if(e.matches)prepare()})
   p('Print').onclick=()=>window.print()
  }
- function exportComparisons(){
+ function comparisonCSV(){
   const data=[['Lead','Profile 1','Profile 2','Peak 1 (µV)','Peak 2 (µV)','Peak 1 time (ms)','Peak 2 time (ms)',
    'APD90 1 (ms)','APD90 2 (ms)','Peak 1 minus 2 (µV)','Peak time 1 minus 2 (ms)','APD90 1 minus 2 (ms)',
    'Status','Criterion','Window (ms)','Region','Background','Source','Method','KCL 01','ORd CellML']]
@@ -147,7 +147,7 @@
      'O’Hara et al. · Steven Niederer · e65b98c · CC BY 3.0 · '+E.credits.ord.doi])
    }
   })
-  download('MULE-M-01-peak-differences.csv',linesCSV(data),'text/csv')
+  return linesCSV(data)
  }
  function measure(){
   rows=signals.map((_,i)=>E.measure(leadSignal(i),s.kind,s.A,s.B))
@@ -196,12 +196,39 @@
   if(s.clock<start()||s.clock>end()){s.zoom=false;paint()}else cursor()
   commit()
  }
- function csv(){
+ function signalCSV(){
   const data=[['Time (ms)','Profile','Inner','Middle','Outer',...E.leads.map(l=>l+' (µV)'),'Source','Method','KCL 01','ORd CellML']]
   for(const row of signals)for(let k=0;k<=300;k++)data.push([2*k,row.profile,...row.thirds,...row.lead_uV.map(v=>v[k]),
    'MULE-M '+E.version+' · Module 01 · 043102e',E.method,'Qian and Bishop · CC BY 4.0 · '+E.credits.kcl.doi,
    'O’Hara et al. · Steven Niederer · e65b98c · CC BY 3.0 · '+E.credits.ord.doi])
-  download('MULE-M-01-profiles.csv',linesCSV(data),'text/csv')
+  return linesCSV(data)
+ }
+ const signalName='MULE-M-01-profiles.csv',peakName='MULE-M-01-peak-differences.csv'
+ async function csvRecord(){
+  const files=[[signalName,signalCSV()],[peakName,comparisonCSV()]]
+  const record={
+   format:'MULE-M/01-CSV-record/1',producer:E.producer,version:E.producerVersion,
+   source:{laboratory:'MULE-M',version:E.version,revision:'043102e',module:'01',method:E.method,credits:E.credits},
+   units:{voltage:'µV',time:'ms',APD90:'ms'},sampling_ms:E.ecgStep,
+   profile_order:E.profiles.map(v=>v.id),leads:E.leads,assignments:signals.map(v=>v.thirds),
+   region:s.zone,background:s.zone==='whole'?null:E.profiles[s.background].id,
+   peak_criterion:s.kind,peak_window_ms:[180,560],reference_uV:0,
+   difference_order:'Profile 1 minus Profile 2, before rounding',limits:E.limits,
+   files:[]
+  }
+  for(const [name,text] of files){
+   const bytes=new TextEncoder().encode(text)
+   let sha256=null
+   if(globalThis.crypto?.subtle){
+    const hash=await crypto.subtle.digest('SHA-256',bytes)
+    sha256=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+   }
+   record.files.push({name,bytes:bytes.length,sha256})
+  }
+  download('MULE-M-01-CSV-record.json',JSON.stringify(record,null,2),'application/json')
+  p('Msg').textContent=record.files.every(f=>f.sha256)?
+   'The CSV record includes SHA-256 checksums for both tables at the selected settings.':
+   'The CSV record includes the settings and file sizes. This browser could not calculate SHA-256 checksums.'
  }
  async function loadSession(event){
   const file=event.target.files[0]
@@ -211,14 +238,14 @@
   p('Import').disabled=true
   try{
    if(file.size>6000000)throw Error()
-   const x=JSON.parse(await file.text())
+   const x=await ProfileSession.read(file)
    if(s!==previous||location.hash!==hash||get('profileView').hidden)return
    const loaded=ProfileSession.decode(E,x)
    s=loaded.state
    paint();commit()
    p('Msg').textContent=loaded.notice
   }catch{
-   p('Msg').textContent='The session could not be loaded. Select an unmodified JSON profile session from MULE-M 1.8.2, 1.9.0, or 1.9.1. The file size limit is 6 MB.'
+   p('Msg').textContent='The session could not be loaded. Select an unmodified I11-ORd-fixed JSON file from a supported laboratory or website version. The file size limit is 6 MB.'
   }finally{p('Import').disabled=false}
  }
  function setup(){
@@ -248,8 +275,16 @@
   p('GridZoom').onchange=p('Zoom').onchange=e=>{s.zoom=e.target.checked;s.clock=WB.clamp(s.clock,start(),end());paint();commit()}
   get('resetProfiles').onclick=()=>{s={...defaults(),grid:s.grid};paint();commit()}
   p('Link').onclick=()=>clip(sharePath(url()),p('Msg'))
-  p('CSV').onclick=csv
-  p('ComparisonsCSV').onclick=exportComparisons
+  p('CSV').onclick=()=>download(signalName,signalCSV(),'text/csv')
+  p('ComparisonsCSV').onclick=()=>download(peakName,comparisonCSV(),'text/csv')
+  const record=document.createElement('button')
+  record.id='profCSVRecord';record.type='button';record.textContent='CSV sources and settings (JSON)'
+  record.onclick=async()=>{
+   record.disabled=true
+   try{await csvRecord()}catch{p('Msg').textContent='The CSV record could not be saved.'}
+   finally{record.disabled=false}
+  }
+  p('ComparisonsCSV').after(record)
   setupReport()
   p('DifferenceBlock').insertAdjacentHTML('afterend',
    '<details id="profTwelve" class="fold"><summary>Peak differences across all twelve leads</summary>'+
@@ -258,7 +293,7 @@
   p('Twelve').ontoggle=allDifferences
   p('Load').onchange=loadSession
   p('Import').onclick=()=>p('Load').click()
-  p('JSON').onclick=()=>download('MULE-M-'+E.version+'-ORd-ECG.json',
+  p('JSON').onclick=()=>download(E.producer+'-'+E.producerVersion+'-ORd-ECG.json',
    JSON.stringify(ProfileSession.encode(E,s)),'application/json')
  }
  function open(restore){

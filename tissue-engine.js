@@ -70,7 +70,71 @@
    run.advance(ticks)
    return run.result()
  }
+ // A uniform strip stimulus makes each row identical. The transverse flux is exactly zero.
+ // Odd refinements preserve the cell centers of both probes and the 4 mm electrode width.
+ function planeComparison(p, probeColumn = 86) {
+   const {Dx, tin, tout, open, close, gate, amplitude} = p
+   const trials = [[1,.05],[1,.025],[1,.0125],[3,.0125],[5,.0125]]
+   const limit = 240
+   function trial([scale, dt]) {
+     const dx = .5 / scale, count = 120 * scale
+     const b = probeColumn * scale + (scale - 1) / 2
+     const fx = Dx / (dx * dx)
+     if (!(fx > 0 && dt * fx <= .5)) throw new RangeError('Outside the plane stability limit.')
+     let tick = 0, v = new Float64Array(count), next = new Float64Array(count)
+     const h = new Float64Array(count).fill(1)
+     function advance() {
+       const end = Math.min(tick + 128, limit / dt)
+       while (tick < end) {
+         for (let x = 0; x < count; x++) {
+           const u = v[x], w = h[x]
+           const diffusion = fx * ((x ? v[x-1] - u : 0) + (x+1 < count ? v[x+1] - u : 0))
+           const reaction = w * u * u * (1-u) / tin - u / tout
+           next[x] = u + dt * (reaction + diffusion + (tick < 2/dt && x < 8*scale ? amplitude : 0))
+           h[x] = w + dt * (u < gate ? (1-w)/open : -w/close)
+         }
+         if (!Number.isFinite(next[b])) throw new RangeError('Outside the model domain.')
+         if (v[b] < .5 && next[b] >= .5) return {dx, dt, arrival: (tick + (.5-v[b])/(next[b]-v[b]))*dt}
+         const old = v
+         v = next
+         next = old
+         tick++
+       }
+       return tick >= limit / dt ? {dx, dt, arrival: null} : null
+     }
+     return advance
+   }
+   function run(update, failed) {
+     const rows = []
+     let timer, advance
+     function chunk() {
+       try {
+         const until = performance.now() + 6
+         do {
+           if (!advance) advance = trial(trials[rows.length])
+           const row = advance()
+           if (row) {
+             rows.push(row)
+             advance = null
+             update(rows.slice(), rows.length === trials.length)
+             if (rows.length === trials.length) return
+           }
+         } while (performance.now() < until)
+         timer = setTimeout(chunk, 0)
+       } catch (error) {
+         failed(error)
+       }
+     }
+     timer = setTimeout(chunk, 0)
+     return () => clearTimeout(timer)
+   }
+   return {run, limit, x: (probeColumn+.5)*.5}
+ }
  let current=null
- window.Tissue140={create,simulate,defaults,modes:Object.freeze(modes),nx,ny,size,dx,dt,duration,
+ function comparePlane(r){
+   if (r.mode !== 'plane') throw new RangeError('Choose a plane wave.')
+   return planeComparison({Dx:r.Dx,tin:.3,tout:6,open:120,close:150,gate:.13,amplitude:.3})
+ }
+ window.Tissue140={create,simulate,comparePlane,defaults,modes:Object.freeze(modes),nx,ny,size,dx,dt,duration,
    traceInterval:sampleStep*dt,xMM,yMM,get current(){return current},set current(r){current=r}}
 })()

@@ -71,23 +71,40 @@ const Alineacion=(()=>{
   }
   return {medir,media};
 })();
-if(typeof module!=="undefined")module.exports=Alineacion;
+
 
 const seq=n=>Array.from({length:n},(_,i)=>i);
 const gauss=(t,m,w)=>Math.exp(-.5*((t-m)/w)**2);
 const canales=t=>seq(8).map(c=>(c%3===0?-1:1)*(450+60*c)*(gauss(t,27+c*.6,7)-.27*gauss(t,12,4)-.48*gauss(t,47+c,10)));
 const eje=t=>360*gauss(t,27,9)-275*gauss(t,56,11)+26*gauss(t,90,10);
-let activa=true;
+
 function simular(d,y,tipo){
   const A=seq(280).map(t=>canales(t-95));
   const B=seq(280).map(t=>canales(t-95-d).map((w,k)=>tipo==="cuatro"&&k<4?0:tipo==="dos"&&k===1?0:tipo==="dos"&&k===4?-w:w));
   const a=seq(280).map(t=>eje(t-95));
-  const b=seq(280).map(t=>{
-    const v=t-95-d;
-    return eje(v)+y*Math.max(0,Math.min(1,(v-38)/6,(96-v)/6));
-  });
+  const b=seq(280).map(t=>axisB(t-95-d,y));
   return {A,B,a,b,fit:Alineacion.medir(A,B,95,95+Math.round(d))};
 }
+
+function axisB(v,y){
+  return eje(v)+y*Math.max(0,Math.min(1,(v-38)/6,(96-v)/6));
+}
+// Use identical trapezoidal nodes for the analytic and sampled controls.
+function compareTiming(q,shift,delta,ja,jb){
+  if(!q.fit.valido)return null;
+  const baseline=Alineacion.media(q.a,95+ja);
+  const known=Alineacion.media(q.b,95+jb+shift)-baseline;
+  const estimated=Alineacion.media(q.b,95+jb+q.fit.d)-baseline;
+  const nodes=seq(16).map(i=>axisB(jb-30+2*i,delta));
+  const exact=(nodes.reduce((sum,v)=>sum+v,0)-(nodes[0]+nodes[15])/2)/15-baseline;
+  return {known,estimated,exact,window:exact-delta,interpolation:known-exact,
+          estimation:estimated-known,shiftError:q.fit.d-shift};
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports=Object.freeze({...Alineacion,simular,compareTiming});
+  return;
+}
+let activa=true;
 
 // DOM access stays inside the exercise. Neither viewer supplies its data.
 const panel=document.getElementById('alignment');
@@ -173,6 +190,14 @@ function update(save=true){
   write('align',activa?'Show unaligned':'Apply alignment');
   control('align').disabled=!f.valido;
   write('lag',f.valido?display(f.d)+' ms':'Rejected');
+  const comparison=compareTiming(q,shift,delta,ja,jb);
+  write('diagnostic',comparison?[
+    'Known shift '+display(shift,1)+' ms. Estimated shift '+display(f.d,6)+' ms.',
+    'ΔY at the same J offsets, in µV',
+    'Analytic waveform '+display(comparison.exact,6)+'. Interpolated with known shift '+display(comparison.known,6)+'. With estimated shift '+display(comparison.estimated,6)+'.',
+    'Contributions to the aligned difference from imposed ΔY, in µV',
+    'Window '+display(comparison.window,6)+'. Interpolation '+display(comparison.interpolation,6)+'. Shift estimation '+display(comparison.estimation,6)+'.'
+  ].join(' '):'Comparison withheld. Restore a valid alignment to inspect the two shifts.');
   write('votes',(f.votos||0)+' / 8');
   if(!f.valido){
     write('measured','Withheld');write('sign','Indeterminate');
@@ -219,8 +244,8 @@ for(const [id,delta] of [['plus',5],['minus',-5]]){
 // The session stores only the inputs. All measurements are recalculated locally.
 const qualityModes={all:'todas',mixed:'dos',flat:'cuatro'};
 const settingsKeys=['shift','delta','a','b','quality','align'];
-const sessionInfo={format:'MULE-M/J-point/1',website:'1.7.2',laboratory:'1.9.0',sample_rate_Hz:1000};
-const filename='MULE-M-1.7.2-J-point';
+const sessionInfo={format:'MULE-M/J-point/1',website:'1.8.0',laboratory:'1.9.0',sample_rate_Hz:1000};
+const filename='MULE-M-1.8.0-J-point';
 const variant=()=>Object.keys(qualityModes).find(k=>qualityModes[k]===control('quality').value);
 function settings(){
   return {shift:+control('shift').value,delta:+control('delta').value,
@@ -271,20 +296,48 @@ control('save').onclick=()=>{
   download(filename+'.json',text+'\n','application/json');
 };
 control('load').onclick=()=>control('file').click();
+// Check decoded member names in each object before accepting any session fields.
+async function readPointSession(file){
+ const text=typeof file.arrayBuffer==='function'
+  ?new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+  :await file.text();
+ const data=JSON.parse(text,(_,value)=>{
+  if(typeof value==='number'&&!Number.isFinite(value))throw Error('Non-finite number');
+  return value;
+ });
+ // JSON.parse has checked the grammar. Strings may contain escaped quotes or braces.
+ const objects=[],tokens=/["{}]/g,escapes=/["\\]/g,space=/\s*/y;
+ let token;
+ while((token=tokens.exec(text))){
+  if(token[0]==='{'){objects.push(new Set());continue}
+  if(token[0]==='}'){objects.pop();continue}
+  escapes.lastIndex=tokens.lastIndex;
+  while(escapes.exec(text)[0]==='\\')escapes.lastIndex++;
+  tokens.lastIndex=space.lastIndex=escapes.lastIndex;
+  space.exec(text);
+  if(text[space.lastIndex]!==':')continue;
+  const name=JSON.parse(text.slice(token.index,tokens.lastIndex));
+  const names=objects[objects.length-1];
+  if(names.has(name))throw Error('Duplicate JSON member');
+  names.add(name);
+ }
+ return data;
+}
+
 control('file').onchange=async e=>{
   const file=e.target.files[0];
   e.target.value='';
   if(!file)return;
   try{
     if(file.size>4096)throw Error();
-    const data=JSON.parse(await file.text());
+    const data=await readPointSession(file);
     if(!exactKeys(data,[...Object.keys(sessionInfo),'settings'])||
-      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&['1.3.0','1.3.1','1.4.0','1.4.1','1.4.2','1.5.0','1.6.0','1.7.0','1.7.1'].includes(data[k])))||!valid(data.settings))throw Error();
+      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&['1.3.0','1.3.1','1.4.0','1.4.1','1.4.2','1.5.0','1.6.0','1.7.0','1.7.1','1.7.2','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(data[k])))||!valid(data.settings))throw Error();
     applySettings(data.settings);
     update();
     write('status','Session restored. The exercise recalculated the measurements.');
   }catch{
-    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0, 1.3.1, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.6.0, 1.7.0, 1.7.1, or 1.7.2.');
+    write('status','The session could not be opened. Select a J-point JSON file saved by MULE-M website 1.3.0, 1.3.1, 1.4.0, 1.4.1, 1.4.2, 1.5.0, 1.6.0, 1.7.0, 1.7.1, 1.7.2, or 1.8.0. Files from the three 1.8.0 release candidates are also supported.');
   }
 };
 function exportCSV(){
@@ -295,7 +348,10 @@ function exportCSV(){
     'shift_B_ms','imposed_delta_Y_uV','J_shift_A_ms','J_shift_B_ms','quality_B','alignment_requested',
     'estimated_shift_ms','applied_shift_ms','lead_votes','total_leads','accepted','rejection_reasons',
     'window_A_start_ms','window_A_end_ms','window_B_raw_start_ms','window_B_raw_end_ms',
-    'mean_Y_A_uV','mean_Y_B_uV','delta_Y_uV','error_uV','sign','sample_rate_Hz','website','laboratory','source'];
+    'mean_Y_A_uV','mean_Y_B_uV','delta_Y_uV','error_uV','sign','sample_rate_Hz','website','laboratory','source',
+    'analytic_delta_uV','known_shift_delta_uV','estimated_shift_delta_uV','window_effect_uV',
+    'interpolation_effect_uV','estimation_effect_uV','shift_error_ms'];
+  const controlValues=compareTiming(q,s.shift,s.delta,ja,jb);
   const validFit=f.valido;
   const measure=v=>validFit?v:'';
   const meanA=validFit?Alineacion.media(q.a,95+ja):null;
@@ -310,7 +366,8 @@ function exportCSV(){
   const values=[s.shift,s.delta,s.a,s.b,s.quality,s.align,measure(f.d),applied,f.votos||0,8,Number(validFit),
     reasons,measure(ja-30),measure(ja),measure(jb+applied-30),measure(jb+applied),
     measure(meanA),measure(meanB),measure(value),measure(value-s.delta),control('sign').textContent,
-    sessionInfo.sample_rate_Hz,sessionInfo.website,sessionInfo.laboratory,source];
+    sessionInfo.sample_rate_Hz,sessionInfo.website,sessionInfo.laboratory,source,
+    ...['exact','known','estimated','window','interpolation','estimation','shiftError'].map(key=>controlValues?.[key]??'')];
   // At 1,000 Hz each exported row spans 1 ms. The two means use 16 nodes at 2 ms intervals.
   function weight(t,j){
     const gap=j-t;

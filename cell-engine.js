@@ -120,13 +120,15 @@
   function advanceBR(y, at, out, dt, p, stim, r, I) {
     rates(at[0], r)
     currents(at, p, I)
-    out[0] = y[0] + dt * slope(I, p, stim)
+    const rate = slope(I, p, stim)
+    out[0] = y[0] + dt * rate
     for (let i = 1; i <= 6; i++) {
       const a = r[2 * i - 2],
         sum = a + r[2 * i - 1]
       out[i] = y[i] - (a / sum - y[i]) * em1(-dt * sum)
     }
     out[7] = y[7] - (0.0001 - (0.0001 * I[1]) / 0.07 - y[7]) * em1(-0.07 * dt)
+    return rate
   }
   function msIn(v, h, p) {
     return (h * v * v * (1 - v)) / p.tin
@@ -136,11 +138,13 @@
       h = y[1],
       a = v < p.gate ? 1 : 0,
       tau = a ? p.open : p.close
-    const midV = v + 0.5 * dt * (msIn(v, h, p) - v / p.tout + stim)
+    const rate = msIn(v, h, p) - v / p.tout + stim
+    const midV = v + 0.5 * dt * rate
     const midH = a + (h - a) * exp((-0.5 * dt) / tau)
     y[0] = v + dt * (msIn(midV, midH, p) - midV / p.tout + stim)
     const target = midV < p.gate ? 1 : 0
     y[1] = target + (h - target) * exp(-dt / (target ? p.open : p.close))
+    return rate
   }
   function simulate(model, params = {}) {
     const substeps = stepsPerSample
@@ -163,6 +167,7 @@
     const first = Math.round(start / sample),
       next = first + Math.round(p.interval / sample),
       width = Math.round(p.width / sample)
+    let internalMax = -Infinity, internalIndex = first * substeps
     for (let i = 0; i < len; i++) {
       const pulse = (i >= first && i < first + width) || (p.second && i >= next && i < next + width)
       stim[i] = pulse ? p.amplitude : 0
@@ -181,10 +186,13 @@
         dv[i] = ions[0][i] + ions[1][i] + stim[i]
       }
       for (let j = 0; j < substeps; j++) {
-        if (br) {
-          advanceBR(y, y, mid, dt * 0.5, p, stim[i], r, I)
-          advanceBR(y, mid, y, dt, p, stim[i], r, I)
-        } else stepMS(y, p, dt, stim[i])
+        // Observe the existing derivative at each step start, excluding midpoint predictors.
+        const rate = br ? advanceBR(y, y, mid, dt * 0.5, p, stim[i], r, I) : stepMS(y, p, dt, stim[i])
+        if (br) advanceBR(y, mid, y, dt, p, stim[i], r, I)
+        if (i >= first && i < first + 500 && (!p.second || i < next) && rate > internalMax) {
+          internalMax = rate
+          internalIndex = i * substeps + j
+        }
       }
     }
     // Restrict S1 metrics to samples before the optional second stimulus.
@@ -217,9 +225,43 @@
       ca,
       ions,
       gates,
+      upstroke: upstrokeCheck(dv, first, up, peakAt, sample, dt, internalMax, internalIndex, captured, apd),
       metrics: { peak, maxRate: dv[up], apd, captured },
     }
   }
+  // Preserve the reported APD90. Only its origin changes in the optional comparison.
+  function upstrokeCheck(dv, first, up, peakAt, sample, step, internalMax, internalIndex, captured, apd) {
+    let candidate = up
+    if (captured) {
+      for (let i = first + Math.round(50 / sample); i <= peakAt; i++) {
+        if (dv[i] > dv[candidate]) candidate = i
+      }
+    }
+    const late = candidate !== up
+    return {
+      start: first * sample, sample, step, sampledAt: up * sample,
+      internalMax, internalAt: internalIndex * step,
+      late, lateMax: late ? dv[candidate] : null, lateAt: late ? candidate * sample : null,
+      recovery: apd === null ? null : up * sample + apd,
+      alternate: late && apd !== null ? apd - (candidate - up) * sample : null,
+    }
+  }
+
+  function upstrokeCSV(trace) {
+    const { model, params, metrics, upstroke: u } = trace
+    const br = model === 'br'
+    const keys = br ? ['na','ca','k','cm'] : ['tin','tout','open','close','gate']
+    keys.push('amplitude','width','second','interval')
+    return [
+      ['model','slope_unit','S1_ms','window_ms','sample_ms','step_ms','sample_max','sample_max_at_ms',
+        'step_max','step_max_at_ms','captured','recovery90_ms','APD90_sample_ms','late_upstroke',
+        'late_sample_max','late_sample_max_at_ms','duration_from_late_sample_ms',...keys.map(k => 'param_' + k)],
+      [model,br ? 'mV/ms' : '1/ms',u.start,50,u.sample,u.step,metrics.maxRate,u.sampledAt,
+        u.internalMax,u.internalAt,+metrics.captured,u.recovery,metrics.apd,+u.late,
+        u.lateMax,u.lateAt,u.alternate,...keys.map(k => Number(params[k]))],
+    ].map(row => row.join(',')).join('\r\n')
+  }
+
   function csv(trace) {
     const br = trace.model === 'br'
     const fields = br
@@ -253,5 +295,5 @@
     return result.join('\r\n')
   }
 
-  root.MuleCell = Object.freeze({ defaults, fields, simulate, csv, start, sample, integrationStep })
+  root.MuleCell = Object.freeze({ defaults, fields, simulate, csv, upstrokeCSV, start, sample, integrationStep })
 })(typeof window === 'undefined' ? globalThis : window)

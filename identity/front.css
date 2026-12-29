@@ -849,7 +849,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute .signalbar .hold svg{height:15px;width:15px;fill:currentColor}
 #mx-institute .signalbar .creditBtn{font:italic 600 18px/1.2 Georgia,serif}
 #mx-institute .signalbar button:hover{color:var(--mx-hot);background:#ffffff12}
-#mx-institute .movie :focus-visible{outline:2px solid var(--mx-hot);outline-offset:-2px}
+#mx-institute .arrange :is(.movie,.eplot,.scope) :is(a,summary,button,input,select,canvas):focus-visible{outline:2px solid var(--mx-hot);outline-offset:2px}
+#mx-institute .arrange .movie :is(canvas,input):focus-visible{outline-offset:-2px}
 #mx-institute .movie #mx-credit{max-height:calc(100% - 24px);top:12px;bottom:auto;left:auto;right:12px;overflow:auto;color:var(--ink);font-size:14px}
 #mx-institute .movie #mx-credit a{color:var(--mx-blue)}
 #mx-institute .movie #mx-credit .closecredits{background:white}
@@ -1492,10 +1493,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute #sections .teaching-example .refs{margin:8px 0}
 #mx-institute #sections .topic-shortcuts{margin-top:-.38em}
 #mx-institute :is(.paths,.teaching-example) .symbol{width:1em;height:1em}
-#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"]{color:var(--mx-red);font-weight:620}
-#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"] b{color:inherit}
-#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"]::after{content:"→";margin-left:auto}
-#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"]:is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"]{color:var(--mx-red);font-weight:620}
+#mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"] b{color:inherit}
+#mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"]::after{content:"→";margin-left:auto}
+#mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"]:is(:hover,:focus-visible){color:var(--mx-orange)}
 @container mxhome (max-width:980px){
  #mx-institute .teaching-example{grid-template-columns:1fr}
  #mx-institute .teaching-example .lessonTorso{height:clamp(175px,48cqw,244px)}
@@ -1629,3 +1630,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
  #mx-institute .siteEnd h2{margin:0}
  #mx-institute .siteEnd nav{row-gap:12px}
 }
+#mx-institute [data-mail-notice]{display:block;font-size:.875rem;line-height:1.4;margin-top:.6em;max-width:32ch;overflow-wrap:anywhere}
+#mx-institute .contactname [data-mail-notice]{max-width:none}
+
+
+/* Match the compact directory before its controls are initialized. */
+@media (max-width:1023px) and (scripting:enabled) {
+ #mx-institute:not([data-current]) #labpaths #moduleTree[open]{padding-bottom:0}
+ #mx-institute:not([data-current]) #labpaths #moduleTree>details{display:none}
+}
+/* Align the native slider with the ECG axes even before the first canvas draw. */
+#mx-institute .movie .plotArea{container:tracebox / size}
+#mx-institute .movie .plotArea #beatTime{
+ --tick-size:clamp(11.5px,min(2.9cqw,6.4cqh),17px);
+ left:calc(2.45 * var(--tick-size));width:calc(100% - 8.7 * var(--tick-size))
+}
+@container tracebox (width < 384px) {
+ #mx-institute .movie .plotArea #beatTime{width:calc(100% - 7.6 * var(--tick-size))}
+}
+#mx-institute .meshNotice{position:absolute;inset:auto 8px 36px;z-index:5;padding:8px;
+ background:#102a40;color:#fff;font:500 14px/1.35 var(--type)}
+#mx-institute .meshNotice button{padding:5px 9px;color:#ffb481;text-decoration:underline}

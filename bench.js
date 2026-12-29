@@ -36,6 +36,8 @@ function setup(key,style,read=false){
  get('forecast').hidden=mode==='free'
  for(const n of ['free','guided'])get(n).setAttribute('aria-pressed',mode===n)
  get('openlab').href=labUrl+lab
+ get('openlab').textContent=key==='weight'?'Open these settings in Lab ↗':'Open the source experiment ↗'
+ if(get('weightTransfer'))get('weightTransfer').hidden=key!=='weight'
  get('review').textContent='Follow-up exercise. '+review
  get('resources').innerHTML='<a href="class/'+key+'-student.html" target="_blank" rel="noopener">Student worksheet</a><a href="class/'+key+'-instructor.html" target="_blank" rel="noopener">Instructor guide</a><a href="'+refRoot+ref+'">Source protocol ↗</a><a href="education.html#activities">All activities</a>'
  get('choices').innerHTML=inputs[key]
@@ -53,7 +55,18 @@ function setup(key,style,read=false){
  else v=typeof v==='string'?value:+value
  }
  settings[id]=v
+ e.autocomplete='off'
+ if(id==='w')e.onkeydown=event=>{
+  if(e.step!=='any'||event.altKey||event.ctrlKey||event.metaKey)return
+  const direction=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1})[event.key]
+  if(!direction)return
+  event.preventDefault()
+  const raw=settings.w*1000
+  settings.w=(direction>0?Math.floor(raw)+1:Math.ceil(raw)-1)/1000
+  render()
+ }
  e.oninput=()=>{settings[id]=typeof initial[id]==='string'?e.value:+e.value
+ if(id==='w'&&e.step==='any')settings.w=Math.round(settings.w*1000)/1000
  if(key==='vt'&&settings.first>=settings.last){if(id==='first')settings.last=settings.first+2;else settings.first=settings.last-2}
  render()}
  }
@@ -150,13 +163,13 @@ function calculate(key,s){
  let q=pooled(w,omit),tie=q.tie>=0&&q.tie<=1
  origin='Recalculation. Simulated predictions compared with five PTB-XL clinical recordings in the MULE-M module 12 error table.'
  let sample=omit?'Record '+omit+' omitted':'All five records',value=d=>Math.abs(d)<1e-10?'Tie':(d<0?'KCL 01':'Gerach'),prec=d=>signed(d,Math.abs(d)<.001?9:6)
- desc=sample+'. At w = '+Number(w.toPrecision(14))+', pooled Δ = '+prec(q.d)+' µV. Mean of record differences = '+prec(q.mean)+' µV.'
+ desc=sample+'. At w = '+w+', pooled Δ = '+prec(q.d)+' µV. Mean of record differences = '+prec(q.mean)+' µV.'
  legend='KCL 01 minus Gerach. Solid blue: pooled RMSE difference. Dashed green: mean of individual RMSE differences.'
  let series=Array.from({length:1001},(_,i)=>pooled(i/1000,omit))
  svg=curve({a:series.map(v=>v.d),b:series.map(v=>v.mean),pos:w*1000,mark:{y:q.d,mean:q.mean},dt:.001,xlabel:'Weight w',ylabel:'Δ (µV)',name:desc,wide:Math.min(960,get('figurePlot').clientWidth||660)})
  data=[['Weight','KCL 01 (µV)','Gerach (µV)','Pooled Δ (µV)','Mean Δ (µV)'],...series.map((v,i)=>[i/1000,v.k,v.g,v.d,v.mean])]
  if(!Number.isInteger(1000*w))data.splice(Math.ceil(1000*w)+1,0,[w,q.k,q.g,q.d,q.mean])
- rows=[['w','KCL 01 (µV)','Gerach (µV)','Pooled Δ (µV)','Lower pooled error','Mean Δ (µV)','Lower mean error'],...Array.from(new Set([0,w,1])).map(x=>{let r=pooled(x,omit);return [+x.toPrecision(12),num(r.k),num(r.g),prec(r.d),value(r.d),prec(r.mean),value(r.mean)]})]
+ rows=[['w','KCL 01 (µV)','Gerach (µV)','Pooled Δ (µV)','Lower pooled error','Mean Δ (µV)','Lower mean error'],...Array.from(new Set([0,w,1])).map(x=>{let r=pooled(x,omit);return [x,num(r.k),num(r.g),prec(r.d),value(r.d),prec(r.mean),value(r.mean)]})]
  get('tie').disabled=!tie
  info=(tie?'Pooled errors tie at w ≈ '+q.tie.toFixed(9)+'.':'The pooled errors never coincide between 0 and 1. The calculated root is '+num(q.tie,6)+'.')+' The slider step is 0.001. The tie calculation uses the unrounded root, and all differences are computed before rounding. The example at w = 0.35 was selected after inspection of the five records.'+
  '<h3>Repeat the calculation</h3><p>Number the records in order of appearance in the <a href="'+refRoot+'results/seleccion/errores.csv">source CSV</a>. Each row gives the RMSE for one lead in one record. If you omit a record, exclude all 12 of its rows. For each model, square the RMSE in each remaining row. Sum these squares over I, II, and V1–V6 to obtain A and over III, aVR, aVL, and aVF to obtain B. Both sums are in µV². Let n be the number of retained records.</p><p><b>RMSE(w) = √[(A + w B) / (n (8 + 4w))]</b>. Subtract Gerach from KCL 01. Alternatively, calculate each record’s RMSE first and average the differences. The square root is nonlinear. Pooling the squared errors before taking the root gives larger errors more influence. The models can switch rank even when the predictions stay fixed.</p><p>For a pooled tie, w = (A<sub>Gerach</sub> − A<sub>KCL</sub>) / (B<sub>KCL</sub> − B<sub>Gerach</sub>). If B is equal for both, a tie requires equal A. The leads are related and the subsets overlap. This recalculation uses published errors for 281 samples with unit gain. It does not rerun either simulation or estimate population performance.</p><a href="groups.csv" download>Download the four sums per record</a>'
@@ -165,8 +178,22 @@ function calculate(key,s){
 }
 function render(){
  for(let [k,v] of Object.entries(settings)){
- let el=get(k);el.value=v;if(el.type==="range")el.setAttribute("aria-valuetext",String(v))
- if(get(k+'Text'))get(k+'Text').value=+v.toPrecision(12)
+ let el=get(k)
+ if(k==='w')el.step=Number.isInteger(1000*v)?'0.001':'any'
+ el.value=v
+ if(el.type==='range')el.setAttribute('aria-valuetext',String(v))
+ if(get(k+'Text'))get(k+'Text').value=String(v)
+ }
+ if(activity==='weight'){
+ const {w,omit}=settings,link=new URL('index.html?lang=en&from=experiment#weights',labUrl)
+ link.searchParams.set('w',w)
+ link.searchParams.set('omit',omit)
+ get('openlab').href=link.href
+ const other=get('weightTransfer')?.querySelector('a')
+ if(other){
+ other.href=link.href
+ other.textContent='Compare errors in Lab at w = '+w+' ('+(omit?'record '+omit+' omitted':'all five records')+', new tab)'
+ }
  }
  get('present').textContent=document.body.classList.contains('present')?'Exit presentation':'Presentation mode'
  get('outcome').hidden=!shown
@@ -193,7 +220,8 @@ function render(){
  eq.querySelector('div').replaceChildren()
  document.querySelector('.assets + .feedback')?.replaceChildren()
  }
- remember(stateURL())
+ const link=stateURL()
+ remember(location.protocol==='file:'?new URL(link).hash:link)
 }
 function recordPlot(w,omit){
  let full=pooled(w).d,rows=m.groups.map(([a,b,c,d],i)=>{
@@ -234,6 +262,7 @@ window.addEventListener('hashchange',()=>{
   if(location.hash.startsWith('#contact?'))get('contact').scrollIntoView()
  })
 })
+window.addEventListener('pageshow',e=>{if(e.persisted&&location.hash.includes('?'))initBench()})
 initBench()
 
 let viewportSize=get('figurePlot').clientWidth

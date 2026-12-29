@@ -1,5 +1,5 @@
 MULE-M | CSV measurement dictionary
-Edition 1.0 | Website 1.6.0
+Edition 1.1 | Website 1.8.0 | Earlier edition 1.0, website 1.6.0
 
 Module 01. Isolated cell
 ------------------------
@@ -24,6 +24,35 @@ MULE-M-01-ms.csv | Mitchell–Schaeffer
 The two amplitude parameters have different physical dimensions.
 The stimulus columns report the value at each sample. param_amplitude
 records the pulse setting throughout the run.
+
+MULE-M-01-<model>-upstroke.csv | S1 slope measurements
+  model                  br or ms
+  slope_unit             mV/ms (BR) or 1/ms (MS)
+  S1_ms, window_ms       stimulus onset and interval length in ms
+  sample_ms, step_ms     recorded and internal sampling intervals in ms
+  sample_max, step_max   peak derivatives in the initial window
+  *_at_ms                time of each maximum from simulation start
+  captured               1 when the S1 response meets the capture criterion
+  recovery90_ms          time of recovery to the APD90 level
+  APD90_sample_ms        duration from the initial sampled maximum slope
+  late_upstroke          1 when a stronger pre-peak rise occurs later
+  late_sample_max        later sampled peak derivative, if applicable
+  duration_from_late_sample_ms
+                         duration from that rise to the same recovery
+
+Stimulus current contributes to the initial slope. A blank duration
+indicates that the measurement is unavailable. The 0.01 ms maximum is
+a discrete measurement. Keep the companion JSON with the unmodified CSV.
+The JSON identifies the software, source model, settings, units, byte
+count and SHA-256 if the browser supplies the digest function.
+
+MULE-M-01-profiles.csv and MULE-M-01-peak-differences.csv
+  The signal source remains MULE-M 1.8.2, revision 043102e. The companion
+  MULE-M-01-CSV-record.json identifies the producing website separately.
+  Voltages are in µV. Times, widths and APD90 are in ms. Peak differences
+  are profile 1 minus profile 2 before rounding. Peak search spans
+  180–560 ms. Export both CSVs and their record at unchanged settings.
+  These two JSON records document downloads and are not import sessions.
 
 Module 02. Tissue propagation
 -----------------------------
