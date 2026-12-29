@@ -56,8 +56,8 @@ function validLeads11(contacts,leads,factor){
  function decode(engine,x){
   const previous=['1.8.2','1.9.0','1.9.1','1.9.2','1.10.0','1.11.0','1.11.1','1.12.0','1.12.1','1.12.2']
   const historical=previous.includes(x.version)&&!('format' in x)&&!('producer' in x)
-  const website=x.producer===engine.producer&&[engine.producerVersion,'1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(x.version)
-  const laboratory=x.producer==='MULE-M'&&['1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version)
+  const website=x.producer===engine.producer&&[engine.producerVersion,'1.8.0','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(x.version)
+  const laboratory=x.producer==='MULE-M'&&['1.14.0','1.13.0','1.13.0-rc.3','1.13.0-rc.2','1.13.0-rc.1'].includes(x.version)
   check(x.method===engine.method&&(historical||x.format===engine.format&&(website||laboratory)))
   if('web_view' in x)check(x.web_view==='grid'&&(website||historical&&x.version==='1.8.2'))
   const ids=engine.profiles.map(p=>p.id),a=x.analysis,section=x.section

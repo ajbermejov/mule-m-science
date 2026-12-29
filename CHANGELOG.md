@@ -2,6 +2,13 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.9.0
+
+- The [privacy guide](licenses.html#privacy) explains how to clear local records in [MULE-M 1.14.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0) and which file to keep to reopen a registry.
+- The [forum](forum.html) links to the private reporting channels for the website and laboratory. The [reporting guide](SECURITY.md) explains how to describe a problem with synthetic data.
+- The [link preview](licenses.html#kcl) shows the KCL 01 heart at 202 ms. The [square preview](https://mule-m.org/wa/) opens the same home page.
+- Website 1.9.0 and laboratory 1.14.0 can exchange profile sessions. The [verification guide](reproducibility.html) lists compatible earlier versions.
+
 ## 1.8.0
 
 - Check cellular measurements against the integration step and compare tissue arrival times at fixed positions on five meshes. The J-point exercise compares the imposed and measured shifts.

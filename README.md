@@ -1,17 +1,24 @@
-# MULE-M scientific website 1.8.0
+# MULE-M scientific website 1.9.0
 
-[Download website 1.8.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.8.0/MULE-M-Science-1.8.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.8.0/MULE-M-Science-1.8.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.8.0)
+<a id="mule-m-scientific-website-180"></a>
+
+Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
+
+[Download website 1.9.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.0)
 
 <a id="website-172"></a>
-## Website 1.8.0
+<a id="website-180"></a>
+## Website 1.9.0
 
-Compare [tissue arrival times at fixed probes](tissue.html#spatial-refinement), check the imposed and measured shifts in the [J-point exercise](research-objectives.html#alignment) and exchange [profile sessions](cell.html#profiles?grid=1) with MULE-M 1.13.0. Use the [verification guide](reproducibility.html) to check a session. Record the software version, source model, settings and file checksums separately.
+The [privacy guide](licenses.html#privacy) explains which laboratory modules keep local files and results in memory and how to clear them. For a registry in module 19 or 20, save the PR19 JSON file and check the saved copy before restarting.
+
+Compare [tissue arrival times at fixed probes](tissue.html#spatial-refinement), check the imposed and measured shifts in the [J-point exercise](research-objectives.html#alignment) and exchange [profile sessions](cell.html#profiles?grid=1) with MULE-M 1.14.0. Use the [verification guide](reproducibility.html) to check a session. Record the software version, source model, settings and file checksums separately.
 
 The website keeps the original comparison open when you follow a laboratory link. For an older link without a view, select either the difference or both curves in the laboratory. Earlier releases may lack the current file format or return link.
 
 Extract all files together and open **index.html**. Start with [lead II](index.html#lead-ii), the [ventricular sections](research.html#v3) or the [interactive thorax](signals.html#thorax). The Lab links open advanced experiments over the network. The original measurements, references and archived book editions remain separate from this interface release.
 
-[Download MULE-M 1.13.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
+[Download MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
 
 The laboratory ZIP includes [Module 12 · Track A V3](track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
 
@@ -32,6 +39,15 @@ Use the [bilingual experiments](explorar.html?lang=en) to examine two measuremen
 MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates how electrical activity in the myocardium gives rise to the 12-lead electrocardiogram (ECG). This repository contains the website source code, teaching materials, and reference data for independent analysis.
 
 The [browser experiments](https://mule-m.org/laboratory.html#experiments) [compare T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), [measure ST displacement](https://mule-m.org/st.html), and [test how signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
+
+<details>
+<summary>Previous downloads</summary>
+
+[Download website 1.8.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.8.0/MULE-M-Science-1.8.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.8.0/MULE-M-Science-1.8.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.8.0)
+
+[Download MULE-M 1.13.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.13.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.13.0)
+
+</details>
 
 ## Additional experiments in 1.6.0
 
