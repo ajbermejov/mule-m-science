@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## Track A V3 · Path length and speed
+
+A new Module 12 activity links the science demonstration, guided exercise, free exploration and printable sheets. Students compare two path hypotheses and examine what happens at the limit of the allowed speed range. The existing lead weighting activity remains available.
+
 ## APD islands and layers · KCL r2
 
 Follow the two 1 ml controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources.

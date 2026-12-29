@@ -13,6 +13,7 @@ const catalog=[
  ['Module 08   Electrode placement and the 12-lead ECG','electrodes.html','Module 08 8 move electrodes 3569 electrode placement Reposition keyboard preview skin node cardiac heart thorax KCL LL node 4466 Wilson 12 leads local experiment simulation calculation'],
  ['Heart and thorax','index.html#thorax','Module 08 ECG leads and electrode potentials 8 twelve leads 12 derivations lead II at 202 203 ms Left lateral chest precordial Figure 1 KCL 01 Einthoven voltage 08 torso thorax electrodes Wilson terminal QRS I II III aVR aVL aVF V1 V2 V3 V4 V5 V6 ECG EKG'],
  ['Lead II at 202 and 203 ms','education.html#orientation','Module 08 Lead II at 202 ms Left lateral lead III exercise KCL 01'],
+ ['Module 12   Path length and speed','track-a.html','Module 12 Track A Two paths one travel time timing conduction velocity anatomy uncertainty identifiability tolerance model comparison guided practice free exploration worksheet instructor guide'],
  ['Classroom activities and worksheets','education.html#activities','Exercise activity student teacher worksheet answer solutions Teachers students worksheet handout printed activities practice answer keys instructor guides education'],
  ['Research objectives','research-objectives.html','Open clinical research questions collaboration studies methods'],
  ['Study protocols','research.html#projects','P1 P2 P3 protocols Research proposals three pilot studies priorities methods'],
