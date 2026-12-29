@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.7.2
+
+The contact columns and the bottom row of download and version links now follow the home page style. The email address stays underlined. Keyboard focus and pointer hover highlight individual controls. The laboratory links point to [MULE-M 1.12.2](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2). The scientific examples and model data are unchanged.
+
 ## 1.7.1
 
 Track A uses a vector wordmark and adjusts the reading size to match the other teaching pages without requesting fonts. The links to [the laboratory](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.1) open version 1.12.1. The scientific examples and model data are unchanged.

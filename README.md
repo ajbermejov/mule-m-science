@@ -1,11 +1,11 @@
-# MULE-M scientific website 1.7.1
+# MULE-M scientific website 1.7.2
 
-## Website 1.7.1
+## Website 1.7.2
 
 Extract all files together and open **index.html**. Start with [lead II](index.html#lead-ii), the [ventricular sections](research.html#v3) or the [interactive thorax](signals.html#thorax). The Lab links open advanced experiments over the network. The original measurements, references and archived book editions remain separate from this interface release.
 
 
-[Download MULE-M 1.12.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.1)
+[Download MULE-M 1.12.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.12.2/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.12.2)
 
 The laboratory ZIP includes [Module 12 · Track A V3](track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
 

@@ -207,3 +207,16 @@ body header .toprow nav:has(.lab) a{display:inline-flex}
 }
 
 @media screen{body #siteHeader .toprow nav:has(.lab) a{display:inline-flex}}
+
+/* Contact links are grouped by purpose. Retain the underlined address. */
+@media screen {
+  body footer#contact :is(.office,.credits) :is(a:not([href^="mailto:"]),button.inquiryLink):not(:hover,:focus-visible) {
+    color: var(--mx-footer-link);
+    text-decoration-line: none;
+  }
+  body footer#contact :is(.office,.credits) :is(a,button.inquiryLink):is(:hover,:focus-visible) {
+    color: var(--mx-hot);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+  }
+}
