@@ -1,5 +1,9 @@
 # MULE-M scientific website 1.6.0
 
+[Download MULE-M 1.11.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.11.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.11.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.11.1)
+
+The laboratory ZIP includes [Module 12 · Track A V3](track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
+
 [Study 130](estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
 
 [Estudio 130 en español](estudio130.html?lang=es) · [Cuatro experimentos](explorar130.html?lang=es)
