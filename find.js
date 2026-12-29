@@ -5,6 +5,7 @@ const catalog=[
  ['Module 05   Equations for the 12 ECG leads','formation.html','Module 05 Formation of the 12 leads twelve electrode potentials ECG lead equations reference arm exchange Wilson matrix RA LA RL WCT module 08'],
  ['Module 12   Lead selection and model ranking','selection.html','Module 12 PTB-XL fifteen pairs of limb leads metrics Pearson MAE RMSE sensitivity KCL Gerach'],
  ['Ventricular gradient and APD90','gradient.html','O’Hara Rudy ORd 44 beats Problem 47 integral bipolar Gx activation marker'],
+ ['APD islands and layers · Five KCL torsos','apd-islands.html#anatomy','APD islands layers KCL ventricular repolarization aVF V3 mesh refinement signed area islas capas anatomías'],
  ['Recovery maps and ECG nonuniqueness','inverse.html','Inverse problem recovery I11-A sensitivity RMS bounds lead tolerance'],
  ['T waves in all 12 leads','cell.html#profiles?grid=1','Module 01 twelve leads print comparison A4 Letter common scale signed peaks Endo M Epi APD90 T wave compare profiles grid import session CSV SVG'],
  ['ST displacement in twelve leads','st.html','Synthetic transient ischemia injury vector ST segment elevation depression 12 lead recovery J reference CSV'],
