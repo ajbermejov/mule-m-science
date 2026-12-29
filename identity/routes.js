@@ -1,0 +1,20 @@
+'use strict';
+(() => {
+  const historical = new Set(["siteHeader", "openFinder", "openNav", "finder", "find", "closeFind", "findStatus", "findList", "shade", "side", "modules", "closeNav", "main", "gx-estudio", "st-estudio", "thorax", "thoraxTitle", "place08", "openRecord", "m8-reset", "project", "case08", "m8-play", "m8-slow", "m8-back", "m8-forward", "m8-timeBox", "m8-track", "channel", "m8-stage", "m8-stagebox", "m8-scene", "m8-surface", "m8-labels", "m8-loading", "m8-view", "m8-hint", "m8-closer", "m8-farther", "m8-home", "m8-failure", "m8-retry", "m8-myokey", "m8-skinkey", "m8-negative", "m8-limit", "m8-extra", "m8-alpha", "m8-opacity", "m8-percent", "m8-isolines", "m8-lines", "m8-overlay", "m8-atlas", "m8-pins", "m8-uniform", "m8-constant", "m8-positive", "m8-reference", "m8-camera", "m8-left", "m8-right", "m8-tilt", "m8-up", "m8-down", "equation", "m8-eq", "m8-leadName", "m8-sample", "m8-reading", "m8-terms", "openRow", "m8-status", "predictLead", "m8-operands", "m8-chart", "m8-prompt", "m8-step", "m8-polarity", "m8-gridToggle", "m8-overview", "fixedScale", "m8-grid", "record08", "recordValue", "m8-download", "pngStatus", "table08", "tableReading", "method08", "m8-example", "m8-solve", "m8-answer", "reconstruct08", "model10", "ten-title", "wire", "field", "heart", "surface", "ten-instruction", "rotation-unit", "turn", "ten-degrees", "ten-left", "ten-right", "restore", "ten-fault", "ten-retry", "ecg", "lead", "reading", "paused", "stitle", "sdesc", "small", "big", "probe", "spot", "instant", "play", "previous", "next", "saveBeat", "beatMsg", "track-a", "scientific-collaborators", "collaborators-title", "contact", "prepareInquiry", "requestRights", "inquiry", "intent", "requestScope", "requestedMaterial", "decision", "draft", "letter", "openEmail", "closeInquiry", "projection", "projectionTitle", "answerToggle", "maskReading", "screenToggle", "leaveProject", "projectDisplay", "projectControls", "projectMessage"]);
+  const scopes = {research:'research.html', education:'signals.html#thorax', experiments:'laboratory.html#experiments', publications:'publications.html', about:'about.html', profiles:'cell.html#profiles', torax:'signals.html#thorax'};
+  function resolve() {
+    const [id, tail] = location.hash.slice(1).split('?');
+    if (!id || id==='contact' || id==='main') return;
+    let path=Object.hasOwn(scopes,id)?scopes[id]:historical.has(id)?'signals.html#'+id:null;
+    if (!path) return;
+    const dest=new URL(path,location.href);
+    const args = new URLSearchParams(location.search);
+    for(const [key,value] of new URLSearchParams(tail)) if(key==='show')args.append(key,value); else args.set(key,value);
+    const keep=new URLSearchParams();
+    for(const [key,value] of args)if(/^(?:yaw08|tilt08|map08|zoom08|opacity08|atlas08|contours08|fixed08|labels08|thorax|t08|lead|ms|mesh|rotate|view|grid|zone|background|active|visible|kind|A|B|zoom|present|first|last|metric|pair|channel|offset|fraction|clock|scale|lang|show|w|omit|mode|at|digits|case)$/.test(key)&&/^[-a-zA-Z0-9_.]{1,24}$/.test(value))keep.append(key,value);
+    if(keep.size)dest.hash+=('?'+keep);
+    location.replace(dest);
+  }
+  resolve();
+  window.addEventListener('hashchange',resolve);
+})();

@@ -1,0 +1,209 @@
+/* Institutional navigation and reading surfaces. Scientific legends keep their native scales. */
+@media screen {
+:root{--ink:var(--mx-ink);--text:var(--mx-ink);--navy:var(--mx-footer);--deep:var(--mx-blue);--blue:var(--mx-blue);--orange:var(--mx-orange);--accent:var(--mx-orange);--muted:var(--mx-muted);--dim:var(--mx-muted);--rule:#94989b;--line:#c9ccce;--title:var(--mx-type);--serif:var(--mx-type);--sans:var(--mx-type);--mono:var(--mx-mono);--mx-edge:clamp(18px,1.8vw,32px);--mx-height:clamp(60px,4.9vw,74px)}
+html body{font-family:var(--mx-type);color:var(--mx-ink);background:white}
+body>header,body header#siteHeader,body #mast>.mast{background:var(--mx-wine);color:#fff}
+body :is(header,.mxEnd,.mxFooter) a.brand{display:inline-flex;align-items:center;color:#fff;text-decoration:none;letter-spacing:normal;gap:8px;white-space:nowrap;line-height:1}
+body :is(header,.mxEnd,.mxFooter) .brand .mxPulse{width:clamp(35px,3vw,45px);height:auto;color:#fff;flex:none;margin:0}
+body :is(header,.mxEnd,.mxFooter) .brand b{font:800 clamp(33px,2.85vw,42px)/1 var(--mx-brand-type);letter-spacing:.002em;margin-top:-3px}
+body :is(header,.mxEnd,.mxFooter) .brand .mxName{display:block;color:white;font:570 clamp(12px,1.02vw,15px)/1.18 var(--mx-identity-type);letter-spacing:-.013em;margin-left:.5vw}
+body #siteHeader .toprow{min-height:var(--mx-height);width:100%;padding:0 0 0 var(--mx-edge);gap:0 1.65vw;justify-content:space-between}
+#siteHeader .toprow nav{gap:clamp(13px,1.78vw,32px);margin-inline:auto}
+#siteHeader .toprow :is(nav a,#openFinder){font:520 clamp(.89rem,1.1vw,1rem)/1.24 var(--mx-type);color:white;min-height:42px}
+#siteHeader .toprow nav a[aria-current],#siteHeader .toprow nav a.sectionActive{box-shadow:inset 0 -3px var(--mx-hot)}
+#siteHeader .toprow a.lab{align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:48px;color:white;font:600 clamp(15px,1.16vw,18px)/1.2 var(--mx-type);border-radius:0;background:var(--mx-scarlet);border:0;padding:0 clamp(14px,2.1vw,36px);text-decoration:none}
+#siteHeader .toprow .lab:hover{background:#a40929}
+body header :is(.head,.bar,.top,.mast){flex-wrap:wrap}
+body header :is(.head,.bar,.top,.mast) :is(.scope,#domain,.edition,.up){color:#fff}
+body header .head .edition{display:flex;align-items:center;gap:4px}
+body header .head .edition a{min-height:36px;font-weight:550;font-size:.95rem}
+body[data-host] header nav a,body header .mast .links a{color:white}
+body header nav :is(a,button):hover,#siteHeader .toprow nav :is(a,#openFinder):hover{color:var(--mx-hot);text-decoration:underline}
+body #siteHeader .toprow #openNav{border:0;background:none;color:white;padding:.1rem .75rem;min-height:46px;font:550 1.3rem/1 var(--mx-type)}
+body #siteHeader .toprow #openFinder{min-width:42px}
+body #siteHeader .toprow #openFinder svg{display:inline-block}
+body #siteHeader .toprow #openFinder[hidden]{display:none}
+body #side,body.drawer #side{background:var(--mx-web-sidebar)}
+#side #modules{font:430 .95rem/1.35 var(--mx-type);display:flex;align-items:stretch;flex-direction:column;gap:0}
+#side #modules :is(h2,.mxAsk,#mxShort){font:630 clamp(.91rem,1.1vw,1rem)/1.28 var(--mx-identity-type);letter-spacing:-.014em;text-align:left;color:var(--mx-ink);margin:0 0 .58em}
+#modules .mxAsk{background:none;border:none;padding:0}
+#side #modules .mxAsk span{background:white;border:1px solid #d5d5d3;font:400 .93rem/1.3 var(--mx-type);display:block;text-align:left;padding:.7rem;margin:10px 0 16px;color:#505356}
+#side #modules .mxAsk:hover span{border-color:var(--mx-orange)}
+#side #modules details{padding:0;border-top:1px solid #c8caca}
+#side #modules details details{margin-left:10px;border:0}
+#side #modules summary{font:560 .96rem/1.32 var(--mx-type);padding:.66em 22px .66em 0;list-style-type:none}
+#side #modules summary::after{top:7px;right:2px;font-weight:400}
+#side #modules summary span{display:inline;font:.84rem var(--mx-mono);color:var(--mx-muted);margin-left:3px}
+#side #modules a{font:450 .93rem/1.3 var(--mx-type);color:var(--mx-ink);padding:7px 0 7px 12px}
+#side #modules a span{color:var(--mx-muted)}
+#side #modules details[open]>summary,#side #modules a[aria-current]{color:var(--mx-red);font-weight:620;background:none}
+#side #modules a[aria-current]{box-shadow:inset 3px 0 var(--mx-red)}
+#side #modules :is(a,summary,button):hover{color:var(--mx-orange);background:none;text-decoration:underline;text-underline-offset:3px}
+#side #modules p{margin:8px 0 12px;font-size:.87rem;color:var(--mx-muted)}
+#side #modules p a{display:inline;color:var(--mx-blue);padding:0;text-decoration:underline}
+#side #modules .mxAll{font-weight:580;color:var(--mx-blue);border-top:1px solid #c8caca;padding:12px 0;margin-bottom:1rem}
+#side #modules #mxShort{display:block;margin:auto calc(-1 * var(--mx-edge)) 0;background:var(--mx-web-contact);padding:20px var(--mx-edge)}
+#side #modules #mxShort span{display:block;font:480 .94rem var(--mx-type);color:var(--mx-contact-name);margin-top:.45rem}
+#side #modules [hidden]{display:none!important}
+#finder.wrap{padding:16px 0}
+#finder :is(input,button){font-family:var(--mx-type)}
+#finder #findList a{color:var(--mx-blue)}
+#finder #findList a:hover{color:var(--mx-orange);background:none}
+#finder #closeFind,#side #closeNav{background:var(--mx-red);border-color:var(--mx-red);color:white;font-weight:550}
+#side #closeNav{align-self:end}
+body main :is(h1,h2,h3){font-family:var(--mx-type);letter-spacing:-.023em}
+body:not(.present) main h1,body:not(.present) .shell #main h1{font:630 clamp(1.49rem,1.93vw,1.88rem)/1.17 var(--mx-type);letter-spacing:-.03em}
+body:not(.present) main :is(.intro,.reading,.block,.article) h2,body:not(.present) main>section>h2,body:not(.present) .shell main.prosepage h2{font:625 clamp(1.24rem,1.53vw,1.52rem)/1.24 var(--mx-type)}
+body:not(.present) .shell main.wb h2{font:625 1.09rem/1.27 var(--mx-type)}
+body main :is(input,button,select,textarea,summary){font-family:var(--mx-type)}
+body main :is(input,select){accent-color:var(--mx-red)}
+body main input[type=range]:is(:focus,:hover,:active){accent-color:var(--mx-orange)}
+body main :is(button.primary,a.primary,.cta.primary,button[aria-pressed=true],button[aria-selected=true],a.go):not(:disabled,.mxScene *,figure *,[data-lead]){color:white;background:var(--mx-red);border-color:var(--mx-red)}
+body main :is(button.primary,a.primary,.cta.primary,button[aria-pressed=true],button[aria-selected=true],a.go):not(:disabled,.mxScene *,figure *,[data-lead]):hover{background:var(--mx-orange);border-color:var(--mx-orange)}
+body main .labnav a[aria-current],body main .labnav a[aria-current] span{color:var(--mx-red);border-color:var(--mx-red)}
+body main .labnav a:hover,body main a:not(.primary,.cta,.btn,.go,.mxScene *,#forum *,[class]):hover{color:var(--mx-orange)}
+body main :is(p,li,.reading,.actions,.files,.noticebox,.menulinks) a:not([class],.mxScene *,#forum *,figure *):not(:hover){color:var(--mx-blue)}
+body main a[href^="mailto:"]{color:var(--mx-ink);text-decoration:underline}
+body :is(main,#modules,#finder) :focus-visible{outline:3px solid var(--mx-orange);outline-offset:3px}
+body :is(header,footer,.mxEnd,.mxScene,.scenario,#forum) :focus-visible{outline:3px solid var(--mx-hot);outline-offset:2px}
+body #siteHeader :focus-visible{outline-offset:-3px}
+body #side #modules :focus-visible{outline-offset:-2px}
+body footer,body footer#contact,body .mxEnd{background:var(--mx-footer);color:var(--mx-footer-text);border:0}
+body footer :is(.foot,.row,.credits,.correspondence){color:var(--mx-footer-text)}
+body footer:not(#contact) a,body #contact :is(.office,.credits,.composer) a,body .mxEnd a{color:var(--mx-footer-link);text-underline-offset:.2em}
+body footer#contact :is(.office,.credits,.composer) a[href^="mailto:"],body .mxEnd a[href^="mailto:"]{color:white;text-decoration:underline}
+body footer#contact .office a[rel=author]{color:white}
+body footer#contact .office h2{font-family:var(--mx-identity-type)}
+body footer#contact :is(.office,.credits,.composer) a:hover,body footer#contact .inquiryLink:hover,body .mxEnd a:hover{color:var(--mx-hot)}
+body footer#contact .mxFooter{margin:5px 0 24px}
+body footer#contact .mxFooter a.brand b,body .mxEnd a.brand b{font-size:35px}
+body .mxEnd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 4%;gap:16px;font:400 .95rem/1.5 var(--mx-type)}
+body :is(footer#foot,footer.wrap){width:100%;padding:20px 4%;margin-bottom:0}
+body.mxSheet header{padding:16px;border:0}
+body.mxSheet .mxSheetBrand{margin-bottom:12px}
+body.mxSheet footer{padding:1rem}
+body.mxSheet main h2{font-size:1.08rem}
+body.mxContinue{margin:0}
+body.mxContinue header{padding:1rem}
+body.mxContinue main{padding:2rem}
+body.mxContinue main a{color:var(--mx-blue)}
+}
+@media screen and (min-width:1121px){
+ body:not(.present):not(.drawer) .shell{display:grid;grid-template-columns:clamp(228px,21.2vw,314px) minmax(0,1fr);width:100%;gap:0}
+ body:not(.present) .shell #side{display:block;padding:0;border:0}
+ body:not(.present) #side #modules{position:sticky;top:0;padding:22px var(--mx-edge) 0;max-height:100vh;min-height:min(610px,100vh);overflow-y:auto;scrollbar-width:thin}
+ body:not(.present) .shell #main{width:95%;min-width:0;margin-inline:auto}
+ body #siteHeader .toprow #openNav,body #side #closeNav,body #siteHeader .toprow #openFinder{display:none}
+}
+@media screen and (max-width:1120px){
+ #side #modules .mxAsk{display:none}
+ body #siteHeader .toprow :is(#openFinder,.lab){margin-left:auto}
+ body #siteHeader .toprow nav{margin-left:auto;margin-right:0}
+ body #siteHeader .toprow nav a{display:none}
+ body #siteHeader .toprow nav a.secondary,body #siteHeader .toprow nav a.lab{display:inline-flex}
+ body #siteHeader .toprow .lab{margin-left:12px}
+ body header .toprow nav:has(.lab){gap:.7rem;flex-wrap:wrap}
+ body header .toprow nav:has(.lab) a{display:inline-flex}
+}
+@media screen and (max-width:780px){
+ body #siteHeader .toprow{padding-left:12px}
+ body :is(header,.mxEnd,.mxFooter) .brand b{font-size:29px}
+ body :is(header,.mxEnd,.mxFooter) .brand .mxPulse{width:32px}
+ body :is(header,.mxEnd,.mxFooter) .brand .mxName{font-size:11px;margin-left:2px}
+ body #siteHeader .toprow #openFinder{font-size:0;gap:0}
+ body #siteHeader .toprow .lab{margin-left:0;padding:0 10px}
+ body header .head{padding-top:12px}
+ body #siteHeader .toprow nav:has(.lab){margin-left:0;gap:.45rem}
+ body #siteHeader .toprow nav:has(.lab) a{padding:0 8px 0 0}
+ body #siteHeader .toprow nav:has(.lab) a.lab{padding:0 10px}
+}
+@media screen and (max-width:520px){
+ body :is(header,.mxEnd,.mxFooter) a.brand{gap:5px}
+ body :is(header,.mxEnd,.mxFooter) .brand b{font-size:24px}
+ body :is(header,.mxEnd,.mxFooter) .brand .mxPulse{width:25px}
+ body :is(header,.mxEnd,.mxFooter) .brand .mxName{font:570 10px/1.13 var(--mx-identity-type);white-space:normal;max-width:9.5em}
+ body #siteHeader .toprow{padding-left:9px;column-gap:0}
+ body #siteHeader .toprow #openNav{padding-inline:9px}
+ body #siteHeader .toprow #openFinder{min-width:34px}
+ body #siteHeader .toprow .lab{padding-inline:6px;font-size:14px}
+ body header .head :is(.edition,.lng){margin-left:auto}
+}
+@media screen and (max-width:360px){
+ body #siteHeader .toprow .brand .mxName{max-width:8.6em}
+ body #siteHeader .toprow .brand b{font-size:22px}
+ body #siteHeader .toprow .brand .mxPulse{width:22px}
+ body #siteHeader .toprow #openFinder{min-width:30px}
+ body #siteHeader .toprow #openNav{padding-inline:6px}
+}
+@media print{body .mxEnd,body .mxFooter,body .mxSheetBrand,body #side{display:none!important}}
+@media (prefers-reduced-motion:reduce){body :is(header,#modules,#finder,footer) *{animation:none!important;transition:none!important}}
+@media screen {
+body header.bar{background:var(--mx-wine)}
+body .bar .headerAction{position:static}
+body .brand .mxName{border:0;padding:0}
+body header .bar .brand svg.mxPulse{display:block}
+body.site .bar .top .brand{min-width:max-content}
+body.site .bar .top nav{flex-wrap:wrap}
+body.site .hero .btn:not(.subtle){background:var(--mx-red)}
+body.site .hero .btn:not(.subtle):hover{background:var(--mx-orange)}
+body.site main :is(.textLink,.rows a){color:var(--mx-blue)}
+body.site .hero .intro{font-size:clamp(1rem,1.18vw,1.125rem)}
+body.site main .kicker,body.site h1 span{color:var(--mx-ink)}
+#kcl-tabs [aria-selected=true]{background:var(--mx-red);color:white}
+body #side #modules{flex-wrap:nowrap}
+body #side #modules>*{flex:0 0 auto}
+body #side #modules summary{color:var(--mx-ink)}
+body #side #modules details>summary::after{content:'+';color:var(--mx-ink)}
+body #side #modules details[open]>summary::after{content:'−';color:var(--mx-red)}
+body #side #modules details details{border-left:1px solid #adb2b4;padding-left:13px;margin-left:6px}
+body #side #modules details details summary{font-size:.9rem}
+body #side #modules details details a{font-size:.88rem}
+body #side #modules details details summary span{font-size:.79rem}
+body #side #modules .mxAsk{font:630 clamp(.91rem,1.1vw,1rem)/1.28 var(--mx-identity-type)}
+body #side #modules #mxShort{margin-top:auto}
+body #side #modules #mxShort span{color:var(--mx-contact-name)}
+body #side #modules #mxShort:focus-visible{outline-offset:-4px}
+body #side #modules #closeNav:hover{background:white;color:var(--mx-orange)}
+body main#main :is(h1,h2,h3):not(.mxScene *,#forum *,figure *),body main .intro .lead{color:var(--mx-ink)}
+body main #experiments :is(strong,b){color:var(--mx-blue)}
+body main #experiments span{color:var(--mx-ink)}
+body main #experiments small{color:var(--mx-muted)}
+body main #experiments a:hover strong{color:var(--mx-orange);text-decoration:underline}
+body #main :is(.edu-task>.label,.edu-key,.kicker,.labEdition,.workhead .label,.intro>.label){color:var(--mx-muted)}
+body #main #orientation summary{color:var(--mx-ink)}
+body #main input[type=range]{accent-color:var(--mx-red)}
+body #main input[type=range]:is(:focus,:hover,:active){accent-color:var(--mx-orange)}
+body #main .edu-lab{border-top-color:var(--mx-ink)}
+body #main .edu-table tr[aria-current]{background:#f9edf0;box-shadow:inset 3px 0 var(--mx-red)}
+body #projection .projectBar,body #projection .projectActions button{background:var(--mx-wine)}
+body #projection .projectActions button:hover{color:var(--mx-hot);border-color:currentColor}
+body #projection .projectActions button:focus-visible{outline-color:var(--mx-hot)}
+body header .toprow nav:has(.lab) a{display:inline-flex}
+}
+@media screen and (min-width:1121px){
+ body:not(.present) #side #modules{min-height:calc(100svh - var(--mx-height));height:calc(100svh - var(--mx-height))}
+}
+@media screen and (max-width:520px){
+ body #siteHeader .toprow .brand .mxName{max-width:9.5em}
+ body :is(.mxEnd,.mxFooter) a.brand b{font-size:28px}
+ body #siteHeader .toprow nav:has(.lab){width:100%;margin-top:5px}
+ body #siteHeader .toprow:has(nav .lab){padding-top:7px}
+}
+@media screen and (max-width:360px){
+ body #siteHeader .toprow .brand .mxName{max-width:9.35em}
+}
+@media screen{
+ body #main .repStudies{background:#f3f3f2;border-left-color:var(--mx-wine)}
+ body #main .repStudies a,body #main .repStudies a:first-child{color:var(--mx-blue)}
+ body #main .repStudies a:hover{color:var(--mx-orange)}
+ body.site main .split h2{font:625 clamp(1.24rem,1.53vw,1.52rem)/1.24 var(--mx-type)}
+ body #contact .mxFooter a.brand{color:white}
+ body #contact .copy{background:var(--mx-red);color:white}
+ body #contact .copy:hover{background:var(--mx-orange);color:white}
+ body #contact #closeInquiry,body #contact .inquiryLink,body #contact .composer summary{color:var(--mx-footer-link)}
+ body #siteHeader .toprow #openFinder:focus-visible,body #siteHeader .toprow #openNav:focus-visible{outline-offset:-3px}
+ body #modules details>summary:hover,body #modules details[open]>summary:hover{color:var(--mx-orange)}
+ body main .mxScene :focus-visible{outline-color:var(--mx-hot)}
+}
+
+@media screen{body #siteHeader .toprow nav:has(.lab) a{display:inline-flex}}

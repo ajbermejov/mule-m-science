@@ -2,6 +2,10 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.7.0
+
+The home page links ventricular activity to leads I, aVF and V6. Compare simulated V3 traces in [Research](research.html#v3) and inspect limb potentials in [Education](education.html#torso-ii). The [interactive torso](signals.html#thorax) retains the previous camera controls. Laboratory 1.12.0 accepts public simulation settings. The model data and archived editions are unchanged.
+
 ## Laboratory download · 1.11.1
 
 [Download MULE-M 1.11.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.11.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.11.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.11.1)

@@ -19,17 +19,17 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge=tr('ST–T y Gₓ','ST–T and Gₓ');
 function shell(){
- const version=['lab','explore'].includes(page)?'1.11.0':'1.6.0';
+ const version=['lab','explore'].includes(page)?'1.12.0':'1.7.0';
  const other=tr('en','es');
  const url=new URL(location.href);url.searchParams.set('lang',other);
  if(['student','teacher'].includes(page))url.pathname=url.pathname.replace(/-(en|es)\.html$/,'-'+other+'.html');
  $('top').innerHTML=`<a href="#main" class="skip">${tr('Saltar al contenido','Skip to content')}</a><div class="wrap head">
- <a class="brand" href="${path('home')}"><img src="${assets}web/m.svg" alt="" width="34" height="34">MULE-M</a>
- <div class="edition">${['lab','explore'].includes(page)?words.lab:tr('Web científica','Science')} <strong>${version}</strong></div>
+ <a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
+ <div class="edition"><a href="${path('home')}">ST–T</a> ${['lab','explore'].includes(page)?words.lab:tr('Web científica','Science')} <strong>${version}</strong></div>
  <nav aria-label="${tr('Principal','Main')}">${['lab','edu','evidence','study'].map(k=>link(k,['study','evidence'].includes(k)&&guided?words[k]+tr(' · soluciones',' · answers'):words[k],'',k==='lab'&&guided?'&predict=1&zoom=early':'')).join('')}</nav>
  <a class="lng" id="lng" lang="${other}" href="${url.href}" hreflang="${other}" aria-label="${tr('Switch to English','Cambiar a español')}">${other.toUpperCase()}</a></div>`;
- const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')} 1.11.1 (EN)</a>`;
- const baseWeb=area==='app'?'':`<a href="${area?'':'web/'}index.html">${tr('Web científica','Science website')} 1.6.0 (EN)</a>`;
+ const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')} 1.12.0 (EN)</a>`;
+ const baseWeb=area==='app'?'':`<a href="${area?'':'web/'}index.html">${tr('Web científica','Science website')} 1.7.0 (EN)</a>`;
  const hint=tr('Material de docencia e investigación.','For teaching and research.');
  $('bottom').innerHTML=`<div class="wrap foot"><div><b>MULE-M · ${badge}</b><br>${tr('Señales simuladas para docencia e investigación. Sin uso clínico.','Simulated signals for teaching and research. No clinical use.')}<br><small>${hint}</small></div><div class="inline"><a href="${area?'explorar.html':'index.html'}?lang=${lang}">${tr('Ambos estudios','Both studies')}</a><a href="${area?(area==='app'?'estudio-gx.html':'vasos.html'):'web/vasos.html'}?lang=${lang}">Gₓ · ${tr('Carga constante','Fixed charge')}</a>${baseLab}${baseWeb}<a href="${assets}datos/creditos.txt">${tr('Créditos','Credits')}</a></div></div>`;
  document.title=words[page]+' · ST–T | MULE-M '+version;

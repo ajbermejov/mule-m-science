@@ -1,0 +1,1631 @@
+body{margin:0}html{scroll-padding-top:14px}
+/* Typography and controls only. Figure keys keep their own scales. */
+:root {
+  --mx-wine:#670322;
+  --mx-scarlet:#c91538;
+  --mx-red:#b10f32;
+  --mx-blue:#0040bd;
+  --mx-orange:#b43900;
+  --mx-green:#00694a;
+  --mx-hot:#ffb481;
+  --mx-rec:#91ebc0;
+  --mx-type:"Plex",Arial,sans-serif;
+  --mx-mono:"Plex Mono",monospace;
+  --mx-ink:#191a1c;
+  --mx-muted:#505356;
+  --mx-rail:#f3f3f2;
+  --mx-hair:#d6d6d4;
+}
+
+
+/* Compact signatures next to a text label in the lab. */
+footer svg.mx-emblem, header a svg.mx-emblem{display:inline-block;font-size:inherit;width:1.75em;height:auto;vertical-align:-.09em;margin-right:.38em;flex:none}
+header a svg.mx-emblem{width:1.6em;color:inherit}
+
+
+/*Copyright 2019 IBM Corp. All rights reserved. IBMPlexSans-Italic[wdth,wght].ttf: Copyright 2019 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:'Plex';src:url(plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
+/*Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:'Barlow';src:url(barlow.woff2) format('woff2');font-weight:800;font-display:swap}
+/*Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:'Plex Mono';src:url(plex-mono.woff2) format('woff2');font-weight:400;font-display:swap}
+
+#mx-institute{--wine:var(--mx-wine);--scarlet:var(--mx-scarlet);--paper:#fff;--ink:#191a1c;--sidelight:#f3f3f2;--faint:#d6d6d4;--accent:var(--mx-red);--type:'Plex',Arial,sans-serif;--mono:'Plex Mono',monospace;container:mxhome / inline-size;width:100%;margin:0 auto;background:var(--paper);color:var(--ink);font:400 16px/1.48 var(--type);color-scheme:light;letter-spacing:normal;text-align:left;-webkit-font-smoothing:antialiased;isolation:isolate}
+#mx-institute,#mx-institute *{box-sizing:border-box}
+#mx-institute [hidden]{display:none!important}
+#mx-institute :is(h1,h2,h3,p,section,figure,nav,header,article,aside,main,footer){padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-align:left;background:none;border:0}
+#mx-institute :is(a,button,summary){text-underline-offset:3px;text-decoration-color:var(--scarlet);text-decoration-thickness:1px;color:inherit}
+#mx-institute :is(a,button,summary):hover{color:var(--accent);text-decoration-thickness:2px}
+#mx-institute :is(button,input){margin:0;box-shadow:none;background:none;border-radius:0;padding:0;border:0;font:inherit;color:inherit;min-width:0;height:auto}
+#mx-institute button{display:inline-flex;align-items:center;justify-content:center;flex:none}
+#mx-institute .symbol{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;display:inline-block;flex:none;vertical-align:middle}
+#mx-institute :is(button,a,summary){-webkit-tap-highlight-color:rgba(207,17,45,.11)}
+#mx-institute .cap,#mx-institute .arrange{--side:clamp(265px,26.6cqw,430px);--edge:clamp(20px,2.4cqw,46px);--inset:clamp(16px,1.66cqw,36px);--capheight:clamp(80px,6.6cqw,106px)}
+#mx-institute .cap{height:var(--capheight);background:var(--wine);color:white;display:flex;align-items:stretch}
+#mx-institute .cap a{display:flex;align-items:center;color:inherit;text-decoration:none}
+#mx-institute .signature{padding-left:var(--edge);gap:10px;width:var(--side);flex:none}
+#mx-institute .signature b{font:800 clamp(38px,3.55cqw,58px)/1 'Barlow',sans-serif;letter-spacing:.002em;margin-top:-3px}
+#mx-institute .mark{width:clamp(40px,3.85cqw,62px)}
+#mx-institute .major{margin-left:var(--inset);padding-right:var(--inset);display:flex;flex:1;align-items:center;gap:clamp(15px,2.08cqw,46px);font-size:clamp(15px,1.22cqw,20px);font-weight:550}
+#mx-institute .major a{padding:10px 0}
+#mx-institute .major a:hover{text-decoration:underline;text-decoration-color:#ff8a93;text-underline-offset:6px}
+#mx-institute .openlab{justify-content:center;margin-left:auto;padding:0 2cqw;gap:1.15cqw;white-space:nowrap;background:var(--scarlet);font-weight:600;font-size:clamp(16px,1.32cqw,22px);transition:background .16s}
+#mx-institute .openlab:hover{background:#a40929}
+#mx-institute .openlab svg{width:1em;height:1em;transition:transform .2s}
+#mx-institute .openlab:hover svg{transform:translateX(3px)}
+#mx-institute .toggle,#mx-institute .inmenu{display:none}
+#mx-institute .arrange{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+#mx-institute #mx-narrow{background:#e8e9e9}
+#mx-institute .rail{position:sticky;top:0;padding:clamp(30px,3.2cqw,64px) var(--edge) clamp(27px,2.6cqw,54px);min-height:clamp(590px,52cqw,840px);display:flex;flex-direction:column;gap:clamp(30px,3.4cqw,68px);font-size:clamp(15px,1.22cqw,19px)}
+#mx-institute .rail :is(h2,label),#mx-institute #mx-contact h2{display:block;color:var(--ink);font-weight:650;line-height:1.3;font-size:1.04em;margin-bottom:.75em}
+#mx-institute .rail .field{display:flex;align-items:center;min-height:clamp(54px,4.7cqw,78px);padding:0 1em;gap:.8em;background:white;box-shadow:0 3px 14px #25000615}
+#mx-institute .field>.symbol{width:1.48em;height:1.48em;color:var(--scarlet)}
+#mx-institute .field input{background:transparent;flex:1 1 0;width:0;height:3em;font-size:max(16px,1em)}
+#mx-institute .field input::placeholder{color:#696869;opacity:1}
+#mx-institute .field:focus-within{box-shadow:0 0 0 2px var(--wine)}
+#mx-institute .clear{width:38px;height:44px;margin-right:-10px}
+#mx-institute .found{font-size:.92em;color:#514e50;margin-top:1.2em}
+#mx-institute .list a{display:block;line-height:1.28;margin-top:.85em}
+#mx-institute .frequent{display:flex;align-items:start;flex-flow:column;gap:.48em}
+#mx-institute .frequent h2{margin-bottom:.24em}
+
+#mx-institute #mx-contact{margin-top:auto;font-size:.97em;line-height:1.65}
+#mx-institute #mx-contact h2{font-size:1.055em;font-weight:650;margin-bottom:.64em;letter-spacing:-.02em}
+#mx-institute #mx-contact .person{display:block;width:fit-content}
+#mx-institute main{min-width:0;padding:var(--inset);--read:clamp(16px,1.35cqw,23px)}
+#mx-institute canvas{display:block;max-width:none;max-height:none;min-width:0;min-height:0}
+#mx-institute :is(.heartmotion,.art canvas){width:100%;height:100%}
+#mx-institute .heartmotion{cursor:grab;touch-action:pan-y}
+#mx-institute .heartmotion:active{cursor:grabbing}
+#mx-institute .hold svg{height:16px;width:16px;fill:currentColor}
+#mx-institute #mx-credit{background:var(--paper);position:absolute;bottom:12px;left:12px;right:12px;padding:20px 46px 20px 22px;max-width:505px;box-shadow:0 2px 20px #0001;font-size:15px;line-height:1.42;z-index:2}
+#mx-institute #mx-credit p{margin-top:.5em}
+#mx-institute .closecredits{position:absolute;right:0;top:0;width:44px;height:44px}
+#mx-institute h1{font-size:clamp(28px,2.6cqw,48px);font-weight:630;line-height:1.13;letter-spacing:-.037em;margin:0 0 .36em;text-wrap:balance}
+#mx-institute .heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);padding:clamp(14px,1.28cqw,27px) 0 clamp(17px,1.6cqw,35px)}
+#mx-institute .heading h2{font-size:clamp(25px,2.15cqw,42px);line-height:1.2;letter-spacing:-.042em;font-weight:660}
+#mx-institute .heading .symbol{width:1.1em;height:1.1em;color:var(--accent)}
+#mx-institute .studies,#mx-institute .course{display:grid;grid-template-columns:1fr 1fr;gap:var(--inset);font-size:var(--read)}
+#mx-institute .art{aspect-ratio:1.86;overflow:hidden;background:#ece9e6}
+#mx-institute h3{margin:.65em 0 .38em;font-weight:615;letter-spacing:-.025em;font-size:clamp(21px,1.71cqw,34px);line-height:1.2}
+#mx-institute main .story{display:block;text-decoration:none}
+#mx-institute .story:hover h3{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.16em}
+#mx-institute .studies p{max-width:50ch}
+#mx-institute :is(.research,#mx-teaching){padding-bottom:clamp(34px,3.2cqw,63px)}
+#mx-institute .course h3{margin-top:0}
+#mx-institute .course nav{display:grid;align-content:start;margin-left:1cqw;gap:.55em}
+@container mxhome (max-width:1050px){
+ #mx-institute .major{gap:1.5cqw;font-size:14px}
+ #mx-institute .cap,#mx-institute .arrange{--side:252px;--edge:19px;--inset:16px;--capheight:72px}
+ #mx-institute .openlab{font-size:15px;padding:0 1.6cqw}
+ #mx-institute .rail{font-size:15px;min-height:560px}
+ #mx-institute .field{padding:0 .72em;gap:.55em}
+}
+@container mxhome (max-width:910px){
+ #mx-institute .major{gap:2cqw}
+}
+@container mxhome (max-width:779px){
+ #mx-institute .cap,#mx-institute .arrange{--edge:clamp(14px,3.6cqw,26px);--inset:var(--edge);--capheight:66px}
+ #mx-institute .major,#mx-institute #mx-narrow{display:none}
+ #mx-institute .arrange{display:block}
+ #mx-institute .toggle{display:flex;width:var(--capheight)}
+ #mx-institute .toggle:hover{color:white;background:#570018}
+ #mx-institute .toggle svg{width:24px;height:24px}
+ #mx-institute .signature{width:auto;gap:7px}
+ #mx-institute .signature b{font-size:34px}
+ #mx-institute .mark{width:35px}
+ #mx-institute .openlab{padding:0 clamp(12px,3.6cqw,28px);gap:.65em}
+ #mx-institute #mx-narrow.showmenu{display:block}
+ #mx-institute .rail{display:flex;gap:22px;min-height:0;padding:var(--edge);font-size:16px}
+ #mx-institute .inmenu{display:grid;grid-template-columns:1fr 1fr;font-weight:560}
+ #mx-institute .inmenu a{display:flex;align-items:center;height:44px}
+ #mx-institute .find{order:-1}
+}
+@container mxhome (max-width:560px){
+ #mx-institute .cap,#mx-institute .arrange{--capheight:60px}
+ #mx-institute .signature b{font-size:30px}
+ #mx-institute .mark{width:31px}
+ #mx-institute .openlab{font-size:14px;padding:0 12px}
+ #mx-institute .toggle{width:51px}
+ #mx-institute main{padding-top:0}
+ #mx-institute #mx-credit{top:0;bottom:auto;left:0;right:0;padding:14px 40px 18px 16px;box-shadow:0 6px 12px #15071622;font-size:14px}
+ #mx-institute .studies,#mx-institute .course{display:block}
+ #mx-institute .studies article + article{margin-top:1.6em}
+ #mx-institute .course nav{margin:1em 0 0;gap:.7em}
+ #mx-institute .heading h2{font-size:23px}
+}
+@container mxhome (max-width:360px){
+ #mx-institute .signature b{font-size:27px}
+ #mx-institute .openlab{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){#mx-institute *{transition:none!important}}
+#mx-institute #mx-lesson{margin:1.55em 0 0;background:var(--sidelight);font-size:var(--read);border:0;padding:0;border-radius:0}
+#mx-institute #mx-lesson summary{display:list-item;padding:1em;font-size:1em;line-height:1.32;font-weight:590;text-align:left;list-style-position:inside;margin:0}
+#mx-institute #mx-lesson summary::marker{color:var(--accent)}
+#mx-institute .exintro{padding:0 1em}
+#mx-institute .exintro h3{margin:0 0 .4em}
+#mx-institute .meter{display:grid;grid-template-columns:repeat(4,1fr);margin:1.25em 1em .7em;column-gap:.6em;row-gap:1em}
+#mx-institute .meter output{display:block;font:400 clamp(15px,1.42cqw,26px) var(--mono);letter-spacing:-.03em}
+#mx-institute .meter div:last-child{color:var(--accent)}
+#mx-institute .meter :is(span,label){font-weight:550;font-size:.92em;display:block;margin:0 0 .25em}
+#mx-institute #mx-time{margin:0 1em;display:block;appearance:auto;width:calc(100% - 2em);accent-color:var(--wine);height:32px}
+#mx-institute .rangeends{display:flex;align-items:center;justify-content:space-between;margin:0 1.12em 1em;font-size:.9em}
+#mx-institute .resettime{text-decoration:underline;text-decoration-color:var(--accent);height:34px}
+#mx-institute .tableview{border-top:1px solid var(--faint);border-radius:0}
+#mx-institute .tableview summary span{float:right;font-weight:400}
+#mx-institute .tbl{padding:0 1em 1.4em;font-size:.9em}
+#mx-institute .tbl table{width:100%;margin:0 0 1.22em;border-collapse:collapse;font:inherit;color:var(--ink)}
+#mx-institute .tbl :is(th,td){text-align:right;padding:.35em .5em;border:0;border-bottom:1px solid var(--faint);background:none}
+#mx-institute .tbl td{font:400 1em var(--mono)}
+#mx-institute .currentline{background:#ffdade}
+@container mxhome (max-width:620px){
+ #mx-institute .meter{grid-template-columns:1fr 1fr}
+ #mx-institute .tbl{font-size:13px;padding:0 .6em 1em}
+ #mx-institute .tbl :is(th,td){padding:.55em .19em}
+}
+@container mxhome (min-width:780px) and (max-width:910px){
+ #mx-institute .cap,#mx-institute .arrange{--side:227px;--edge:14px;--inset:14px}
+ #mx-institute .major{gap:1.55cqw;font-size:13px;margin-left:var(--inset)}
+ #mx-institute .openlab{font-size:14px;gap:6px;padding:0 12px}
+ #mx-institute .rail{font-size:14.5px}
+}
+#mx-institute{--link-red:var(--mx-red);--link-blue:var(--mx-blue);--link-orange:var(--mx-orange);--light-orange:var(--mx-hot)}
+#mx-institute .arrange a,#mx-institute #mx-contact a,#mx-institute .resettime{color:var(--link-red);text-decoration:none;font-weight:555}
+#mx-institute .course nav a,#mx-institute .tbl a,#mx-institute #mx-credit a{color:var(--link-blue);font-weight:500}
+#mx-institute .arrange .story{color:var(--ink);font-weight:400}
+#mx-institute .arrange .story h3,#mx-institute .course h3 a{color:var(--link-red);font-weight:620}
+#mx-institute .heading .symbol{color:var(--link-orange)}
+#mx-institute .arrange a:is(:hover,:focus-visible),#mx-institute #mx-contact a:is(:hover,:focus-visible),#mx-institute .arrange .story:is(:hover,:focus-visible) h3,#mx-institute .resettime:is(:hover,:focus-visible){color:var(--link-orange);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.18em}
+#mx-institute .arrange .story:is(:hover,:focus-visible){text-decoration:none}
+#mx-institute .major a:is(:hover,:focus-visible){color:var(--light-orange);text-decoration:none}
+#mx-institute .arrange :is(button,input,summary,a):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+
+#mx-institute .zoom svg{width:18px;height:18px}
+#mx-institute .lightbox{position:fixed;inset:0;margin:auto;padding:0;border:none;max-width:none;max-height:none;background:#04101f;width:min(99vw,193dvh);overflow:visible}
+#mx-institute .lightbox::backdrop{background:#020c16}
+html:has(#mx-institute .lightbox[open]){overflow:hidden}
+@container mxhome (max-width:560px){
+ #mx-institute .lightbox{width:100%;max-width:100vw}
+}
+#mx-institute .lightbox #mx-credit a{color:var(--link-blue);font-weight:550;text-decoration:none}
+#mx-institute .lightbox #mx-credit a:is(:hover,:focus-visible){color:var(--link-orange);text-decoration:underline}
+#mx-institute .lightbox #mx-credit{max-height:calc(100% - 24px);overflow-y:auto}
+#mx-institute .lightbox .heartmotion{touch-action:none}
+@media (orientation:portrait){
+}
+
+@container mxhome (min-width:780px){#mx-institute .rail{min-height:clamp(550px,calc(100svh - var(--capheight)),1040px)}}
+#mx-institute :is(summary,button,a){cursor:pointer}
+#mx-institute .major [aria-current=page]{background:var(--scarlet);box-shadow:0 0 0 .4em var(--scarlet);font-weight:650}
+#mx-institute .rail:has(#mx-results:not([hidden])){position:relative}
+#mx-institute .frequent [aria-current=page]{color:var(--link-red);font-weight:700}
+#mx-institute[data-current=contact] #mx-contact{display:none}
+#mx-institute #sections{--g:clamp(16px,1.94cqw,38px);--sm:clamp(14px,1.13cqw,19px);--dark:#071b2c;--pale:#f2f4f4;color:var(--ink);font-size:var(--read);padding:0 0 calc(1.7 * var(--g))}
+#mx-institute #sections .crumbs{display:flex;align-items:center;gap:.9em;font-size:var(--sm);color:#545659;margin:7px 0 clamp(16px,2.1cqw,40px)}
+#mx-institute #sections .crumbs span[aria-hidden]{color:#888}
+#mx-institute #sections h1{font-size:clamp(35px,3.55cqw,70px);font-weight:650;letter-spacing:-.043em;line-height:1.04;margin-bottom:.3em}
+#mx-institute #sections h2{font-size:clamp(24px,2.04cqw,40px);font-weight:635;letter-spacing:-.035em;line-height:1.15}
+#mx-institute #sections section .intro{font-size:clamp(18px,1.62cqw,29px);letter-spacing:-.012em;line-height:1.42;max-width:69ch;margin:0 0 var(--g);text-wrap:pretty}
+#mx-institute #sections p{max-width:76ch;text-wrap:pretty}
+#mx-institute #sections .rulehead,#mx-institute #sections .contactline{border-top:2px solid currentColor;padding-top:.82em;display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin:calc(1.32 * var(--g)) 0 .76em;flex-wrap:wrap}
+#mx-institute #sections .rulehead a{font-size:.92em;white-space:nowrap}
+#mx-institute #sections .refs{display:flex;flex-wrap:wrap;gap:.6em 1.65em;margin:1.05em 0;align-items:center}
+#mx-institute #sections .refs a,#mx-institute #sections .note a,#mx-institute #sections .fold a{color:var(--link-blue);font-size:.96em;font-weight:510}
+#mx-institute #sections :is(.refs,.fold,.note,.contactline) a:is(:hover,:focus-visible){color:var(--link-orange)}
+#mx-institute #sections .note,#mx-institute #sections .fold p{font-size:.92em;color:#43484c;margin:1em 0;line-height:1.54}
+#mx-institute #sections .twostories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin-bottom:1.65em}
+#mx-institute #sections h3{margin:0 0 .35em}
+#mx-institute #sections .twostories h3 a{font-weight:620}
+#mx-institute #sections select,#mx-institute #sections #student{appearance:auto;border-radius:0;border:1px solid #91989c;padding:.45em .7em;min-height:44px;background:white;color:var(--ink);font:500 1em var(--type);min-width:0;max-width:100%}
+#mx-institute #sections select{cursor:pointer}
+#mx-institute #sections input[type=range]{appearance:auto;accent-color:var(--accent);height:34px;width:100%;display:block;cursor:pointer}
+#mx-institute #sections input[type=checkbox]{appearance:auto;width:1.08em;height:1.08em;vertical-align:-2px;accent-color:var(--accent);margin-right:.45em;cursor:pointer}
+#mx-institute #sections button{min-height:44px;white-space:nowrap;font-weight:570}
+#mx-institute #sections .solid{background:var(--link-red);color:white;padding:.56em 1.1em}
+#mx-institute #sections .solid:hover{background:var(--wine)}
+#mx-institute #sections .linkbutton{color:var(--link-red)}
+#mx-institute #sections .linkbutton:hover{color:var(--link-orange);text-decoration:underline}
+#mx-institute #sections button:disabled{opacity:.5;cursor:default}
+#mx-institute #sections .fold{border-top:1px solid var(--faint);margin:0;border-bottom:1px solid var(--faint)}
+#mx-institute #sections .fold+.fold{border-top:0}
+#mx-institute #sections .fold summary{display:list-item;padding:1.08em 0;list-style-position:inside;font-weight:610;line-height:1.25}
+#mx-institute #sections .fold summary::marker{color:var(--link-red)}
+#mx-institute #sections .fold summary span{float:right;font-weight:400;font-size:.92em}
+#mx-institute #sections table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:right;font-size:.95em;margin:.55em 0}
+#mx-institute #sections :is(th,td){padding:.55em .62em;text-align:right;border-bottom:1px solid var(--faint)}
+#mx-institute #sections th{font-weight:580;background:var(--pale)}
+#mx-institute #sections td{font-family:var(--mono)}
+#mx-institute #sections .pageopts{display:flex;justify-content:space-between;align-items:center;font-size:.92em;font-variant-numeric:tabular-nums}
+#mx-institute #sections .eplot{margin:1.35em 0 .4em;padding:1em 1em .9em;background:#081d2d;color:white}
+#mx-institute #sections .errorplot{width:100%;height:clamp(190px,15.8cqw,350px);touch-action:pan-y;cursor:crosshair}
+#mx-institute #sections .keyline{display:flex;gap:.5em 2em;align-items:baseline;font-size:.91em;flex-wrap:wrap;justify-content:center;padding:.3em 0}
+#mx-institute #sections .keyline span{display:inline-flex;align-items:baseline;gap:.5em}
+#mx-institute #sections .keyline i{background:#50dfff;display:inline-block;width:1.24em;height:3px;align-self:center}
+#mx-institute #sections .keyline span:nth-child(2) i{background:none;border-top:3px dashed #ff9e43}
+#mx-institute #sections .keyline strong{font:400 1em var(--mono);letter-spacing:-.035em}
+#mx-institute #sections .analysisopts{display:grid;grid-template-columns:1.2fr 1fr auto;gap:var(--g);align-items:end;margin:1em 0;font-size:.95em}
+#mx-institute #sections .analysisopts select,#mx-institute #sections .analysisopts input{display:block;width:100%;min-height:44px;margin-top:.32em}
+#mx-institute #sections #weightval{float:right;font:500 1em var(--mono);color:var(--link-red);margin-left:.5em}
+#mx-institute #sections .result{font-weight:545;margin:0 0 1.3em}
+#mx-institute #sections .featurelab{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:3%;background:radial-gradient(ellipse at 20% 24%,#233847,#071b2c 73%);color:white;text-decoration:none;padding:.2em 3% .2em 1%;margin:1.4em 0 1.95em}
+#mx-institute #sections .featurelab h2{margin:.28em 0 .39em;font-size:clamp(24px,2.65cqw,44px)}
+#mx-institute #sections .featurelab div{padding:1.3em .65em 1.3em 0}
+#mx-institute #sections .featurelab p{font-weight:400;line-height:1.45;max-width:42ch}
+#mx-institute #sections .featurelab small{font-size:.91em;font-weight:550;color:#a6d9fc}
+#mx-institute #sections .featurelab span{display:block;color:#ffb481;margin-top:1em;font-weight:600}
+#mx-institute #sections .featurelab:hover span{text-decoration:underline}
+#mx-institute #sections .featurelab svg{margin-left:.32em}
+#mx-institute #sections .dirTorso{display:block;width:100%;height:auto;aspect-ratio:1080/900}
+#mx-institute #sections #modulelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.55em 2.4em;margin-bottom:1.7em}
+#mx-institute #sections #modulelist h3{font-size:1.15em;line-height:1.26}
+#mx-institute #sections #modulelist a,#mx-institute #sections #filelist a{display:flex;min-height:45px;padding:.56em 0;gap:1em;align-items:baseline;border-top:1px solid var(--faint);font-weight:530;line-height:1.3}
+#mx-institute #sections #modulelist span{font:400 .9em var(--mono);color:#494c50}
+#mx-institute #sections #modulelist i{color:inherit;margin-left:auto;font-style:normal}
+#mx-institute #sections #filelist span{margin-left:auto;white-space:nowrap;font-weight:400;color:#41464c;font-size:.9em}
+#mx-institute #sections .scope{background:radial-gradient(ellipse at 20% 24%,#203b50,#081a2b 68%);display:grid;grid-template-columns:minmax(0,41%) minmax(0,59%);align-items:center;color:#fff;padding:.85em .95em .85em 0}
+#mx-institute #sections .anatomy{position:relative;width:100%;aspect-ratio:1/1.03}
+#mx-institute #sections .anatomy canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#mx-institute #sections .meshonly{cursor:grab;touch-action:pan-y}
+#mx-institute #sections .meshonly:active{cursor:grabbing}
+#mx-institute #sections .tracemain{min-width:0;padding:0 .4em}
+#mx-institute #sections .mread{display:flex;align-items:center;gap:.55em 1em;justify-content:space-between;line-height:1.1;flex-wrap:wrap}
+#mx-institute #sections .mread output{font:400 clamp(15px,1.34cqw,24px) var(--mono);letter-spacing:-.04em}
+#mx-institute #sections #voltread{color:#50dfff;font-size:clamp(18px,1.67cqw,29px)}
+#mx-institute #sections #leadpick{color:#fff;background:#132d40;border-color:#acc3d4;min-height:40px;padding:.3em;margin-left:.23em}
+#mx-institute #sections .tracegraph{width:100%;height:clamp(170px,15.95cqw,350px);margin:.42em 0 0;cursor:crosshair;touch-action:pan-y}
+#mx-institute #sections .tracekey{justify-content:flex-start;font-size:clamp(13px,1.05cqw,18px);gap:.45em 1.35em}
+#mx-institute #sections #movedread{color:#ff9e43}
+#mx-institute #sections .advance,#mx-institute #sections .optionsline,#mx-institute #sections #turnmesh,.mailrow,#mx-institute #sections .answerline{display:flex;align-items:center;gap:1em;justify-content:space-between;flex-wrap:wrap}
+#mx-institute #sections .advance{flex-wrap:nowrap;gap:.7em;margin-top:.95em}
+#mx-institute #sections .advance input{flex:1}
+#mx-institute #sections .advance .solid{min-width:5.25em}
+#mx-institute #sections .unit{padding:0 .76em;background:var(--pale);color:var(--link-red)}
+#mx-institute #sections .unit:hover{background:#e2e7e9}
+#mx-institute #sections .optionsline{font-size:.96em;gap:0 1em;padding:.35em 0}
+#mx-institute #sections .optionsline label{cursor:pointer}
+#mx-institute #sections #turnmesh{justify-content:start;gap:0 1em}
+#mx-institute #sections #explainframe{margin-top:.05em}
+#mx-institute #sections #exercise{background:var(--sidelight);padding:var(--g);margin:1.3em 0 2em}
+#mx-institute #sections #exercise label{font-weight:600}
+#mx-institute #sections .answerline{margin-top:.75em;justify-content:start;gap:.4em .8em}
+#mx-institute #sections #student{width:10em}
+#mx-institute #sections #feedback{margin-top:.9em}
+#mx-institute #sections .citation{padding:.75em 0 .35em}
+#mx-institute #sections .citation+.citation{border-top:1px solid var(--faint);padding-top:1.36em}
+#mx-institute #sections .citation .note{margin:.4em 0}
+#mx-institute #sections .citation h3{font-size:1.36em}
+#mx-institute #sections .citation .refs{margin:.45em 0 .55em;font-size:.95em;gap:.26em 1.4em}
+#mx-institute #sections .contactname{margin-bottom:2.1em}
+#mx-institute #sections .contactname h2{margin-bottom:.28em}
+#mx-institute #sections .mailrow{justify-content:start;font-size:1.18em;gap:0 1.4em;margin:.5em 0 0}
+#mx-institute #sections .mailrow .linkbutton{font-size:.76em;color:var(--link-blue)}
+#mx-institute #sections .contactname .refs{margin:.32em 0}
+#mx-institute #sections .contactline{display:grid;grid-template-columns:32% auto;gap:var(--g);margin:0;border-top:1px solid var(--faint);padding:1.48em 0}
+#mx-institute #sections .contactline h2{font-size:1.27em;letter-spacing:-.02em}
+#mx-institute #sections .contactline p{margin-bottom:.7em}
+#mx-institute #sections .contactline:first-of-type{border-top:2px solid var(--ink)}
+#mx-institute .copyfail{display:block;min-width:0;width:100%;font:400 1em var(--type);background:white;color:var(--ink);padding:.6em;border:1px solid #667}
+@container mxhome (max-width:1060px){
+ #mx-institute #sections .scope{grid-template-columns:minmax(0,37%) minmax(0,63%);padding-right:.64em}
+ #mx-institute #sections .mread{gap:.5em}
+ #mx-institute #sections .mread label{font-size:15px}
+ #mx-institute #sections .tracekey{font-size:13px}
+ #mx-institute #sections .analysisopts{font-size:15px;gap:15px}
+ #mx-institute #sections .keyline{gap:.5em 1em}
+ #mx-institute #sections .rulehead{align-items:center}
+}
+@container mxhome (max-width:779px){
+ #mx-institute #sections .crumbs{padding-top:.95em}
+ #mx-institute #sections .analysisopts{grid-template-columns:1fr auto;gap:.64em 1em}
+ #mx-institute #sections .analysisopts label:first-child{grid-column:1/-1}
+ #mx-institute #sections .analysisopts label:first-child input{margin-top:0}
+}
+@container mxhome (max-width:630px){
+ #mx-institute #sections .scope{grid-template-columns:1fr;padding:12px 9px 10px;margin:0 calc(-1 * var(--edge))}
+ #mx-institute #sections .anatomy{height:clamp(185px,54cqw,290px);aspect-ratio:auto}
+ #mx-institute #sections .tracemain{margin-top:10px}
+ #mx-institute #sections .tracegraph{height:150px}
+ #mx-institute #sections .tracekey{font-size:13px}
+ #mx-institute #sections .contactline,#mx-institute #sections .twostories,#mx-institute #sections #modulelist{grid-template-columns:minmax(0,1fr)}
+ #mx-institute #sections .twostories{gap:1.4em}
+ #mx-institute #sections .contactline{gap:.5em}
+ #mx-institute #sections .featurelab{grid-template-columns:37% 1fr;gap:3%}
+ #mx-institute #sections .featurelab p{display:none}
+ #mx-institute #sections .featurelab span{font-size:.91em}
+ #mx-institute #sections .eplot{padding:.7em;margin-inline:calc(-1 * var(--edge))}
+ #mx-institute #sections .errorplot{height:235px}
+ #mx-institute #sections .keyline{justify-content:flex-start;font-size:14px}
+ #mx-institute #sections .advance{gap:.43em}
+ #mx-institute #sections .unit{padding:0 .45em;font-size:.9em}
+ #mx-institute #sections .advance .solid{min-width:4.15em;padding:0 .6em}
+ #mx-institute #sections .optionsline{font-size:15px}
+ #mx-institute #sections .optionsline .linkbutton{min-height:36px}
+ #mx-institute #sections .fold table{font-size:clamp(12px,3.15cqw,15px)}
+ #mx-institute #sections .fold :is(th,td){padding:.5em .25em}
+ #mx-institute #sections .pageopts{font-size:14px}
+ #mx-institute #sections .intro{font-size:17px}
+ #mx-institute #sections .contactname h2{font-size:22px}
+ #mx-institute #sections .analysisopts select,#mx-institute #sections .mread select{font-size:16px}
+}
+@container mxhome (max-width:375px){
+ #mx-institute #sections .mread label{font-size:0}
+ #mx-institute #sections #leadpick{font-size:16px;margin-left:0}
+ #mx-institute #sections .pageopts{font-size:12px}
+ #mx-institute #sections .fold table{font-size:11.5px}
+ #mx-institute #sections #filelist span{white-space:normal;text-align:right}
+ #mx-institute #sections .keyline{font-size:13px}
+}
+#mx-institute #sections .contactname{margin-top:calc(1.3 * var(--g))}
+
+#mx-institute #sections .mailrow .linkbutton{color:var(--link-red)}
+#mx-institute #sections .anatomy canvas.bodyframe{width:98%;margin:auto;height:98%}
+#mx-institute #sections .fold td:first-child{white-space:nowrap}
+#mx-institute #sections .keyline i{min-width:1em}
+#mx-institute #sections .crumbs{flex-wrap:wrap}
+#mx-institute .rail{gap:clamp(23px,2.7cqw,60px)}
+#mx-institute .frequent{gap:.44em}
+@container mxhome (max-width:560px){
+ #mx-institute #sections .intro{line-height:1.35}
+ #mx-institute #sections .keyline{row-gap:.2em}
+ #mx-institute #sections .optionsline label{display:flex;align-items:center;min-height:40px}
+ #mx-institute #sections .optionsline input{flex-shrink:0}
+ #mx-institute .inmenu,#mx-institute .rail{gap:0 12px}
+ #mx-institute .find{margin-bottom:14px}
+ #mx-institute .frequent{margin-top:18px}
+}
+
+/* Reading hierarchy on the research site. */
+#mx-institute .arrange :is(a[href="#data"],a[href^="https:"],a[download],a[href*="guia.html"]),
+#mx-institute #sections :is(.refs a:not([href^="#"]),.contactline a:not([href^="mailto:"]),#filelist a,.rulehead a),
+#mx-institute .frequent a[href^="https:"],
+#mx-institute .arrange :is(.tbl,.course) nav a{color:var(--link-blue)}
+#mx-institute .arrange .story{color:var(--ink)}
+#mx-institute #sections :is(.refs,.rulehead) a[href*="laboratorio.html"],#mx-institute #sections #originalstudy{color:var(--link-red);font-weight:600}
+#mx-institute .arrange .frequent a[aria-current="page"]{color:var(--link-red);font-weight:680}
+#mx-institute #sections .experiment-heading{display:flex;align-items:baseline;gap:0 1.4em;justify-content:space-between;flex-wrap:wrap}
+#mx-institute #sections #originalstudy{margin-bottom:1em;font-size:.95em}
+#mx-institute #sections #originalstudy::after{content:" →"}
+#mx-institute #sections :is(button,a)[data-state="ok"],#mx-institute #sections #feedback[data-state="ok"]{color:var(--mx-green);font-weight:600;opacity:1}
+#mx-institute #sections #feedback[data-state="ok"]::before{content:"✓ ";font-weight:bold}
+#mx-institute #sections :is(input[type=range],select):is(:active,:focus-visible),#mx-institute input[type=range]:hover{accent-color:var(--link-orange)}
+#mx-institute #sections :is(#weightval,#timeread){font-variant-numeric:tabular-nums}
+#mx-institute #sections .eplot:has(input:active) #weightval,#mx-institute #sections .scope:has(input:active) #timeread{color:var(--light-orange)}
+#mx-institute .arrange :is(a,summary,button,input,select):focus-visible{outline:2px solid var(--link-orange);outline-offset:3px}
+#mx-institute :is(.scope,.movie,.eplot,.cap) :focus-visible{outline:2px solid var(--light-orange);outline-offset:2px}
+#mx-institute .arrange a:not(.featurelab,.story):is(:hover,:focus-visible),#mx-institute #sections a:not(.featurelab):is(:hover,:focus-visible),#mx-institute #sections #originalstudy:is(:hover,:focus-visible){color:var(--link-orange)!important;text-decoration:underline;text-underline-offset:.18em}
+#mx-institute #sections .solid:hover{background:var(--link-orange)}
+#mx-institute #sections .featurelab span{color:white}
+#mx-institute #sections .featurelab:is(:hover,:focus-visible) span{color:var(--light-orange)}
+#mx-institute #sections :is(.advance,.scope) :focus-visible{outline-color:var(--light-orange)}
+#mx-institute .heading .symbol{color:currentColor}
+#mx-institute .cap .openlab:is(:hover,:focus-visible){background:#913100;color:white}
+#mx-institute .major [aria-current=page]{box-shadow:none;padding-inline:.6em;margin-inline:-.6em}
+#mx-institute .major [aria-current=page]:hover{color:white;background:#913100}
+#mx-institute .arrange .frequent a[aria-current=page]::before{content:"";border-left:3px solid;margin-right:8px}
+
+#mx-institute .arrange :is(.frequent a[href='#publications'],.frequent a[href='#research']){color:var(--mx-blue)}
+#mx-institute .arrange .frequent a[aria-current=page]{color:var(--mx-red)}
+#mx-institute #sections #modulelist a{color:var(--mx-ink);font-weight:510}
+#mx-institute #sections #modulelist a i{color:var(--mx-red)}
+#mx-institute #sections #modulelist a:hover i{color:var(--mx-orange)}
+#mx-institute #sections :is(#copyaddress,.citecopy)[data-state=ok]{color:var(--mx-green);opacity:1}
+#mx-institute #sections .experiment-heading h1{min-width:0}
+#mx-institute .arrange .course nav a:focus-visible{color:var(--mx-orange)}
+#mx-institute .arrange .story .symbol{color:currentColor}
+#mx-institute .arrange :is(.frequent a,nav a):is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute .arrange .story .symbol{color:inherit}
+/* Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.*/
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format('woff2');font-weight:400 700;font-display:swap}
+#mx-institute{--identity:Montserrat,'Plex',Arial,sans-serif}
+/* Institutional labels, reading text and compact supporting links. */
+#mx-institute .arrange{
+ --body-size:clamp(14px,1.05cqw,16px);
+ --label-size:clamp(14px,1.1cqw,16px);
+ --aside-size:clamp(13px,1cqw,15px);
+ --small-size:clamp(12.5px,.96cqw,14px)
+}
+/* Compact reading sizes and a single synchronized figure. */
+#mx-institute .cap,#mx-institute .arrange,#mx-institute .siteEnd{
+ --side:clamp(228px,21.2cqw,314px);--edge:clamp(18px,1.8cqw,32px);
+ --inset:clamp(16px,1.5cqw,30px);--capheight:clamp(60px,4.9cqw,74px)
+}
+#mx-institute main{--read:clamp(15px,1.08cqw,17px)}
+#mx-institute .cap .signature{gap:8px;width:auto;white-space:nowrap}
+#mx-institute .fullname{
+ font:570 clamp(12px,1.02cqw,15px)/1.18 var(--identity);letter-spacing:-.013em;
+ margin-left:clamp(4px,.54cqw,12px)
+}
+#mx-institute .signature:focus-visible{outline-offset:-4px}
+#mx-institute .cap .signature b{font-size:clamp(33px,2.85cqw,42px)}
+#mx-institute .cap .mark{width:clamp(35px,3cqw,45px)}
+#mx-institute .major{font-size:clamp(14px,1.1cqw,16px);gap:clamp(15px,2.14cqw,39px);justify-content:center;margin-left:0;padding-inline:var(--inset)}
+#mx-institute .openlab{font-size:clamp(15px,1.16cqw,18px);padding-inline:clamp(17px,2.1cqw,36px);gap:.72em}
+#mx-institute .rail{gap:clamp(19px,1.75cqw,30px);font-size:var(--body-size);padding:calc(var(--inset) + 2px) var(--edge) 24px;min-height:0}
+#mx-institute .rail :is(h2,label),#mx-institute #mx-contact h2{
+ font:630 var(--label-size)/1.28 var(--identity);letter-spacing:-.014em;margin:0 0 .58em
+}
+#mx-institute .rail .field{min-height:43px;gap:10px;padding:0 12px;border:1px solid #d5d5d3;box-shadow:none}
+#mx-institute .rail .field:focus-within{border-color:var(--mx-orange);box-shadow:0 0 0 1px var(--mx-orange)}
+#mx-institute .rail .field input{font-size:14px;height:40px}
+#mx-institute .rail .field input:focus-visible{outline:none}
+#mx-institute .rail .field>.symbol{width:19px;height:19px}
+#mx-institute .rail .frequent{gap:.47em}
+#mx-institute .frequent h2{margin-bottom:1px}
+#mx-institute #sections a[href^="mailto:"]{
+ color:#17191a;font-weight:510;text-underline-offset:.2em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-decoration-skip-ink:auto
+}
+#mx-institute #sections a[href^="mailto:"]:is(:hover,:focus-visible){color:var(--mx-orange)!important;text-decoration-thickness:1.5px}
+#mx-institute .movie{
+ display:grid;grid-template-columns:43% 57%;position:relative;overflow:hidden;
+ width:100%;height:clamp(302px,min(26cqw,41svh),425px);color:white;
+ background:radial-gradient(ellipse at 21% 39%,#123750 0%,#091e32 41%,#06182a 75%);
+ font-variant-numeric:tabular-nums;isolation:isolate
+}
+#mx-institute .organ{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 32px}
+#mx-institute .movie .organ .heartmotion{position:relative;width:100%;height:100%;cursor:grab;outline-offset:-3px}
+#mx-institute .movie .organ .heartmotion:active{cursor:grabbing}
+#mx-institute .waiting{position:absolute;inset:0 0 32px;display:grid;place-items:center}
+#mx-institute .waiting img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+#mx-institute .vm-scale{display:flex;justify-content:center;align-items:center;gap:10px;font:450 12px/1.1 var(--type);color:#e1effa;padding-bottom:14px;font-variant-numeric:tabular-nums}
+#mx-institute .vm-scale i{display:block;width:clamp(78px,9cqw,159px);height:6px}
+#mx-institute .signals{display:grid;grid-template-rows:40px minmax(0,1fr);min-width:0;min-height:0;padding:10px clamp(21px,2.2cqw,44px) 11px 0}
+#mx-institute .signalbar{display:flex;align-items:center;gap:3px}
+#mx-institute #beatRead{font:400 14px/1.2 var(--mono);letter-spacing:-.025em;min-width:7ch;margin-left:12px;color:#ebf3ff}
+#mx-institute .signalbar button{height:36px;width:36px;line-height:1;color:#f4f9ff}
+#mx-institute .signalbar button svg{width:16px;height:16px}
+#mx-institute .signalbar .hold{margin-left:auto}
+#mx-institute .signalbar .hold svg{height:15px;width:15px;fill:currentColor}
+#mx-institute .signalbar .creditBtn{font:italic 600 18px/1.2 Georgia,serif}
+#mx-institute .signalbar button:hover{color:var(--mx-hot);background:#ffffff12}
+#mx-institute .movie :focus-visible{outline:2px solid var(--mx-hot);outline-offset:-2px}
+#mx-institute .movie #mx-credit{max-height:calc(100% - 24px);top:12px;bottom:auto;left:auto;right:12px;overflow:auto;color:var(--ink);font-size:14px}
+#mx-institute .movie #mx-credit a{color:var(--mx-blue)}
+#mx-institute .movie #mx-credit .closecredits{background:white}
+#mx-institute .lightbox[open]{margin:auto;padding:0;width:100vw;height:100dvh;background:#06182a}
+#mx-institute .lightbox .movie{height:100%;width:100%;margin:0;grid-template-columns:49% 51%}
+#mx-institute .lightbox .organ{grid-template-rows:minmax(0,1fr) 7dvh}
+#mx-institute .lightbox .vm-scale{font-size:15px}
+#mx-institute .lightbox .vm-scale i{height:8px;width:15vw}
+#mx-institute .lightbox .signals{padding-block:clamp(12px,10svh,140px)}
+#mx-institute .lightbox .signalbar button{width:44px;height:44px}
+#mx-institute .lightbox .signalbar .zoom{position:absolute;right:16px;top:10px}
+#mx-institute .feature-intro{display:flex;align-items:baseline;gap:6px 16px;justify-content:space-between;padding:13px 0 15px}
+#mx-institute .feature-intro h1{font-size:clamp(23px,1.88cqw,31px);letter-spacing:-.033em;line-height:1.15;margin:0 0 5px}
+#mx-institute .feature-intro p{font-size:var(--read);font-weight:410;line-height:1.42;letter-spacing:-.007em}
+#mx-institute .feature-intro a{color:var(--mx-red);white-space:nowrap;display:inline-flex;align-items:center;gap:.55em;font-size:var(--body-size);font-weight:560}
+#mx-institute .feature-intro a svg{width:17px}
+#mx-institute .heading{padding:10px 0 11px;border-top:1.5px solid var(--ink)}
+#mx-institute .heading h2{font-size:clamp(20px,1.53cqw,26px);font-weight:630;letter-spacing:-.031em;line-height:1.22}
+#mx-institute :is(.research,#mx-teaching){padding-bottom:18px}
+#mx-institute #front h3{margin:0 0 5px;font-size:clamp(17px,1.25cqw,21px);line-height:1.2;letter-spacing:-.021em}
+#mx-institute .studies,#mx-institute .course{font-size:var(--body-size);line-height:1.45;gap:clamp(19px,2cqw,38px)}
+#mx-institute .studies article{--thumb:clamp(142px,13.3cqw,238px);display:grid;grid-template-columns:var(--thumb) minmax(0,1fr);column-gap:15px;align-content:start;grid-template-rows:auto 1fr}
+#mx-institute main .studies .story{display:contents}
+#mx-institute main .studies .story:focus-visible h3{outline:2px solid var(--mx-orange);outline-offset:2px}
+#mx-institute .studies .art{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:1.55}
+#mx-institute .studies :is(h3,p){grid-column:2}
+#mx-institute .studies .art canvas{width:100%;height:100%;display:block}
+#mx-institute .studies p{max-width:48ch}
+#mx-institute #front .course nav{gap:4px;margin-left:0}
+#mx-institute #mx-lesson{margin-top:12px;font-size:var(--read)}
+#mx-institute #sections{--g:clamp(16px,1.55cqw,28px);--sm:clamp(13px,1cqw,16px)}
+#mx-institute #sections h1{font-size:clamp(28px,2.55cqw,43px)}
+#mx-institute #sections h2{font-size:clamp(21px,1.74cqw,30px)}
+#mx-institute #sections h3{font-size:clamp(18px,1.34cqw,23px)}
+#mx-institute #sections section .intro{font-size:clamp(16px,1.28cqw,21px);max-width:76ch}
+#mx-institute #sections .crumbs{margin:2px 0 18px}
+#mx-institute #sections .contactline h2{font-size:clamp(19px,1.52cqw,25px)}
+#mx-institute #sections .contactline{padding-block:1.15em}
+#mx-institute #sections .mailrow a{font-size:1.06em}
+@container mxhome (max-width:1120px){
+ #mx-institute .cap,#mx-institute .arrange,#mx-institute .siteEnd{--side:222px;--edge:16px;--inset:15px}
+ #mx-institute .major{font-size:14px;gap:1.42cqw}
+ #mx-institute .feature-intro{display:grid;gap:6px}
+ #mx-institute .studies{grid-template-columns:1fr;gap:16px}
+ #mx-institute .studies article{--thumb:155px}
+ #mx-institute .studies p{max-width:66ch}
+ #mx-institute .studies .art{aspect-ratio:1.77}
+ #mx-institute .movie{height:clamp(266px,30cqw,325px)}
+ #mx-institute .signals{padding:9px 16px 9px 0}
+ #mx-institute .openlab{font-size:15px;gap:9px;padding:0 17px}
+}
+@container mxhome (min-width:780px) and (max-width:910px){
+ #mx-institute .major{font-size:13px;gap:1.25cqw}
+ #mx-institute .cap .signature b{font-size:30px}
+ #mx-institute .cap .mark{width:30px}
+ #mx-institute .cap,#mx-institute .arrange,#mx-institute .siteEnd{--side:201px;--edge:14px;--inset:13px}
+ #mx-institute .rail .field input{font-size:13px}
+ #mx-institute .rail .field{padding-inline:7px;gap:6px}
+}
+@container mxhome (max-width:779px){
+ #mx-institute .cap,#mx-institute .arrange,#mx-institute .siteEnd{--capheight:56px;--edge:clamp(14px,3.55cqw,21px);--inset:var(--edge)}
+ #mx-institute .rail{gap:14px;font-size:15px}
+ #mx-institute .rail .field input{font-size:16px}
+ #mx-institute .frequent{margin-top:0}
+ #mx-institute .feature-intro h1{font-size:23px}
+ #mx-institute .cap .signature b{font-size:29px}
+ #mx-institute .cap .mark{width:31px}
+ #mx-institute .feature-intro p{font-size:15px}
+ #mx-institute .feature-intro{padding:13px 0 16px}
+ #mx-institute .find{margin-bottom:0}
+ #mx-institute .studies article+article{margin-top:0}
+ #mx-institute .studies{display:grid}
+ #mx-institute .signals{padding-right:13px}
+ #mx-institute .vm-scale{font-size:11px;gap:7px}
+}
+@container mxhome (max-width:560px){
+ #mx-institute .movie{width:auto;margin:0 calc(-1 * var(--edge));height:clamp(348px,93cqw,420px);grid-template-columns:1fr;grid-template-rows:51% 49%}
+ #mx-institute .organ{grid-template-rows:minmax(0,1fr) 20px}
+ #mx-institute .vm-scale{padding:0}
+ #mx-institute .signals{padding:0 16px 6px;grid-template-rows:33px minmax(0,1fr)}
+ #mx-institute .signalbar button{width:39px;height:36px}
+ #mx-institute #beatRead{font-size:13px}
+ #mx-institute .signalbar .creditBtn{font-size:17px}
+ #mx-institute .studies article{--thumb:clamp(115px,32cqw,152px);column-gap:12px}
+ #mx-institute .studies .art{aspect-ratio:1.28}
+ #mx-institute .studies p{font-size:var(--body-size)}
+ #mx-institute #front h3{font-size:16px}
+ #mx-institute .heading h2{font-size:19px}
+ #mx-institute :is(.research,#mx-teaching){padding-bottom:17px}
+ #mx-institute .movie #mx-credit{right:10px;left:10px;max-width:none;max-height:calc(100% - 24px)}
+ #mx-institute .movie .organ .heartmotion{height:100%}
+}
+@container mxhome (max-width:365px){
+ #mx-institute .cap .signature b{font-size:26px}
+ #mx-institute .cap .mark{width:26px}
+ #mx-institute .feature-intro h1{font-size:21px}
+}
+@media (orientation:portrait){
+ #mx-institute .lightbox .movie{grid-template-columns:1fr;grid-template-rows:54% 46%;height:100dvh;width:100%;margin:0}
+ #mx-institute .lightbox .organ{grid-template-rows:minmax(0,1fr) 30px}
+ #mx-institute .lightbox .signals{padding:8px 18px 20px}
+}
+@media (max-height:535px) and (orientation:landscape){
+ #mx-institute .lightbox .signals{padding-block:12px;padding-right:24px}
+ #mx-institute .lightbox .signalbar .zoom{position:static}
+}
+
+
+#mx-institute .arrange{min-height:calc(100svh - var(--capheight))}
+#mx-institute #sections .mailrow{font-size:1.07em}
+#mx-institute #sections .mailrow .linkbutton{font-size:.87em}
+#mx-institute #sections .contactname{margin-bottom:1.45em}
+#mx-institute .rail:has(#mx-results:not([hidden])){position:relative}
+
+/* Secondary information shares one font, separate from the scientific labels. */
+@container mxhome (min-width:780px){
+ #mx-institute #mx-narrow{display:flex;flex-direction:column;min-width:0}
+ #mx-institute #mx-narrow .rail{flex:none}
+}
+@media (max-height:690px){
+ #mx-institute #mx-narrow .rail{font-size:14px;gap:14px;padding-block:14px}
+}
+@media (max-height:540px){
+ #mx-institute #mx-narrow :is(.rail,#mx-contact){position:static}
+}
+@container mxhome (max-width:1050px){
+ #mx-institute .cap .signature{gap:6px}
+ #mx-institute .cap .signature b{font-size:30px}
+ #mx-institute .cap .mark{width:30px}
+ #mx-institute .fullname{font-size:11.5px}
+ #mx-institute .major{gap:1.42cqw;font-size:13px;padding-inline:10px}
+}
+@container mxhome (min-width:780px) and (max-width:860px){
+ #mx-institute .major{gap:1.34cqw}
+ #mx-institute .cap .openlab{padding-inline:13px;font-size:14px;gap:8px}
+}
+@container mxhome (max-width:779px){
+ #mx-institute main{padding-bottom:0}
+}
+@container mxhome (max-width:555px){
+ #mx-institute .cap .signature{gap:4px}
+ #mx-institute .cap .signature b{font-size:clamp(21px,5.9cqw,29px)}
+ #mx-institute .cap .mark{width:clamp(21px,5.9cqw,29px)}
+ #mx-institute .cap .openlab{padding-inline:11px;gap:6px;font-size:14px}
+ #mx-institute .fullname{font-size:clamp(10px,3.8cqw - 4.1px,12px);margin-left:4px}
+ #mx-institute .toggle{width:44px}
+}
+@container mxhome (max-width:385px){
+ #mx-institute .cap .signature{padding-left:10px;gap:3px}
+ #mx-institute .cap .openlab{padding-inline:9px}
+}
+@container mxhome (max-width:359px){
+ #mx-institute .cap,#mx-institute .arrange,#mx-institute .siteEnd{--capheight:60px}
+ #mx-institute .cap .signature{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:2px 4px;padding-left:12px}
+ #mx-institute .cap .signature b{margin:0;font-size:22px}
+ #mx-institute .cap .mark{width:22px}
+ #mx-institute .fullname{grid-column:1/-1;margin:0;font-size:clamp(10px,3cqw,11px);line-height:1.09}
+}
+/* One figure, two independent experiments. */
+#mx-institute .signalbar,#mx-institute .plotLabel,#mx-institute .profileKey{container:plotrow / inline-size}
+#mx-institute .movie .signalbar{min-width:0;gap:2px}
+#mx-institute .signalbar .figureChoice{display:flex;flex:none;align-items:center}
+#mx-institute .movie .figureChoice button,#mx-institute .profileKey .tWindow{
+ height:30px;width:auto;white-space:nowrap;letter-spacing:0;padding:0 12px;
+ font:540 14px/1 var(--type);color:#e2f2ff;background:#ffffff10;border:1px solid #b1dbf533
+}
+#mx-institute .movie .figureChoice button[aria-pressed=true],#mx-institute .profileKey .tWindow[aria-pressed=true]{color:white;background:var(--mx-scarlet);border-color:var(--mx-scarlet)}
+#mx-institute .movie .figureChoice button:hover,#mx-institute .profileKey .tWindow:hover{color:white;border-color:var(--mx-hot);background:#8c3600}
+#mx-institute .movie #beatRead{min-width:6ch;white-space:nowrap;font-size:14px;color:#ffbe83}
+#mx-institute .movie .chartbody,#mx-institute .movie .cellPlot{display:grid;grid-template-rows:minmax(0,1fr);min-width:0;min-height:0}
+#mx-institute .movie .plotArea{position:relative;min-width:0;min-height:0}
+#mx-institute .movie .plotArea canvas{position:absolute;inset:0;width:100%;height:100%}
+#mx-institute .movie .plotArea input[type=range]{
+ position:absolute;top:3px;bottom:22px;height:calc(100% - 25px);appearance:none;display:block;
+ cursor:ew-resize;background:transparent;touch-action:pan-y;outline-offset:0
+}
+#mx-institute .plotArea input[type=range]::-webkit-slider-thumb{appearance:none;opacity:0;width:1px;height:1px}
+#mx-institute .plotArea input[type=range]::-moz-range-thumb{width:1px;height:1px;opacity:0;border:none}
+#mx-institute .plotArea input[type=range]::-moz-range-track,#mx-institute .plotArea input[type=range]::-moz-range-progress{background:transparent}
+#mx-institute .movie.compareCells{
+ grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:40px minmax(0,1fr);
+ gap:0 clamp(16px,2.1cqw,38px);padding:10px clamp(15px,1.8cqw,30px) 11px;
+ background:linear-gradient(112deg,#0b263e,#06182a 73%)
+}
+#mx-institute .compareCells :is(.signals,.cellPanel){display:contents}
+#mx-institute .compareCells .signalbar{grid-area:1/2}
+#mx-institute .compareCells .profileKey{grid-area:1/1}
+#mx-institute .compareCells .cellPlot{grid-area:2/1}
+#mx-institute .compareCells .chartbody{grid-area:2/2}
+#mx-institute .movie.compareCells :is(.cellPlot,.chartbody){grid-template-rows:34px minmax(0,1fr)}
+#mx-institute .profileKey{display:flex;align-items:center;gap:clamp(7px,1.4cqw,27px);min-width:0}
+#mx-institute .profileKey button:not(.tWindow){font:520 14px/1 var(--type);display:flex;gap:6px;align-items:center;height:32px;color:var(--profile)}
+#mx-institute .profileKey button i{border-top:2px solid;width:25px;height:0}
+#mx-institute .profileKey button:nth-child(2) i{border-top-style:dashed}
+#mx-institute .profileKey button:nth-child(3) i{border-top:3px dotted}
+#mx-institute .profileKey button[aria-pressed=false]:not(.tWindow){text-decoration:line-through;color:#aec4d5}
+#mx-institute .profileKey button:disabled{cursor:default}
+#mx-institute .profileKey button:enabled:hover i{border-top-width:4px}
+#mx-institute .profileKey .tWindow{margin-left:auto;gap:6px;font-weight:470}
+#mx-institute .profileKey .tWindow svg{width:14px;height:14px}
+#mx-institute .plotLabel{
+ display:flex;align-items:center;gap:5px;color:#bcd3e4;min-width:0;
+ font:430 13px/1 var(--type)
+}
+#mx-institute .plotLabel :is(label,strong){color:#eaf5ff;font:550 14px/1 var(--type);white-space:nowrap}
+#mx-institute .plotLabel select{font:550 14px/1 var(--type);border-radius:0;color:white;background:#19364c;border:1px solid #466176;height:26px;cursor:pointer;padding-left:4px}
+#mx-institute .plotLabel select:hover{border-color:var(--mx-hot)}
+#mx-institute .values{display:flex;margin-left:auto;align-items:center;font:400 13px/1 var(--mono);letter-spacing:-.03em}
+#mx-institute .values span{display:inline-block;text-align:right;width:7.3ch;white-space:nowrap;color:var(--profile)}
+#mx-institute .lightbox .movie.compareCells{padding:clamp(8px,9dvh,118px) 3vw;grid-template-columns:repeat(2,minmax(0,1fr))}
+#mx-institute .lightbox .movie.compareCells :is(.chartbody,.cellPlot){grid-template-rows:52px minmax(0,1fr)}
+@container mxhome (min-width:1121px){
+ #mx-institute .leadstory .movie.compareCells{grid-template-columns:43% 57%;padding-inline:0;gap:0}
+ #mx-institute .leadstory .compareCells :is(.profileKey,.cellPlot){margin-inline:clamp(15px,1.55cqw,25px)}
+ #mx-institute .leadstory .compareCells :is(.signalbar,.chartbody){margin-right:clamp(21px,2.2cqw,44px)}
+}
+@container mxhome (max-width:1120px){
+ #mx-institute .movie.compareCells{padding:8px 13px;grid-template-columns:minmax(0,47fr) minmax(0,53fr);gap:0 13px;grid-template-rows:33px minmax(0,1fr)}
+}
+@container mxhome (max-width:560px){
+ #mx-institute .movie.compareCells{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:35px 34px minmax(0,1fr) minmax(0,1fr);padding:6px 15px 7px;
+  height:clamp(389px,99cqw,430px)
+ }
+ #mx-institute .movie.compareCells .signalbar{grid-area:1/1}
+ #mx-institute .movie.compareCells .profileKey{grid-area:2/1;gap:17px}
+ #mx-institute .movie.compareCells .cellPlot{grid-area:3/1}
+ #mx-institute .movie.compareCells .chartbody{grid-area:4/1}
+ #mx-institute .movie.compareCells :is(.chartbody,.cellPlot){grid-template-rows:29px minmax(0,1fr)}
+}
+@media (orientation:portrait){
+ #mx-institute .lightbox .movie.compareCells{height:100dvh;padding:14px 5vw 16px;grid-template-columns:minmax(0,1fr);grid-template-rows:42px 44px minmax(0,1fr) minmax(0,1fr)}
+ #mx-institute .lightbox .movie.compareCells .signalbar{grid-area:1/1}
+ #mx-institute .lightbox .movie.compareCells .profileKey{grid-area:2/1}
+ #mx-institute .lightbox .movie.compareCells .cellPlot{grid-area:3/1}
+ #mx-institute .lightbox .movie.compareCells .chartbody{grid-area:4/1}
+ #mx-institute .lightbox .movie.compareCells .signalbar .zoom{position:static}
+ #mx-institute .lightbox .movie.compareCells :is(.chartbody,.cellPlot){grid-template-rows:38px minmax(0,1fr)}
+}
+@media (max-height:535px) and (orientation:landscape){
+ #mx-institute .lightbox .movie.compareCells .signalbar{grid-area:1/2}
+ #mx-institute .lightbox .movie.compareCells .profileKey{grid-area:1/1}
+ #mx-institute .lightbox .movie.compareCells .cellPlot{grid-area:2/1}
+ #mx-institute .lightbox .movie.compareCells .chartbody{grid-area:2/2}
+ #mx-institute .lightbox .movie.compareCells{padding:6px 12px 10px;grid-template-rows:35px minmax(0,1fr)}
+ #mx-institute .lightbox .movie.compareCells :is(.chartbody,.cellPlot){grid-template-rows:32px minmax(0,1fr)}
+}
+#mx-institute .longNumbers .values span{width:7.8ch}
+@container plotrow (max-width:350px){
+ #mx-institute .longNumbers .values{font-size:11.5px}
+}
+@container plotrow (max-width:290px){
+ #mx-institute .longNumbers label{display:none}
+}
+@container plotrow (min-width:540px){
+ #mx-institute .plotLabel :is(label,strong,select),#mx-institute .values{font-size:15px}
+ #mx-institute .values span{width:7.6ch}
+}
+@container plotrow (max-width:398px){
+ #mx-institute .movie .signalbar>button{width:32px;height:32px}
+ #mx-institute .movie .figureChoice button,#mx-institute .profileKey .tWindow{font-size:13px;padding:0 8px;height:28px}
+ #mx-institute .movie #beatRead{font-size:13px;margin-left:7px}
+ #mx-institute .profileKey button i{width:20px}
+ #mx-institute .profileKey button:not(.tWindow){font-size:13px;gap:5px}
+ #mx-institute .values{font-size:12px}
+}
+@container plotrow (max-width:325px){
+ #mx-institute .movie .signalbar>button{width:29px}
+ #mx-institute .movie .figureChoice button,#mx-institute .profileKey .tWindow{font-size:12.5px;padding:0 6px}
+ #mx-institute .movie #beatRead{font-size:12px;margin-left:5px}
+ #mx-institute .profileKey button i{width:16px}
+ #mx-institute .profileKey .tWindow svg{display:none}
+ #mx-institute .values{font-size:11.5px}
+ #mx-institute .values span{width:6.65ch}
+ #mx-institute .plotLabel :is(label,strong,select){font-size:12px}
+}
+@container plotrow (max-width:278px){
+ #mx-institute .movie .signalbar>button{width:25px}
+ #mx-institute .movie .figureChoice button{font-size:12px;padding:0 4px}
+ #mx-institute .movie #beatRead{font-size:11px;margin-left:2px}
+ #mx-institute .values{font-size:11px}
+ #mx-institute .values span{width:6.1ch}
+ #mx-institute .profileKey button i{width:12px}
+ #mx-institute .profileKey button:not(.tWindow){gap:3px;font-size:12px}
+ #mx-institute .chartbody .plotLabel label{display:none}
+}
+/* The ventricular cut and the cellular comparison occupy the existing figure. */
+#mx-institute .movie .organ{grid-template-columns:minmax(0,1fr)}
+#mx-institute .movie .cutChoice{
+ position:absolute;left:14px;top:15px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:30px;
+ padding:1px 9px;color:#e1f3ff;background:#0b2439cc;border:1px solid #b1dbf54d;font:490 13px/1 var(--type)
+}
+#mx-institute .movie .cutChoice svg{width:16px;height:16px;stroke-width:1.75}
+#mx-institute .movie .cutChoice:hover{border-color:var(--mx-hot);color:var(--mx-hot)}
+#mx-institute .movie .wallStage{position:relative;display:grid;place-items:center;min-height:0;min-width:0;touch-action:none;cursor:grab}
+#mx-institute .movie .wallStage:active{cursor:grabbing}
+#mx-institute .movie .wallStage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mx-institute .wallLoad{font-size:13px}
+#mx-institute .cutOpen .organ{grid-template-rows:48px minmax(0,1fr) 37px}
+#mx-institute .cutOpen .wallStage{grid-row:2}
+#mx-institute .cutOpen .vm-scale{grid-row:1;align-self:center;justify-self:end;padding:10px 24px 0 0;gap:7px}
+#mx-institute .cutOpen .vm-scale i{width:clamp(54px,7cqw,128px)}
+#mx-institute .depthBar{
+ grid-row:3;display:flex;align-items:center;justify-content:center;gap:11px;
+ font:460 13px/1 var(--type);color:#e5f1fc;padding-bottom:7px
+}
+#mx-institute .depthBar input#wallDepth{width:clamp(94px,12cqw,220px);height:28px;cursor:ew-resize;appearance:auto;accent-color:#ffc18b;touch-action:pan-y}
+#mx-institute .depthBar .repeatCut{width:30px;height:30px;color:white}
+#mx-institute .depthBar .repeatCut:hover{color:var(--mx-hot)}
+#mx-institute .depthBar .repeatCut svg{width:17px;height:17px}
+#mx-institute .movie .figureChoice button{display:inline-block}
+#mx-institute .movie .figureChoice i{display:none;font-style:normal}
+#mx-institute .movie.anatomical{grid-template-rows:50px 35px minmax(0,1fr)}
+#mx-institute .movie.anatomical :is(.signals,.cellPanel){display:contents}
+#mx-institute .movie.anatomical .organ{grid-area:1/1/4/2;grid-template-rows:minmax(0,1fr) 37px;padding:8px 8px 0 4px}
+#mx-institute .movie.anatomical .wallStage{grid-row:1}
+#mx-institute .movie.anatomical .wallModel{
+ mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent),
+  linear-gradient(transparent var(--label-space,0%),#000 var(--edge,10%) 90%,transparent);
+ mask-composite:intersect
+}
+#mx-institute .movie.anatomical:has(.regionSwitch button:nth-child(2)[aria-pressed=true]) .wallModel{
+ --label-space:min(8%,24px);--edge:min(25%,72px)
+}
+#mx-institute .movie.anatomical .depthBar{grid-row:2}
+#mx-institute .movie.anatomical :is(.signalbar,.profileKey,.cellPlot){margin-right:clamp(21px,2.2cqw,44px)}
+#mx-institute .movie.anatomical .signalbar{grid-area:1/2;padding-top:10px}
+#mx-institute .movie.anatomical .profileKey{grid-area:2/2;gap:22px}
+#mx-institute .movie.anatomical .cellPlot{grid-area:3/2;grid-template-rows:26px minmax(0,1fr);margin-bottom:11px}
+#mx-institute .lightbox .movie.anatomical{grid-template-rows:50px 40px minmax(0,1fr);padding-block:6dvh}
+#mx-institute .lightbox .cutOpen .vm-scale{font-size:13px}
+#mx-institute .lightbox .cutOpen:not(.anatomical) .organ{padding-block:3dvh;grid-template-rows:48px minmax(0,1fr) 44px}
+#mx-institute .lightbox .cutOpen .cutChoice{top:calc(3dvh + 14px)}
+@container plotrow (max-width:455px){
+ #mx-institute .movie .figureChoice button{padding-inline:7px;font-size:13px}
+ #mx-institute .movie .signalbar>button{width:32px}
+ #mx-institute .movie #beatRead{margin-left:4px;font-size:13px}
+}
+@container plotrow (max-width:370px){
+ #mx-institute .movie .figureChoice button{padding-inline:6px;font-size:12.5px}
+ #mx-institute .movie .figureChoice span{display:none}
+ #mx-institute .movie .cellChoice{text-transform:capitalize}
+ #mx-institute .movie .figureChoice i{display:inline}
+}
+@container plotrow (max-width:315px){
+ #mx-institute .movie .figureChoice button{padding-inline:5px;font-size:12px}
+ #mx-institute .movie .signalbar>button{width:28px}
+ #mx-institute .movie #beatRead{margin-left:3px;font-size:12px}
+}
+@container plotrow (max-width:274px){
+ #mx-institute .movie .figureChoice button{padding-inline:3px;font-size:11.5px}
+ #mx-institute .movie .signalbar>button{width:24px}
+ #mx-institute .movie #beatRead{margin-left:1px;font-size:11px}
+}
+@container mxhome (max-width:1120px){
+ #mx-institute .movie .cutChoice{top:10px;left:10px;min-height:28px;font-size:12px;padding:0 6px;gap:3px}
+ #mx-institute .cutOpen .vm-scale{font-size:11px;gap:5px;padding:4px 13px 0 0}
+ #mx-institute .cutOpen .vm-scale i{width:50px}
+ #mx-institute .movie.anatomical :is(.signalbar,.profileKey,.cellPlot){margin-right:13px}
+ #mx-institute .movie.anatomical{grid-template-rows:45px 31px minmax(0,1fr)}
+ #mx-institute .movie.anatomical .profileKey{gap:14px}
+ #mx-institute .movie.anatomical .organ{padding-inline:1px}
+ #mx-institute .depthBar{font-size:12px;gap:8px}
+}
+@container mxhome (max-width:560px){
+ #mx-institute .leadstory .movie.cutOpen{height:clamp(408px,103cqw,480px);grid-template-rows:minmax(0,1.14fr) minmax(0,1fr)}
+ #mx-institute .leadstory .movie.cutOpen:not(.anatomical) .organ{grid-template-rows:39px minmax(0,1fr) 31px}
+ #mx-institute .leadstory .movie.cutOpen .cutChoice{top:8px;left:14px}
+ #mx-institute .leadstory .movie.cutOpen .vm-scale{padding-right:17px;font-size:12px}
+ #mx-institute .leadstory .movie.cutOpen .vm-scale i{width:78px}
+ #mx-institute .leadstory .movie .depthBar{padding:0}
+ #mx-institute .leadstory .movie.anatomical{grid-template-rows:40px minmax(0,1.02fr) 31px minmax(0,1fr)}
+ #mx-institute .leadstory .movie.anatomical .organ{grid-area:2/1;grid-template-rows:minmax(0,1fr) 31px;padding:0 4px}
+ #mx-institute .leadstory .movie.anatomical :is(.signalbar,.profileKey,.cellPlot){margin-inline:15px}
+ #mx-institute .leadstory .movie.anatomical .signalbar{grid-area:1/1;padding-top:5px}
+ #mx-institute .leadstory .movie.anatomical .profileKey{grid-area:3/1;gap:20px}
+ #mx-institute .leadstory .movie.anatomical .cellPlot{grid-area:4/1;margin-bottom:6px}
+}
+@media (orientation:portrait){
+ #mx-institute .lightbox .movie.anatomical{grid-template-rows:42px minmax(0,1fr) 37px minmax(0,.84fr);padding:10px 4vw}
+ #mx-institute .lightbox .movie.anatomical .organ{grid-area:2/1;grid-template-rows:minmax(0,1fr) 36px;padding:0}
+ #mx-institute .lightbox .movie.anatomical :is(.signalbar,.profileKey,.cellPlot){margin-inline:0}
+ #mx-institute .lightbox .movie.anatomical .signalbar{grid-area:1/1;padding-top:0}
+ #mx-institute .lightbox .movie.anatomical .signalbar .zoom{position:static}
+ #mx-institute .lightbox .movie.anatomical .profileKey{grid-area:3/1}
+ #mx-institute .lightbox .movie.anatomical .cellPlot{grid-area:4/1}
+ #mx-institute .lightbox .movie.cutOpen .vm-scale{padding-right:17px}
+}
+@media (orientation:landscape) and (max-height:535px){
+ #mx-institute .lightbox .movie.anatomical{padding-block:0;grid-template-rows:46px 33px minmax(0,1fr)}
+ #mx-institute .lightbox .cutOpen .vm-scale i{width:46px}
+ #mx-institute .lightbox .cutOpen .vm-scale{font-size:11px}
+}
+@container mxhome (min-width:561px) and (max-width:900px){
+ #mx-institute .leadstory .movie.cutOpen .cutChoice svg{display:none}
+ #mx-institute .leadstory .cutOpen .vm-scale i{width:39px}
+}
+/* Voltage sampling is confined to the plane on which the six probes were verified. */
+#mx-institute .movie.anatomical .vm-scale{grid-row:2;align-self:center;justify-self:center;gap:8px;font-size:12px;padding:0 0 8px}
+#mx-institute .movie.anatomical .vm-scale i{width:clamp(72px,8cqw,160px)}
+#mx-institute .movie.anatomical .cellPlot{grid-template-rows:minmax(0,1fr)}
+#mx-institute .regionSwitch{grid-area:2/2;display:flex;align-items:center;margin-right:clamp(21px,2.2cqw,44px);gap:0;min-width:0}
+#mx-institute .regionSwitch button{
+ height:27px;font:510 13px/1 var(--type);padding:0 10px;color:#cbe1ef;
+ background:transparent;border:1px solid #97c4e44d
+}
+#mx-institute .regionSwitch button[aria-pressed=true]{color:white;border-color:#abcfe1;background:#23485f}
+#mx-institute .regionSwitch button:hover{border-color:var(--mx-hot);color:var(--mx-hot)}
+#mx-institute .regionSwitch span{margin-left:auto;color:#c1d9e8;font-size:13px;font-weight:470}
+@container mxhome (max-width:1120px){
+ #mx-institute .regionSwitch{margin-right:13px}
+ #mx-institute .regionSwitch button{font-size:12px;padding:0 7px;height:25px}
+ #mx-institute .regionSwitch span{font-size:12px}
+}
+@container mxhome (max-width:560px){
+ #mx-institute .leadstory .regionSwitch{grid-area:3/1;margin-inline:15px}
+ #mx-institute .leadstory .movie.anatomical .vm-scale{padding:0;font-size:11px}
+}
+@media (orientation:portrait){
+ #mx-institute .lightbox .regionSwitch{grid-area:3/1;margin:0}
+}
+/* One compact switch alongside playback, in the same position in every stage. */
+#mx-institute .movie .signalbar .autoTour{
+ margin-left:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;
+ gap:5px;width:auto;height:28px;padding:0 7px;font:510 13px/1 var(--type);
+ color:#c2d5e5;background:transparent;border:1px solid #a7cade52
+}
+#mx-institute .movie .signalbar .autoTour svg{width:15px;height:15px}
+#mx-institute .movie .signalbar .autoTour[aria-pressed=true]{color:white;background:#23485f;border-color:#abcfe1}
+#mx-institute .movie .signalbar .autoTour:hover{color:var(--mx-hot);border-color:currentColor}
+#mx-institute .movie .signalbar .hold{margin-left:2px}
+#mx-institute .movie .signalbar .autoTour.waitingTour{position:relative}
+#mx-institute .autoTour.waitingTour::after{
+ content:"";position:absolute;inset:auto 0 0;height:2px;transform-origin:left;
+ background:#a2ffe1;transform:scaleX(var(--remaining,1))
+}
+#mx-institute .movie.cycling .landmarks{opacity:var(--marksFade,1)}
+#mx-institute .movie.cycling.blendSurface .organ .heartmotion{
+ position:absolute;inset:0 auto auto 0;height:calc(100% - 32px);pointer-events:none;
+ opacity:var(--surfaceMix);z-index:1
+}
+#mx-institute .movie.cycling.blendSurface .wallStage{opacity:calc(1 - var(--surfaceMix))}
+@container mxhome (max-width:560px){
+ #mx-institute .leadstory .movie.cycling.blendSurface .organ .heartmotion{height:calc(100% - 20px)}
+}
+@media (orientation:landscape){
+ #mx-institute .lightbox .movie.cycling.blendSurface .organ .heartmotion{height:calc(100% - 7dvh)}
+}
+#mx-institute .movie.cycling :is(.liveECG,.liveAP){opacity:var(--plotFade,1)}
+@container plotrow (max-width:510px){
+ #mx-institute .movie .figureChoice button{font-size:13px;padding-inline:7px}
+ #mx-institute .movie .signalbar>button:not(.autoTour){width:30px}
+ #mx-institute .movie .signalbar .autoTour{font-size:12px;padding:0 6px}
+ #mx-institute .movie #beatRead{margin-left:4px;font-size:13px}
+}
+@container plotrow (max-width:445px){
+ #mx-institute .movie .figureChoice span{display:none}
+ #mx-institute .movie .cellChoice{text-transform:capitalize}
+ #mx-institute .movie .figureChoice i{display:inline}
+}
+@container plotrow (max-width:365px){
+ #mx-institute .movie .signalbar .autoTour svg{display:none}
+ #mx-institute .movie .signalbar .autoTour{height:26px;padding-inline:5px}
+ #mx-institute .movie .figureChoice button{font-size:12.5px;padding-inline:5px}
+ #mx-institute .movie .signalbar>button:not(.autoTour){width:28px}
+ #mx-institute .movie #beatRead{margin-left:2px;font-size:12px}
+}
+@container plotrow (max-width:305px){
+ #mx-institute .movie .figureChoice button{padding-inline:3px;font-size:11.5px}
+ #mx-institute .movie .signalbar>button:not(.autoTour){width:24px}
+ #mx-institute .movie .signalbar .autoTour{font-size:11.5px;padding-inline:4px}
+ #mx-institute .movie #beatRead{margin-left:1px;font-size:11px}
+}
+/* Keep the player height and buttons stable when the anatomical view changes. */
+@container mxhome (max-width:560px){
+ #mx-institute .leadstory .movie:not(.compareCells){height:clamp(408px,103cqw,480px)}
+ #mx-institute .leadstory .movie:not(.anatomical,.compareCells){grid-template-rows:40px minmax(0,1.02fr) minmax(0,1fr)}
+ #mx-institute .leadstory .movie:not(.anatomical,.compareCells) .signals{display:contents}
+ #mx-institute .leadstory .movie:not(.anatomical,.compareCells) .signalbar{grid-area:1/1;margin-inline:15px;padding-top:5px}
+ #mx-institute .leadstory .movie:not(.anatomical,.compareCells) .organ{grid-area:2/1}
+ #mx-institute .leadstory .movie:not(.anatomical,.compareCells) .chartbody{grid-area:3/1;margin:0 15px 6px}
+}
+@media (orientation:portrait){
+ #mx-institute .lightbox .movie:not(.anatomical,.compareCells){grid-template-rows:42px minmax(0,1fr) minmax(0,.84fr);padding:10px 4vw}
+ #mx-institute .lightbox .movie:not(.anatomical,.compareCells) .signals{display:contents}
+ #mx-institute .lightbox .movie:not(.anatomical,.compareCells) .signalbar{grid-area:1/1}
+ #mx-institute .lightbox .movie:not(.anatomical,.compareCells) .organ{grid-area:2/1}
+ #mx-institute .lightbox .movie:not(.anatomical,.compareCells) .chartbody{grid-area:3/1}
+}
+@container mxhome (min-width:561px) and (max-width:1120px){
+ #mx-institute .leadstory .movie.anatomical{grid-template-rows:48px 31px minmax(0,1fr)}
+ #mx-institute .leadstory .movie:not(.compareCells) .signals{padding-right:13px}
+}
+@container plotrow (max-width:274px){
+ #mx-institute .movie .figureChoice button{padding-inline:2px}
+ #mx-institute .movie .signalbar .hold{margin-left:0}
+}
+@media (orientation:landscape) and (min-height:536px){
+ #mx-institute .lightbox .movie:not(.anatomical,.compareCells) .signals{padding-block:calc(6dvh + 10px) 6dvh}
+}
+/* Navigation and the two scientific features on the front page. */
+#mx-institute .mobilepaths{display:none}
+#mx-institute .rail .frequent{display:block;min-width:0}
+#mx-institute .rail .frequent h2{margin-bottom:10px}
+#mx-institute #labpaths{border-top:1px solid #c1c4c6}
+#mx-institute #labpaths>details{border-bottom:1px solid #c1c4c6}
+#mx-institute #labpaths summary{
+ display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
+ min-height:clamp(39px,3.15cqw,49px);padding:8px 0;font:590 1em/1.26 var(--type);color:var(--ink)
+}
+#mx-institute #labpaths summary::-webkit-details-marker{display:none}
+#mx-institute #labpaths summary::before,#mx-institute .mobilepaths button::after{
+ content:"";width:.47em;height:.47em;border:solid currentColor;border-width:0 1.65px 1.65px 0;
+ transform:rotate(-45deg);margin:0 2px;flex:none
+}
+#mx-institute #labpaths summary small{font:400 .84em/1.25 var(--mono);letter-spacing:-.03em;margin-left:auto;white-space:nowrap;color:var(--mx-muted)}
+#mx-institute #labpaths details[open]>summary::before,#mx-institute .mobilepaths button[aria-expanded=true]::after{transform:rotate(45deg) translate(-1px,-1px)}
+#mx-institute #labpaths details[open]>summary,#mx-institute #moduleTree>summary{color:var(--mx-red)}
+#mx-institute #labpaths a{display:block;padding:7px 3px 7px 19px;font:470 .95em/1.3 var(--type);color:var(--mx-blue)}
+#mx-institute #labpaths :is(a,summary):focus-visible{outline-offset:0}
+#mx-institute #labpaths details[open]>a:last-child{margin-bottom:9px}
+#mx-institute #moduleTree details summary{min-height:36px;gap:7px}
+
+#mx-institute #moduleTree details>a{display:flex;padding:7px 1px;gap:9px;color:var(--ink);font-weight:460}
+#mx-institute #moduleTree a b{font:400 .89em/1.52 var(--mono);color:#54575a}
+#mx-institute #moduleTree details>a:hover{background:#fffcf8}
+#mx-institute #moduleTree p{padding:3px 0 11px;font-size:.88em;color:#41464a;line-height:1.4}
+#mx-institute #moduleTree p a{display:inline;padding:0;font:inherit;color:var(--mx-red);font-weight:600}
+#mx-institute #labpaths :is(a,summary):is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute #labpaths a[aria-current=page]{color:var(--mx-red);font-weight:640}
+#mx-institute #labpaths a[aria-current=page]::before{display:none}
+#mx-institute #labpaths a[href^="https:"]::after{content:" ↗";font-size:.84em}
+#mx-institute .frequent .allpaths{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding-block:13px}
+#mx-institute .allpaths svg{width:17px}
+#mx-institute #mx-narrow .find,#mx-institute #mx-narrow .frequent{flex:none}
+@container mxhome (min-width:780px){
+ #mx-institute .cap{position:sticky;top:0;z-index:9}
+ #mx-institute #mx-narrow{position:sticky;top:var(--capheight);height:calc(100dvh - var(--capheight));align-self:start;min-height:0}
+ #mx-institute #mx-narrow .rail{flex:1 1 0;position:static;min-height:0;overflow:auto;scrollbar-width:thin;padding-bottom:8px}
+ #mx-institute #mx-narrow #mx-contact{position:static}
+ #mx-institute #fileheading{scroll-margin-top:var(--capheight)}
+}
+@media (max-height:460px){
+ #mx-institute #mx-narrow{overflow:auto}
+ #mx-institute #mx-narrow .rail{flex:none;overflow:visible}
+}
+@container mxhome (min-width:780px) and (max-width:1030px){
+ #mx-institute #moduleTree details summary{font-size:13px;letter-spacing:-.02em;gap:5px}
+ #mx-institute #labpaths summary small{font-size:11px}
+ #mx-institute #labpaths summary{gap:7px}
+}
+@container mxhome (max-width:779px){
+ #mx-institute .mobilepaths{display:flex;justify-content:space-between;align-items:center;padding:0 clamp(14px,3.55cqw,21px);font-size:clamp(13px,3.6cqw,15px);border-bottom:1px solid var(--mx-hair)}
+ #mx-institute .mobilepaths :is(a,button){min-height:40px;display:flex;align-items:center;font-weight:590;text-decoration:none;gap:.45em;cursor:pointer}
+ #mx-institute .mobilepaths button,#mx-institute .mobilepaths [aria-current=page]{color:var(--mx-red)}
+ #mx-institute .mobilepaths button::after{transform:rotate(45deg) translate(-1px,-1px)}
+ #mx-institute .mobilepaths button[aria-expanded=true]::after{transform:rotate(225deg)}
+ #mx-institute #mx-narrow.showmenu .rail{max-height:calc(100dvh - 100px);overflow:auto;display:flex;gap:16px}
+ #mx-institute #mx-narrow .inmenu{flex:none}
+ #mx-institute #mx-narrow.browseModules .inmenu{order:1}
+ #mx-institute #labpaths summary{min-height:44px}
+ #mx-institute #labpaths details>a{padding-block:11px}
+ #mx-institute #labpaths details>summary{font-size:15px}
+ #mx-institute #mx-narrow .frequent{margin:0}
+ #mx-institute main{padding-top:10px}
+}
+#mx-institute .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.56cqw,30px);font-size:var(--body-size)}
+#mx-institute .paths :is(#mx-research,#mx-teaching){display:flex;flex-direction:column;min-width:0;padding:0}
+/* One target per preview. Only the links below it open individual activities. */
+#mx-institute .paths .spotlight{display:block;color:var(--mx-red)}
+#mx-institute .paths .heading{align-items:center;gap:6px}
+#mx-institute .paths .heading h2{color:var(--mx-ink);margin:0}
+#mx-institute .paths .browse{font-size:clamp(14px,1.05cqw,16px);font-weight:550;display:flex;align-items:center;gap:.45em}
+#mx-institute .paths .heading svg{width:1em}
+#mx-institute .paths .spotlight:is(:hover,:focus-visible) :is(.browse,h2){color:var(--mx-orange)}
+#mx-institute .paths .spotlight:focus-visible{outline:2px solid var(--mx-orange);outline-offset:3px}
+#mx-institute .paths .art{position:relative;display:flex;width:100%;height:clamp(155px,min(14cqw,22svh),250px);aspect-ratio:auto}
+#mx-institute .paths .recovery{background:linear-gradient(112deg,#25262a,#111216)}
+#mx-institute .paths .torsoLesson{background:radial-gradient(ellipse at 29% 42%,#254458,#10283a 55%,#071c30)}
+#mx-institute #frontThorax,#mx-institute .paths .torsoLesson .thoraxMotion{display:block;object-fit:contain;object-position:center;width:52%;height:100%}
+#mx-institute .paths .torsoLesson .leadLesson{width:48%}
+#mx-institute .paths nav{display:grid;border-bottom:1px solid var(--mx-hair)}
+#mx-institute .paths nav a{padding:9px 0;line-height:1.28;border-top:1px solid var(--mx-hair);color:var(--mx-blue);font-weight:510}
+#mx-institute .paths nav a:first-child{border-top:none}
+#mx-institute .paths nav a:is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute #front #mx-lesson{margin:16px 0}
+/* Show all topics together. Narrow screens expand an individual list on demand. */
+#mx-institute .pathList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(18px,1.85cqw,32px);margin-top:var(--g)}
+#mx-institute .pathList article{min-width:0;border-top:2px solid var(--mx-ink)}
+#mx-institute #sections .pathList h2{font-size:clamp(18px,1.42cqw,23px);line-height:1.28;letter-spacing:-.02em;margin:12px 0}
+#mx-institute .pathList h2 button{display:none}
+@supports(grid-template-rows:subgrid){
+ @container mxhome (min-width:619px){
+  #mx-institute .pathList article{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  #mx-institute .pathList article>div{display:contents}
+  #mx-institute .pathList article nav{align-self:start}
+ }
+}
+#mx-institute #sections .pathList p{color:#43484b;font-size:clamp(14px,1.04cqw,16px);line-height:1.38;margin:0 0 12px}
+#mx-institute #sections .pathList a{display:block;border-top:1px solid var(--mx-hair);font-size:clamp(14px,1.08cqw,16px);padding:.56em 0;line-height:1.32;color:var(--mx-blue);font-weight:490}
+#mx-institute #sections .pathList a:is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute #sections .areaIndex a[href^="https:"]::after{content:" ↗";font-size:.86em}
+#mx-institute #sections .areaIndex .refs{border-top:1px solid var(--mx-ink);margin-top:var(--g);padding-top:1em;gap:.7em 1.65em;font-size:clamp(14px,1.1cqw,17px)}
+@container mxhome (min-width:1110px){
+ #mx-institute #lessonList{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container mxhome (min-width:1300px){
+ #mx-institute #studyList{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container mxhome (max-width:920px){
+ #mx-institute .paths .browse{font-size:13px;gap:5px}
+ #mx-institute .paths .heading h2{font-size:19px}
+ #mx-institute .paths .art{height:143px}
+ #mx-institute .paths .torsoLesson .leadLesson{width:47%}
+ #mx-institute #frontThorax,#mx-institute .paths .torsoLesson .thoraxMotion{width:53%}
+}
+@container mxhome (max-width:618px){
+ #mx-institute .paths,#mx-institute .pathList{grid-template-columns:minmax(0,1fr)}
+ #mx-institute .paths{font-size:15px;gap:20px}
+ #mx-institute .paths .art{height:clamp(150px,47cqw,230px)}
+ #mx-institute #sections .pathList a,#mx-institute .paths nav a{min-height:44px;padding:12px 0}
+ #mx-institute .pathList{gap:0;border-top:2px solid var(--mx-ink)}
+ #mx-institute .pathList article{border-top:1px solid var(--mx-hair)}
+ #mx-institute .pathList article:first-child{border-top:none}
+ #mx-institute #sections .pathList h2{font-size:17px;margin:0}
+ #mx-institute .pathList h2>span,#mx-institute .pathList h2:has(button[aria-expanded=false])+div{display:none}
+ #mx-institute .pathList h2 button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;padding:15px 0;color:var(--mx-ink);font:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer}
+ #mx-institute .pathList h2 button::after{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.8px 1.8px 0;margin:0 5px}
+ #mx-institute .pathList h2 button[aria-expanded=true]{color:var(--mx-red)}
+ #mx-institute .pathList h2 button[aria-expanded=true]::after{transform:rotate(-135deg)}
+ #mx-institute .pathList h2 button:is(:hover,:focus-visible){color:var(--mx-orange)}
+ #mx-institute #sections .pathList article>div{padding-left:14px;margin:0 0 13px;border-left:1px solid #adb2b4}
+ #mx-institute #sections .areaIndex .refs{margin-top:0;gap:12px 22px}
+}
+
+#mx-institute .teaching-example{display:grid;align-items:center;gap:clamp(16px,2.1cqw,35px);grid-template-columns:32% minmax(0,1fr)}
+#mx-institute .teaching-example .exampleTorso{display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 29% 42%,#254458,#10283a 55%,#071c30)}
+#mx-institute .teaching-example .lessonTorso{display:block;width:100%;height:auto;object-fit:contain}
+#mx-institute #sections .teaching-example #exercise{margin:1em 0;padding:1em}
+#mx-institute #sections .teaching-example .refs{margin:8px 0}
+#mx-institute #sections .topic-shortcuts{margin-top:-.38em}
+#mx-institute :is(.paths,.teaching-example) .symbol{width:1em;height:1em}
+#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"]{color:var(--mx-red);font-weight:620}
+#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"] b{color:inherit}
+#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"]::after{content:"→";margin-left:auto}
+#mx-institute[data-current=home] #moduleTree details>a[href$="#torax"]:is(:hover,:focus-visible){color:var(--mx-orange)}
+@container mxhome (max-width:980px){
+ #mx-institute .teaching-example{grid-template-columns:1fr}
+ #mx-institute .teaching-example .lessonTorso{height:clamp(175px,48cqw,244px)}
+}
+@container mxhome (max-width:779px){
+ #mx-institute #mx-narrow .inmenu :is(a[href="#research"],a[href="#education"]){display:none}
+}
+
+/* Keep the same subject headings in the search rail and Research. */
+
+
+
+#mx-institute #labpaths :is(#researchTree,#educationTree)>details>a{padding-left:30px}
+#mx-institute #labpaths :is(#researchTree,#educationTree)>details[open]>a:last-child{padding-bottom:11px;margin:0}
+#mx-institute #labpaths :is(#researchTree,#educationTree)>a:first-of-type{padding-top:2px;padding-bottom:11px}
+#mx-institute #labpaths summary:focus-visible{outline-offset:0}
+#mx-institute .movie .signalbar .autoTour[aria-pressed=true]{background:var(--mx-red);border-color:#ffbcce;color:white}
+#mx-institute .movie .signalbar .autoTour[aria-pressed=true]:is(:hover,:focus-visible){background:#913100;color:white;border-color:var(--mx-hot)}
+#mx-institute .rail .field{border-color:#85898c}
+#mx-institute #labpaths a[aria-current=page]{box-shadow:inset 3px 0 currentColor}
+#mx-institute .mobilepaths a:is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute .mobilepaths [aria-current=page]{font-weight:700}
+#mx-institute #mx-narrow .frequent h2{color:var(--mx-ink)}
+#mx-institute #mx-narrow .frequent a[href$=".pdf"]{color:var(--mx-blue)}
+#mx-institute #mx-narrow .frequent a[href$=".pdf"]:is(:hover,:focus-visible){color:var(--mx-orange)}
+
+#mx-institute #sections .crumbs [aria-hidden=true]{color:var(--mx-muted)}
+
+#mx-institute #labpaths #moduleTree:not([open])>summary:not(:hover,:focus-visible){color:var(--mx-ink)}
+#mx-institute #labpaths a[aria-current=page]{font-weight:650}
+#mx-institute #mx-narrow .frequent #labpaths a[aria-current=page]:not(:hover,:focus-visible){color:var(--mx-red)}
+/* A complete open module group and the index fit above Contact on a 1710 × 923 display. */
+@container mxhome (min-width:1100px){
+ #mx-institute #labpaths>details>summary{min-height:clamp(39px,2.7cqw,43px)}
+ #mx-institute #moduleTree details summary{min-height:34px;padding-block:6px}
+ #mx-institute #moduleTree details>a{padding-block:6px}
+ #mx-institute .frequent .allpaths{padding-block:10px}
+ #mx-institute #labpaths details[open]>a:last-child{margin-bottom:5px}
+}
+
+#mx-institute .paths .thoraxMotion{position:absolute;inset:0 auto 0 0;pointer-events:none}
+#mx-institute .paths .art{font-variant-numeric:tabular-nums}
+/* Topic, group and destination each have their own text axis. */
+#mx-institute #labpaths{--indent:clamp(12px,1.08cqw,18px)}
+#mx-institute #labpaths>details>summary{font-size:clamp(15px,1.13cqw,17px);font-weight:640}
+#mx-institute #labpaths>details[open]{padding-bottom:8px}
+#mx-institute #labpaths>details>details{
+ margin-left:6px;border-left:1px solid #adb2b4;padding-left:var(--indent)
+}
+#mx-institute #labpaths>details>details>summary{
+ font-size:clamp(13px,1cqw,14.5px);font-weight:530;gap:7px;min-height:34px;padding-block:6px
+}
+#mx-institute #labpaths>details>details>summary::before{width:.4em;height:.4em}
+#mx-institute #labpaths>details>details[open]>summary{font-weight:610}
+#mx-institute #labpaths>details>details[open]>summary:not(:hover,:focus-visible){color:var(--mx-ink)}
+#mx-institute #labpaths>details>details[open]>summary:not(:hover,:focus-visible)::before{color:var(--mx-red)}
+#mx-institute #labpaths #moduleTree details>a,
+#mx-institute #labpaths :is(#researchTree,#educationTree)>details>a{
+ padding-left:34px;font-size:clamp(13px,.96cqw,14px);line-height:1.32
+}
+#mx-institute #labpaths #moduleTree details>a{padding-left:17px;gap:7px}
+#mx-institute #labpaths #moduleTree details>a:is(:hover,:focus-visible){color:var(--mx-orange)}
+#mx-institute #labpaths #moduleTree details>p{padding-left:17px}
+#mx-institute #labpaths>details>details[open]>a:last-child{margin-bottom:0;padding-bottom:10px}
+#mx-institute #labpaths>details>a{padding-left:calc(24px + var(--indent));font-size:clamp(13.5px,1cqw,15px)}
+#mx-institute #labpaths>details[open]>a:last-child{margin-bottom:0}
+#mx-institute #labpaths :is(summary,a):focus-visible{outline:2px solid var(--mx-orange)}
+@container mxhome (max-width:779px){
+ #mx-institute #labpaths{--indent:16px}
+ #mx-institute #labpaths>details>summary{font-size:16px}
+ #mx-institute #labpaths>details>details>summary{min-height:44px;font-size:15px}
+ #mx-institute #labpaths #moduleTree details>a,
+ #mx-institute #labpaths :is(#researchTree,#educationTree)>details>a,
+ #mx-institute #labpaths>details>a{min-height:44px;font-size:14px;padding-block:12px}
+}
+
+/* Shortcut to the contact information at the foot of the current view. */
+#mx-institute #mx-narrow #mx-contact{
+ margin:auto 0 0;padding:0 var(--edge);flex:none;
+ background:#e0e1e1;transition:opacity .15s ease,visibility .15s
+}
+/* Keep the rail's height and scroll position stable during the handoff. */
+#mx-institute #mx-narrow #mx-contact[inert]{opacity:0;visibility:hidden;pointer-events:none}
+#mx-institute #mx-contact h2{margin:0}
+#mx-institute #mx-contact h2 a{
+ display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:5px;
+ padding:15px 0 17px;color:var(--mx-ink);font:inherit
+}
+#mx-institute #mx-contact h2 a .person{grid-column:1/-1;color:#32383e;font:480 clamp(13px,1cqw,15px)/1.3 var(--type);letter-spacing:0}
+#mx-institute #mx-contact .symbol{width:18px;height:18px;color:var(--mx-red);transform:rotate(90deg)}
+#mx-institute #mx-contact h2 a:is(:hover,:focus-visible),
+#mx-institute #mx-contact h2 a:is(:hover,:focus-visible) :is(.person,.symbol){color:var(--mx-orange)}
+@container mxhome (max-width:779px){#mx-institute #mx-contact{display:none}}
+
+/* Align the mark with the rail and the first heading with the main content. */
+#mx-institute .siteEnd{
+ --night:#222528;--light-link:#b4d8ff;
+ display:block;margin:0;padding:0;border:0;background:var(--night);color:#e2e4e6;
+ font:400 clamp(14px,1.02cqw,15.5px)/1.45 var(--type)
+}
+#mx-institute #correspondence{
+ display:grid;align-items:start;gap:var(--inset);
+ grid-template-columns:calc(var(--side) - var(--edge)) .9fr 1fr 1fr;
+ padding:clamp(22px,2.1cqw,34px) var(--edge);scroll-margin-top:var(--capheight)
+}
+#mx-institute #correspondence:focus{outline:none}
+#mx-institute #correspondence:focus-visible{outline:2px solid var(--mx-hot);outline-offset:-3px}
+#mx-institute .siteEnd .collaborators ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+#mx-institute .siteEnd .collaborators li,#mx-institute .siteEnd section{display:grid;justify-items:start;row-gap:5px}
+#mx-institute .siteEnd a{text-decoration:none;color:var(--light-link);font-weight:450}
+#mx-institute .siteEnd h2{margin:0 0 5px;color:#fff;font:620 1.1em/1.3 var(--identity);letter-spacing:-.014em}
+#mx-institute .siteEnd .email{color:#fff;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+#mx-institute .siteEnd .endmark{display:flex;align-items:center;color:#fff;gap:8px;width:fit-content}
+#mx-institute .siteEnd .endmark b{font:800 clamp(28px,2.42cqw,38px)/1 'Barlow',sans-serif;white-space:nowrap;margin-top:-3px}
+#mx-institute .siteEnd .legal{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid #4f5255;padding:13px var(--edge);color:#d3d5d7;font-size:.92em}
+#mx-institute .siteEnd p{margin:0}
+#mx-institute .siteEnd nav{display:flex;flex-wrap:wrap;gap:8px clamp(14px,1.8cqw,30px)}
+#mx-institute .siteEnd a:is(:hover,:focus-visible){color:var(--mx-hot)}
+#mx-institute .siteEnd a:focus-visible{outline:2px solid var(--mx-hot);outline-offset:3px}
+@container mxhome (max-width:980px){
+ #mx-institute #correspondence{grid-template-columns:.75fr .96fr 1.12fr 1fr}
+ #mx-institute .siteEnd .endmark svg{width:26px}
+}
+@container mxhome (max-width:779px){
+ #mx-institute #correspondence{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px;scroll-margin-top:0}
+ #mx-institute .siteEnd .collaborators li,#mx-institute .siteEnd section{row-gap:8px}
+ #mx-institute .siteEnd .legal{padding-block:16px}
+}
+@container mxhome (max-width:505px){
+ #mx-institute #correspondence{grid-template-columns:1fr;row-gap:22px}
+ #mx-institute .siteEnd h2{margin:0}
+ #mx-institute .siteEnd nav{row-gap:12px}
+}

@@ -1,0 +1,45 @@
+main .mxTopics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:8px 26px;margin:12px 0 24px}
+main .mxTopics section{border-top:1px solid #c3c6c8;padding:12px 0 4px;min-width:0}
+main.prosepage .mxTopics h2{margin:0;font:630 1.15rem/1.26 var(--mx-type,"Plex",sans-serif);color:#191a1c}
+main .mxTopics p{margin:5px 0 7px;font-size:1rem}
+main .mxTopics section>div{display:flex;flex-wrap:wrap;gap:3px 16px}
+main .mxTopics a{font-size:.96rem;line-height:1.55;min-height:26px}
+main .mxStudy{border-top:2px solid #670322;margin-block:22px;padding-top:16px;scroll-margin-top:85px}
+main .mxStudy h2{margin:0 0 7px}
+main .mxStudy p{max-width:79ch;margin-block:8px 13px}
+main .mxScene{color:#fff9f0;background:#15191e;display:grid;grid-template-columns:1fr 1.18fr;align-items:center;padding:12px 14px;gap:5px 14px;font-variant-numeric:tabular-nums}
+main .mxScene>div{min-width:0}
+main .mxStudy .mxScene svg{display:block;width:100%;height:auto;max-height:22rem;font:500 16px var(--mx-type,"Plex",sans-serif)}
+main .mxLegend{display:flex;justify-content:space-around;gap:5px;font-weight:600}
+main .mxLegend span+span,#v3 .mxReadings span:last-child{color:#ffac64}
+main .mxSlice{aspect-ratio:560/244;width:100%;background-repeat:no-repeat}
+main #torso-ii .mxSlice{max-width:17rem;aspect-ratio:1;margin:auto}
+main .mxScale{display:flex;align-items:center;gap:10px;font-size:.95rem;justify-content:center}
+main .mxScale span{background:linear-gradient(to right,#38195c,#335b9d,#0c8d89,#72c16f,#fedd44);height:8px;width:50%}
+main .mxReadings{grid-column:1/-1;display:flex;gap:6px 24px;flex-wrap:wrap;justify-content:center;padding-top:8px;border-top:1px solid #49515c;font-size:1rem}
+main .mxReadings span{white-space:nowrap}
+main .mxReadings .mxTime{color:#ffb481;font-weight:620;min-width:7ch}
+main .mxAdjust:not([hidden]){display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0 11px}
+main .mxStudy .mxAdjust button{background:white;border:1px solid #aeb3b7;color:#191a1c;font:570 1rem var(--mx-type,"Plex",sans-serif);padding:7px 12px;min-height:40px;border-radius:4px;cursor:pointer}
+main .mxStudy .mxAdjust .mxPlay{min-width:5rem;background:#b10f32;border-color:#b10f32;color:white}
+main .mxStudy .mxAdjust button:hover{border-color:#b43900;color:white;background:#b43900}
+main .mxAdjust input{flex:1;min-width:96px;accent-color:#b43900;cursor:pointer;min-height:32px}
+main .mxStudy details{padding:9px 0;border-top:1px solid #d6d6d4}
+main .mxStudy summary{font-weight:590;cursor:pointer}
+main .mxStudy .mxRows{max-height:18rem;overflow:auto}
+main .mxStudy .mxRows table{width:100%;text-align:right;font-variant-numeric:tabular-nums}
+main .mxStudy .mxRows td,main .mxStudy .mxRows th{white-space:nowrap;text-align:right;padding:5px}
+main .mxStudy .mxRows thead th{position:sticky;top:0;background:#e8e9e9;color:#191a1c}
+main .mxStudy :focus-visible{outline:3px solid #b43900;outline-offset:3px}
+@media(max-width:850px){
+ main .mxScene{grid-template-columns:100%;padding:12px 6px}
+ main .mxScene>div:first-child{width:min(100%,25rem);margin:auto}
+ main #torso-ii .mxSlice{max-width:12rem}
+ main .mxReadings{gap:4px 12px;font-size:.94rem}
+}
+@media(max-width:560px){
+ main .mxAdjust input{order:-1;flex:0 0 100%;max-width:100%;margin:0}
+ main .mxStudy .mxAdjust button{padding:6px 7px;font-size:.94rem}
+ main .mxAdjust:not([hidden]){gap:6px}
+}
+@media print{main .mxAdjust:not([hidden]){display:none}main .mxScene{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}

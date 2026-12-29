@@ -1,6 +1,35 @@
 'use strict'
 ;(()=>{
 const catalog=[
+["Ventricular recovery in V3", "research.html#v3", "par q pair q I11-A cortes ventriculares onda t repolarización onda T ventricular recovery membrane voltage voltaje de membrana"],
+["Lead II at 202 ms", "education.html#torso-ii", "tórax corazón derivación II electrodos electrocardiograma potenciales pierna brazo torso KCL 08 lead 2"],
+["Compare ventricular gradients", "gradient.html", "gradiente ventricular fisiopatología repolarizacion"],
+["Study 130", "estudio130.html?lang=en", "estudio 130 medición pico maxima malla repolarización sonda"],
+["Path length and speed", "track-a.html", "velocidad de conducción recorrido distancia propagación"],
+["Class materials", "education.html#activities", "educación ejercicios fichas materiales clase prácticas"],
+["Books and worked problems", "education.html#books", "libros manual problemas resueltos"],
+["Study protocols", "research.html#projects", "investigación estudios protocolos"],
+["01 Cardiac cell (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula", "Module 01 módulo 01"],
+["02 Tissue propagation (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "Module 02 módulo 02"],
+["03 Bidomain (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "Module 03 módulo 03"],
+["04 Torso potentials (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "Module 04 módulo 04"],
+["05 Twelve leads (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "Module 05 módulo 05"],
+["06 Integrated ECG (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "Module 06 módulo 06"],
+["07 3D heart (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "Module 07 módulo 07"],
+["08 Heart and thorax (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "Module 08 módulo 08"],
+["09 Multiscale integration (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "Module 09 módulo 09"],
+["10 3D bidomain (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio3d", "Module 10 módulo 10"],
+["11 Measured ECG (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "Module 11 módulo 11"],
+["12 Optimization (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "Module 12 módulo 12"],
+["13 Personalization (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "Module 13 módulo 13"],
+["14 Imaging anatomy (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "Module 14 módulo 14"],
+["15 Individual assessment (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "Module 15 módulo 15"],
+["16 3D fitting (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "Module 16 módulo 16"],
+["17 Paired ECGs (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "Module 17 módulo 17"],
+["18 Simulated centers (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "Module 18 módulo 18"],
+["19 Simulated registry (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "Module 19 módulo 19"],
+["20 Simulated countries (advanced Lab)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "Module 20 módulo 20"],
+
  ['Study 130 · ST–T measurements','estudio130.html?lang=en','87 matches ST T probe 60 ms slope time markers 80 ms peaks grid cell model ORd TP06'],
  ['Study 130 · Four experiments','explorar130.html?lang=en','recording poles probe sensitivity experimental timing resolution signals CSV'],
  ['Measuring repolarization','explorar.html?lang=en','ST–T Gₓ Gx laboratory repolarization peak bipolar area Spanish English'],
@@ -67,10 +96,10 @@ const catalog=[
  ['Privacy and clinical limits','licenses.html#disclosures','Disclosures privacy clinical limits Disclosure privacy disclaimer health data clinical use limitations'],
  ['About MULE-M','about.html','Author Alejandro Bermejo Valdes name project scope licenses'],
  ['Discussion topics','discussions/index.html','Forum GitHub directory bookmarks Q&A Science Ideas Modules Collaborations Announcements'],
- ['Release history','updates.html','Versions updates changelog GitHub changes new features sessions JSON download ZIP offline checksum SHA-256 1.11.1 1.11.0 1.10.0 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.0.0 1.2.0 1.2.1 1.6.0 1.5.0 1.4.2 1.4.1 1.4.0 1.3.1 1.3.0 1.1.0 scientific website history release laboratory'],
+ ['Release history','updates.html','Versions updates changelog GitHub changes new features sessions JSON download ZIP offline checksum SHA-256 1.12.0 1.11.0 1.10.0 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.0.0 1.2.0 1.2.1 1.7.0 1.6.0 1.5.0 1.4.2 1.4.1 1.4.0 1.3.1 1.3.0 1.1.0 scientific website history release laboratory'],
 ["Module 01   Action potential in an isolated cardiac cell", "cell.html", "Module 01 Cardiac cell Beeler Reuter Mitchell Schaeffer second pulse CSV stimulus APD90 simulation"],
 ["Module 01   Cell profiles and 12-lead ECG", "cell.html#profiles", "Module 01 Cardiac cell T wave ventricular profiles O Hara Rudy cursor JSON CSV projection calculation"],
-["Chapter 20   Cellular action potentials and the T wave", "education.html#cell-profiles", "cardiac cell from a to the Cell profiles 12 lead ECG manual chapter 20 textbook T wave teaching"], ["Module 02   Tissue propagation (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#tejido", "Module 02 Tissue propagation"], ["Module 03   Bidomain (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#bidominio", "Module 03 Bidomain"], ["Module 04   Torso potentials (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#torso", "Module 04 Torso potentials"], ["Module 05   Twelve leads (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#ecg", "Module 05 Twelve leads"], ["Module 06   Integrated ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#integracion", "Module 06 Integrated ECG"], ["Module 07   3D heart (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#corazon", "Module 07 3D heart"], ["Module 09   Multiscale integration (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#multiescala", "Module 09 Multiscale integration"], ["Module 10   3D bidomain", "index.html#model10", "Module 10 3D bidomain"], ["Module 11   Measured ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#validacion", "Module 11 Measured ECG"], ["Module 12   Optimization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion", "Module 12 Optimization"], ["Module 13   Personalization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#personalizacion", "Module 13 Personalization"], ["Module 14   Imaging anatomy (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#imagenes", "Module 14 Imaging anatomy"], ["Module 15   Individual assessment (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#validacion3d", "Module 15 Individual assessment"], ["Module 16   3D fitting (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#optimizacion3d", "Module 16 3D fitting"], ["Module 17   Paired ECGs (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#clinica", "Module 17 Paired ECGs"], ["Module 18   Simulated centers (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#multicentrica", "Module 18 Simulated centers"], ["Module 19   Simulated registry (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#prospectiva", "Module 19 Simulated registry"], ["Module 20   Simulated countries (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html#internacional", "Module 20 Simulated countries"], ["Move an electrode in the full laboratory", "https://ajbermejov.github.io/MULE-M/laboratorio.html#torax", "move an electrode change position lead thorax adjust"], ["Rotate the torso and measure a lead", "index.html#thorax", "rotation heart view simulation zoom play cursor presentation"]
+["Chapter 20   Cellular action potentials and the T wave", "education.html#cell-profiles", "cardiac cell from a to the Cell profiles 12 lead ECG manual chapter 20 textbook T wave teaching"], ["Module 02   Tissue propagation (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "Module 02 Tissue propagation"], ["Module 03   Bidomain (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "Module 03 Bidomain"], ["Module 04   Torso potentials (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "Module 04 Torso potentials"], ["Module 05   Twelve leads (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "Module 05 Twelve leads"], ["Module 06   Integrated ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "Module 06 Integrated ECG"], ["Module 07   3D heart (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "Module 07 3D heart"], ["Module 09   Multiscale integration (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "Module 09 Multiscale integration"], ["Module 10   3D bidomain", "index.html#model10", "Module 10 3D bidomain"], ["Module 11   Measured ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "Module 11 Measured ECG"], ["Module 12   Optimization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "Module 12 Optimization"], ["Module 13   Personalization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "Module 13 Personalization"], ["Module 14   Imaging anatomy (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "Module 14 Imaging anatomy"], ["Module 15   Individual assessment (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "Module 15 Individual assessment"], ["Module 16   3D fitting (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "Module 16 3D fitting"], ["Module 17   Paired ECGs (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "Module 17 Paired ECGs"], ["Module 18   Simulated centers (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "Module 18 Simulated centers"], ["Module 19   Simulated registry (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "Module 19 Simulated registry"], ["Module 20   Simulated countries (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "Module 20 Simulated countries"], ["Move an electrode in the full laboratory", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "move an electrode change position lead thorax adjust"], ["Rotate the torso and measure a lead", "index.html#thorax", "rotation heart view simulation zoom play cursor presentation"]
 ]
 const button=get('openFinder'),box=get('finder'),input=get('find'),list=get('findList')
 if(!button)return
@@ -108,7 +137,7 @@ function update(){
  list.replaceChildren()
  for(const [label,url] of found){
  let a=document.createElement('a'),li=document.createElement('li')
- a.href=url;a.textContent=label;if(url.startsWith('https:')){a.rel='noreferrer';a.target='_blank'}
+ a.href=url;a.textContent=label;if(url.startsWith('https:')){a.rel='noreferrer';a.target='_blank';a.textContent+=' ↗';a.title='Opens in a new tab'}
  a.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  let u=new URL(url,location.href)
@@ -124,7 +153,7 @@ function update(){
 function close(refocus=true){
  box.hidden=true;button.setAttribute('aria-expanded','false')
  input.value='';list.replaceChildren()
- if(refocus)button.focus()
+ if(refocus)(button.offsetWidth?button:document.querySelector('.mxAsk')||button).focus()
 }
 button.onclick=()=>{
  if(!box.hidden){close();return}
