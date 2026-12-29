@@ -1,4 +1,8 @@
-# MULE-M scientific website 1.5.0
+# MULE-M scientific website 1.6.0
+
+[Study 130](estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
+
+[Estudio 130 en español](estudio130.html?lang=es) · [Cuatro experimentos](explorar130.html?lang=es)
 
 Use the [bilingual experiments](explorar.html?lang=en) to examine two measurement choices. In [ST–T](educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
 
@@ -14,7 +18,7 @@ MULE-M (*Multiscale Laboratory for Electrocardiology – Modeling*) simulates ho
 
 The [browser experiments](https://mule-m.org/laboratory.html#experiments) [compare T waves across 12 leads](https://mule-m.org/cell.html#profiles?grid=1), [measure ST displacement](https://mule-m.org/st.html), and [test how signal alignment affects J-point measurements](https://mule-m.org/research-objectives.html#alignment). The [experiment directory](https://mule-m.org/laboratory.html) links to all 20 modules. MULE-M has not been validated for clinical use.
 
-## Additional experiments in 1.5.0
+## Additional experiments in 1.6.0
 
 - Simulate [wave propagation in cardiac tissue](https://mule-m.org/tissue.html) with the Mitchell–Schaeffer model.
 - Use the [ECG lead equations](https://mule-m.org/formation.html) to examine how the reference potential and electrode connections affect each lead.
