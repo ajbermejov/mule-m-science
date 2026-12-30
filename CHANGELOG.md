@@ -2,6 +2,13 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation. Experiment links open the live website. To repeat an earlier exercise, extract the ZIP for that release and open `index.html`.
 
+## 1.13.1
+
+- Module 01 reports the voltage criterion and the timing of the sampled peak relative to the stimulus.
+- The sodium experiments show the sign of near-zero peaks, refine maxima beside stimulus edges, and explain the sample convention for integrating the stimulus.
+- The voltage-clamp guide distinguishes the numerical stopping test from parameter accuracy. The website continues to read J-point files from 1.13.0 and earlier supported versions.
+- [Laboratory 1.18.1](https://mule-m.org/updates.html#lab-1-18-1) extends nonfinal cell measurements to the next pulse and reports why a duration could not be measured.
+
 ## 1.13.0
 
 - The [six sodium experiments](https://mule-m.org/sodium.html) and [five-chapter guide](https://mule-m.org/sodium-guide.html) examine how conductance, activation, recovery, and the sodium gradient affect simulated measurements.

@@ -1,4 +1,6 @@
-# MULE-M scientific website 1.13.0
+# MULE-M scientific website 1.13.1
+
+<a id="mule-m-scientific-website-1130"></a>
 
 <a id="mule-m-scientific-website-1121"></a>
 
@@ -24,7 +26,9 @@ Experiment links open the live [science website](https://mule-m.org/). To work o
 
 Open the extracted files together. Explore two-pulse stimulation in Beeler–Reuter, then switch to voltage clamp in the reduced human O’Hara–Rudy fast sodium model. Compare calculated examples, test time and voltage offsets and inspect the scaled Jacobian. The figures and CSV records are local synthetic experiments. Use the [model credits and terms](sodium.html#credits) with the examples. The [reproduction guide](reproducibility.html#sodium-checks) gives a numerical example to check against your results.
 
-## Website 1.13.0
+## Website 1.13.1
+
+The [isolated cell](cell.html) identifies the voltage threshold and timing of the sampled peak. The [sodium experiments](sodium.html) show signed peaks near zero and refine slope estimates near the pulse boundary. The [methods](sodium-guide.html#credits) document the stimulus integral and the limits of numerical convergence.
 
 Open [Noise and the L-curve](l-curve.html). Change the signal-to-noise ratio (SNR) and the Tikhonov regularization parameter, inspect the angle β and compare the reconstruction with a known synthetic source on a ring. This teaching exercise is also available in the laboratory. It is for nonclinical use only.
 
@@ -32,15 +36,23 @@ Open the [ST–T and Gₓ experiments](explorar-en.html) or the [APD study](apd-
 
 [Choose a module guide](https://mule-m.org/laboratory.html#module-guides) or [open the laboratory guide index](https://ajbermejov.github.io/MULE-M/modules/). The guide pages are part of the laboratory download. The experiments on this website remain available in the website download.
 
-[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.13.0.bib) · [RIS](citations/mule-m-science-1.13.0.ris)
+[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.13.1.bib) · [RIS](citations/mule-m-science-1.13.1.ris)
 
 Include the page title, URL and access date when citing a web page. The [laboratory](https://ajbermejov.github.io/MULE-M/software.html) and the [textbook](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) have separate records. Their archive identifiers belong to the editions listed below.
 
-[Download website 1.13.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.0/MULE-M-Science-1.13.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.0/MULE-M-Science-1.13.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.13.0)
+[Download website 1.13.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.1/MULE-M-Science-1.13.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.1/MULE-M-Science-1.13.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.13.1)
 
-[Download MULE-M 1.18.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
+[Download MULE-M 1.18.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.1)
 
-Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.18.0 and website 1.13.0 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.18.1 and website 1.13.1 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+
+## Website 1.13.0
+
+[Archived website 1.13.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.0/MULE-M-Science-1.13.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.0/MULE-M-Science-1.13.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.13.0)
+
+[Archived MULE-M 1.18.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
+
+Website 1.13.0 linked to MULE-M 1.18.0. See the [laboratory](citations/MULE-M-1.18.0.bib) and [website](citations/mule-m-science-1.13.0.bib) citation records.
 
 ## Website 1.12.1
 

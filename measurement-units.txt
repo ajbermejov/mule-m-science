@@ -1,5 +1,5 @@
 MULE-M | CSV measurement dictionary
-Edition 1.1 | Website 1.13.0 | Earlier edition 1.0, website 1.6.0
+Edition 1.1 | Website 1.13.1 | Earlier edition 1.0, website 1.6.0
 
 Module 01. Isolated cell
 ------------------------
@@ -110,7 +110,7 @@ Archived beat data and methods | MULE-M Laboratory 1.9.1
 https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-beats.csv
 https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-methods.md
 
-Website 1.13.0 supplement | Cardiac sodium identifiability
+Website 1.13.1 supplement | Cardiac sodium identifiability
 MULE-M-sodium-*.csv
 Each file describes one simulated experiment. Read the metadata and
 settings first. Subsequent tables have their own column headings.
@@ -124,6 +124,10 @@ the stimulus contribution and the left limit at pulse offset.
 The stored trace uses the right limit at pulse offset. Times are in
 ms and voltages in mV. Read capture_status before using the slopes.
 A blank estimate indicates that the estimate was unavailable.
+For charge density in nC/cm², multiply each stimulus sample in µA/cm²
+by the time to the next sample in ms, then sum over the pulse. The
+trace has unequal time steps. Hold the stimulus constant between samples.
+The slope calculation includes both limits at the pulse boundary.
 
 Voltage clamp | Fast sodium current
 g is the ratio of maximal conductance to its model-specific reference

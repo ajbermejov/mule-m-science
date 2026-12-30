@@ -7,6 +7,21 @@ const urls=()=>WB.share({model:model.value,...Object.fromEntries(fields.map(f=>[
 const isBR=()=>model.value==='br'
 const name=()=>model.selectedOptions[0].text
 const unit=()=>isBR()?'mV':''
+function captureText({model, params, metrics, upstroke: u, v}) {
+  const br = model === 'br'
+  const first = Math.round(u.start / u.sample)
+  const offset = first + Math.round(params.width / u.sample)
+  // The stored maximum comes from the S1 window. Preserve the earliest sample in a tie.
+  const peakAt = v.indexOf(metrics.peak, first)
+  const criterion = 'S₁ voltage criterion ' + (metrics.captured ? 'met (' : 'unmet (') +
+    (br ? 'peak ' : 'normalized peak ') + (metrics.captured ? '> ' : '≤ ') + (br ? '0 mV).' : '0.5).')
+  const time = (peakAt * u.sample).toFixed(1) + ' ms'
+  const phase = peakAt < offset ? 'during the pulse' : peakAt === offset ? 'at pulse offset' : 'after the pulse'
+  const timing = params.amplitude === 0 ? ' S₁ amplitude is zero. The first maximum occurs at ' + time + '.' :
+    ' The sampled peak occurs ' + phase + ' (' + time + ').'
+  const sodium = br && params.na === 0 ? ' Fast sodium conductance is zero.' : ''
+  return criterion + timing + sodium + (metrics.captured ? ' This criterion alone cannot establish a regenerative response.' : '')
+}
 function upstrokeText({model, metrics, upstroke: u}) {
   const format = (rate, at) => rate.toFixed(3) + (model === 'br' ? ' mV/ms' : ' ms⁻¹') + ' at ' + at.toFixed(2) + ' ms'
   const warning = u.late ? 'Late upstroke. The strongest sampled rise before the S₁ peak falls outside the first 50 ms (' +
@@ -67,7 +82,7 @@ function compute(){
  get('apSample').textContent=comparison.sample
  get('apStep').textContent=comparison.step
  get('apNote').textContent=comparison.note
- get('apCaption').textContent=(!m.captured?'No capture at S₁.':m.apd===null?'S₁ captured. The trace did not reach 90% repolarization within the measurement window.':'S₁ captured.')+(p.second?' S₂ at '+(E.start+p.interval)+' ms.':'')+(base.checked&&m.apd!==null?' APD90 change from default '+signed(m.apd-reference.metrics.apd,1)+' ms.':'')
+ get('apCaption').textContent=captureText(trace)+(m.captured&&m.apd===null?' The trace did not reach 90% repolarization within the measurement window.':'')+(p.second?' S₂ at '+(E.start+p.interval)+' ms.':'')+(base.checked&&m.apd!==null?' APD90 change from default '+signed(m.apd-reference.metrics.apd,1)+' ms.':'')
  read()
 }
 function setup(restore){
