@@ -98,7 +98,7 @@
   sync()
   const header=['t_ms','reference','offset_mV','RA_LA_exchanged',...names.map(n=>n+'_mV'),...leads.map(n=>n+'_mV'),...leads.map(n=>'baseline_'+n+'_mV'),...names.map(n=>n+'_physical_node'),'source']
   const positions=position()
-  const records=samples.map(({shifted,values,z},t)=>[t,ref.value,z,+swap.checked,...shifted,...values,...leads.map(n=>data[n][t]),...names.map(n=>positions[n]),'KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0, doi:10.5281/zenodo.7253863 · MULE-M web 1.9.1'])
+  const records=samples.map(({shifted,values,z},t)=>[t,ref.value,z,+swap.checked,...shifted,...values,...leads.map(n=>data[n][t]),...names.map(n=>positions[n]),'KCL 01 · Qian and Bishop (2022), adapted, CC BY 4.0, doi:10.5281/zenodo.7253863 · MULE-M web 1.9.2'])
   download('MULE-M-05-08-leads.csv',linesCSV([header,...records]),'text/csv')
  }
  restore(true)

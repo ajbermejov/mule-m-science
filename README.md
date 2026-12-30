@@ -1,4 +1,6 @@
-# MULE-M scientific website 1.9.1
+# MULE-M scientific website 1.9.2
+
+<a id="mule-m-scientific-website-191"></a>
 
 <a id="mule-m-scientific-website-190"></a>
 
@@ -6,7 +8,17 @@
 
 Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
 
-[Download website 1.9.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.1/MULE-M-Science-1.9.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.1/MULE-M-Science-1.9.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.1)
+## Website 1.9.2
+
+[Download website 1.9.2 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.2/MULE-M-Science-1.9.2.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.2/MULE-M-Science-1.9.2.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.2)
+
+[Download MULE-M 1.14.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
+
+Use the [software citation](publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.14.1 and website 1.9.2 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](reproducibility.html#session-checks) explains how to identify each version.
+
+[Archived MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
+
+[Archived website 1.9.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.1/MULE-M-Science-1.9.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.1/MULE-M-Science-1.9.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.1)
 
 ## Website 1.9.1
 
@@ -28,7 +40,7 @@ The website keeps the original comparison open when you follow a laboratory link
 
 Extract all files together and open **index.html**. Start with [lead II](index.html#lead-ii), the [ventricular sections](research.html#v3) or the [interactive thorax](signals.html#thorax). The Lab links open advanced experiments over the network. The original measurements, references and archived book editions remain separate from this interface release.
 
-[Download MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
+[Earlier laboratory release · MULE-M 1.14.0](updates.html#lab-1-14-0)
 
 The laboratory ZIP includes [Module 12 · Track A V3](track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
 

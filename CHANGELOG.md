@@ -2,6 +2,12 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
 
+## 1.9.2
+
+- Download [MULE-M 1.14.1 and its SHA-256 checksum](updates.html#lab-1-14-1). The [1.14.0 archive](updates.html#lab-1-14-0) remains available.
+- Use the [software citation](publications.html#citation-software) and [license](licenses.html#uses) for the laboratory version used in your work.
+- Check the [profile exporter versions](reproducibility.html#session-checks) when exchanging files. The underlying models and reference data are unchanged.
+
 ## 1.9.1
 
 - Open the [100 Hz diagram and 1,000 Hz exercise](research-objectives.html#brugada) in the laboratory or follow the original protocols separately.

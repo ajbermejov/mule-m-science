@@ -516,7 +516,7 @@ footer textarea{color:var(--ink)}
  .sheetOnly main>:not(.reading),.sheetOnly .reading>:not(#sheet),.sheetOnly #sheet .row,.sheetOnly #sheet .actions{display:none!important}
  .sheetOnly #sheet{border:0;margin-top:0;padding-top:0}
  .sheetOnly #sheet h2{font-size:20pt}
- .sheetOnly #sheet:before{content:'MULE-M 1.8.0     Module 12     Website 1.9.1';font:600 11pt var(--sans)}
+ .sheetOnly #sheet:before{content:'MULE-M 1.8.0     Module 12     Website 1.9.2';font:600 11pt var(--sans)}
  .sheetOnly #sheet p,.sheetOnly #sheet li{font-size:11pt}
 }
 

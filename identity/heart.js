@@ -1835,7 +1835,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Laboratory overview','index.html?lang=en#anatomy'],['Exercise guide','guia.html#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.14.0 and downloads',repo+'/releases/tag/v1.14.0','zip checksum'],
+  ['MULE-M on GitHub',repo],['Release 1.14.1 and downloads',repo+'/releases/tag/v1.14.1','MULE-M laboratory v1.14.1 zip checksum SHA-256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -1947,6 +1947,11 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   contribute:'Contribute',licenses:'Licenses',st:'ST–T',explorar:'ST–T and Gₓ','educacion-st':'ST–T education','inicio-st':'ST–T introduction',
   'laboratorio-st':'ST–T laboratory',evidencia:'ST–T evidence',vasos:'Fixed charge','laboratorio-gx':'Gₓ laboratory',estudio130:'Study 130',explorar130:'Study 130 experiments'
  }))entries.push([label+' online',web+slug+'.html','web online '+slug]);
+ entries.push(
+  ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.9.2','updates.html#website-1-9-2','website v1.9.2 release notes'],
+  ['Scientific website 1.9.1 archive','updates.html#website-1-9-1','website v1.9.1 release downloads ZIP checksum SHA-256']
+ );
  entries.push(['MULE-M online',web,'home'],['Track A guide','lab/guia.html?lang=en#path-speed','speed'],['Laboratory results','lab/index.html?lang=en#method','waves']);
  entries.push(['V3 in pair Q',routes['web.v3'],'onda T repolarización cortes comparación'],['Ventricular gradient','gradient.html','gradiente ventricular'],['Electrode sites','electrodes.html','electrodos posiciones']);
  // Native disclosures provide Enter and Space. Escape backs up one level.
@@ -2166,7 +2171,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.14.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0',
+ 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.14.1) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}
