@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use the MULE-M scientific website, cite its version and identify the page or experiment you used."
+type: software
+title: "MULE-M scientific website"
+version: "1.10.0"
+date-released: 2026-12-30
+repository-code: "https://github.com/ajbermejov/mule-m-science"
+url: "https://mule-m.org/"
+authors:
+  - family-names: "Bermejo Valdés"
+    given-names: "Alejandro Jesús"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0000-0002-8407-487X"

@@ -22,7 +22,7 @@
   if(connection.reference05)params.set('reference',connection.reference05)
   if(connection.swap05)params.set('swap','1')
   form.href='formation.html#formation?'+params
-  get('back08').href='index.html#thorax?'+new URLSearchParams({thorax:lead.value,t08:at(),yaw08:yaw,tilt08:pitch,zoom08:zoom,map08:layer.value})
+  get('back08').href='signals.html#thorax?'+new URLSearchParams({thorax:lead.value,t08:at(),yaw08:yaw,tilt08:pitch,zoom08:zoom,map08:layer.value})
  }
  const active=()=>positions()[site.value]
  function notice(){

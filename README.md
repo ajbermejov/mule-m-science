@@ -1,4 +1,6 @@
-# MULE-M scientific website 1.9.2
+# MULE-M scientific website 1.10.0
+
+<a id="mule-m-scientific-website-192"></a>
 
 <a id="mule-m-scientific-website-191"></a>
 
@@ -6,15 +8,29 @@
 
 <a id="mule-m-scientific-website-180"></a>
 
-Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
+Experiment links open the live [science website](https://mule-m.org/). To work offline, use the ZIP for the version you need. Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
+
+## Website 1.10.0
+
+[Choose a module guide](https://mule-m.org/laboratory.html#module-guides) or [open the laboratory guide index](https://ajbermejov.github.io/MULE-M/modules/). The guide pages are part of the laboratory download. The experiments on this website remain available in the website download.
+
+[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.10.0.bib) · [RIS](citations/mule-m-science-1.10.0.ris)
+
+Include the page title, URL and access date when citing a web page. The [laboratory](https://ajbermejov.github.io/MULE-M/software.html) and the [textbook](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) have separate records. Their archive identifiers belong to the editions listed below.
+
+[Download website 1.10.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.10.0/MULE-M-Science-1.10.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.10.0/MULE-M-Science-1.10.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.10.0)
+
+[Download MULE-M 1.15.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.15.0)
+
+Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.15.0 and website 1.10.0 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
 
 ## Website 1.9.2
 
-[Download website 1.9.2 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.2/MULE-M-Science-1.9.2.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.2/MULE-M-Science-1.9.2.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.2)
+[Archived website 1.9.2 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.2/MULE-M-Science-1.9.2.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.2/MULE-M-Science-1.9.2.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.2)
 
-[Download MULE-M 1.14.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
+[Archived MULE-M 1.14.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1)
 
-Use the [software citation](publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.14.1 and website 1.9.2 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](reproducibility.html#session-checks) explains how to identify each version.
+Website 1.9.2 linked to MULE-M 1.14.1. The [laboratory](citations/MULE-M-1.14.1.bib) and [website](citations/mule-m-science-1.9.2.bib) BibTeX records identify those releases.
 
 [Archived MULE-M 1.14.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.14.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0)
 
@@ -22,9 +38,9 @@ Use the [software citation](publications.html#citation-software) for the laborat
 
 ## Website 1.9.1
 
-Open the [Brugada teaching diagram and J-point exercise](research-objectives.html#brugada) from **Interactive laboratory**. The original methods remain under **Archived protocols**. The [research objectives](research-objectives.html) also link to the ventricular tachycardia diagram and the recovery bounds used in the measurement checks.
+Open the [Brugada teaching diagram and J-point exercise](https://mule-m.org/research-objectives.html#brugada) from **Interactive laboratory**. The original methods remain under **Archived protocols**. The [research objectives](https://mule-m.org/research-objectives.html) also link to the ventricular tachycardia diagram and the recovery bounds used in the measurement checks.
 
-Website 1.9.1 keeps the profile exporter from website 1.9.0 for compatibility with MULE-M 1.14.0. The profile JSON identifies that exporter as version 1.9.0. See the [verification guide](reproducibility.html) for the versions associated with each model.
+Website 1.9.1 keeps the profile exporter from website 1.9.0 for compatibility with MULE-M 1.14.0. The profile JSON identifies that exporter as version 1.9.0. See the [verification guide](https://mule-m.org/reproducibility.html) for the versions associated with each model.
 
 [Archived website 1.9.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.9.0/MULE-M-Science-1.9.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.9.0)
 
@@ -32,29 +48,29 @@ Website 1.9.1 keeps the profile exporter from website 1.9.0 for compatibility wi
 <a id="website-180"></a>
 ## Website 1.9.0
 
-The [privacy guide](licenses.html#privacy) explains which laboratory modules keep local files and results in memory and how to clear them. For a registry in module 19 or 20, save the PR19 JSON file and check the saved copy before restarting.
+The [privacy guide](https://mule-m.org/licenses.html#privacy) explains which laboratory modules keep local files and results in memory and how to clear them. For a registry in module 19 or 20, save the PR19 JSON file and check the saved copy before restarting.
 
-Compare [tissue arrival times at fixed probes](tissue.html#spatial-refinement), check the imposed and measured shifts in the [J-point exercise](research-objectives.html#alignment) and exchange [profile sessions](cell.html#profiles?grid=1) with MULE-M 1.14.0. Use the [verification guide](reproducibility.html) to check a session. Record the software version, source model, settings and file checksums separately.
+Compare [tissue arrival times at fixed probes](https://mule-m.org/tissue.html#spatial-refinement), check the imposed and measured shifts in the [J-point exercise](https://mule-m.org/research-objectives.html#alignment) and exchange [profile sessions](https://mule-m.org/cell.html#profiles?grid=1) with MULE-M 1.14.0. Use the [verification guide](https://mule-m.org/reproducibility.html) to check a session. Record the software version, source model, settings and file checksums separately.
 
 The website keeps the original comparison open when you follow a laboratory link. For an older link without a view, select either the difference or both curves in the laboratory. Earlier releases may lack the current file format or return link.
 
-Extract all files together and open **index.html**. Start with [lead II](index.html#lead-ii), the [ventricular sections](research.html#v3) or the [interactive thorax](signals.html#thorax). The Lab links open advanced experiments over the network. The original measurements, references and archived book editions remain separate from this interface release.
+For offline use, extract all files together and open `index.html`. Online, start with [lead II](https://mule-m.org/#lead-ii), the [ventricular sections](https://mule-m.org/research.html#v3) or the [interactive thorax](https://mule-m.org/signals.html#thorax). The Lab links open advanced experiments over the network. The original measurements, references and archived book editions remain separate from this interface release.
 
-[Earlier laboratory release · MULE-M 1.14.0](updates.html#lab-1-14-0)
+[Earlier laboratory release · MULE-M 1.14.0](https://mule-m.org/updates.html#lab-1-14-0)
 
-The laboratory ZIP includes [Module 12 · Track A V3](track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
+The laboratory ZIP includes [Module 12 · Track A V3](https://mule-m.org/track-a.html#offline). Extract all files and open **anatomy-speed.html** to run the practice offline.
 
-[Study 130](estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
+[Study 130](https://mule-m.org/estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](https://mule-m.org/explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
 
-[Estudio 130 en español](estudio130.html?lang=es) · [Cuatro experimentos](explorar130.html?lang=es)
+[Move the probe](https://mule-m.org/explorar130.html?lang=en&caso=2) · [Estudio 130 en español](https://mule-m.org/estudio130.html?lang=es) · [Cuatro experimentos](https://mule-m.org/explorar130.html?lang=es) · [Mover la sonda](https://mule-m.org/explorar130.html?lang=es&caso=2)
 
-Use the [bilingual experiments](explorar.html?lang=en) to examine two measurement choices. In [ST–T](educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
+Use the [bilingual experiments](https://mule-m.org/explorar.html?lang=en) to examine two measurement choices. In [ST–T](https://mule-m.org/educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](https://mule-m.org/vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](https://mule-m.org/laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
 
-**Module 12 · [Two paths, one travel time](track-a.html)** · Track A V3. Move two wave fronts, compare the speeds that fit an exact observation and find the range allowed by a tolerance. [Classroom materials](education.html#track-a) and [analytic checks](reproducibility.html#track-a) accompany the [laboratory exercise](https://ajbermejov.github.io/MULE-M/anatomy-speed.html?mode=guided). This idealized teaching example does not estimate conduction speed from a surface ECG.
+**Module 12 · [Two paths, one travel time](https://mule-m.org/track-a.html)** · Track A V3. Move two wave fronts, compare the speeds that fit an exact observation and find the range allowed by a tolerance. [Classroom materials](https://mule-m.org/education.html#track-a) and [analytic checks](https://mule-m.org/reproducibility.html#track-a) accompany the [laboratory exercise](https://ajbermejov.github.io/MULE-M/anatomy-speed.html?mode=guided). This idealized teaching example does not estimate conduction speed from a surface ECG.
 
-**Research extension [APD islands and layers · KCL r2](apd-islands.html#anatomy)** · Follow the two 1 ml controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources. [Refinement](apd-islands.html#refinement) · [Contact](apd-islands.html#contact) · [Signed area](apd-islands.html#polarity) · [Robustness](apd-islands.html#robustness). The viewer uses precomputed samples in 180–560 ms. Original settings, exports and the r1 protocol are preserved. The source meshes are [Qian and Bishop, Whole Torso Computational Models](https://doi.org/10.5281/zenodo.7253863), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We use reduced meshes, transformed coordinates, projected electrodes and prescribed APD fields. Data and controls work offline in a copy of this tree.
+**Research extension [APD islands and layers · KCL r2](https://mule-m.org/apd-islands.html#anatomy)** · Follow the two 1 ml controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources. [Refinement](https://mule-m.org/apd-islands.html#refinement) · [Contact](https://mule-m.org/apd-islands.html#contact) · [Signed area](https://mule-m.org/apd-islands.html#polarity) · [Robustness](https://mule-m.org/apd-islands.html#robustness). The viewer uses precomputed samples in 180–560 ms. Original settings, exports and the r1 protocol are preserved. The source meshes are [Qian and Bishop, Whole Torso Computational Models](https://doi.org/10.5281/zenodo.7253863), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We use reduced meshes, transformed coordinates, projected electrodes and prescribed APD fields. Data and controls work offline in a copy of this tree.
 
-**Research extension [APD islands and layers · KCL 03 r1](apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
+**Research extension [APD islands and layers · KCL 03 r1](https://mule-m.org/apd-islands.html)** · Dataset kcl03-r1. Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A. Use this source tree to run the extension offline. Previously released archives are unchanged.
 
 [Visit mule-m.org](https://mule-m.org/) | [Teaching exercises](https://mule-m.org/education.html) | [Research protocols](https://mule-m.org/research.html) | [Laboratory software](https://github.com/ajbermejov/MULE-M)
 
@@ -83,11 +99,11 @@ The last three experiments reuse archived simulations or error tables from MULE-
 
 ## Offline use
 
-Extract the complete website archive and open [index.html](index.html) with JavaScript enabled. Keep the files together. External references and the advanced laboratory require an internet connection. See the [change log](CHANGELOG.md) for the website release history.
+Extract the complete website archive and open `index.html` with JavaScript enabled. The [online home page](https://mule-m.org/) follows the latest deployment. Keep the files together. External references and the advanced laboratory require an internet connection. See the [change log](CHANGELOG.md) for the website release history.
 
 ## Reconstruct lead II from electrode potentials
 
-In [Heart and thorax](https://mule-m.org/#thorax), select lead II with the electrodes in their default positions. At 202 ms, lead II is negative because the left leg electrode is at a lower potential than the right arm electrode.
+In [Heart and thorax](https://mule-m.org/signals.html#thorax), select lead II with the electrodes in their default positions. At 202 ms, lead II is negative because the left leg electrode is at a lower potential than the right arm electrode.
 
 In [kcl01-08.csv](kcl01-08.csv), find the row where `t_ms` equals 202. Subtract `RA_mV` from `LL_mV` before rounding and compare the result with `II_mV`. Both give **−0.440 mV** to three decimal places. Rotating the view leaves the electrodes in place and the voltage unchanged. Advancing the simulation by 1 ms changes the voltage to **−0.475 mV**.
 
@@ -117,6 +133,13 @@ Including the four additional leads reversed the [model ranking](https://ajberme
 The website and laboratory have [separate release histories](https://mule-m.org/updates.html). For a simulation, cite the laboratory version that produced the data. For a lesson or figure, identify the website version and the underlying data source. The lead II and model ranking examples use reference data from [MULE-M 1.8.0](https://github.com/ajbermejov/MULE-M/tree/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89). The [citation guide](https://mule-m.org/publications.html) covers other releases and exercises.
 
 See the [terms of use and component licenses](https://mule-m.org/licenses.html) before reusing code, figures, or data.
+
+### Archived editions on Zenodo
+
+The software and book have separate records. The version numbers below refer to those deposits. Cite the website separately when you use a web experiment.
+
+- Laboratory software 1.9.2 — [10.5281/zenodo.25729477](https://doi.org/10.5281/zenodo.25729477)
+- *Computational Electrocardiography: Biophysical Foundations and Numerical Methods*, edition 1.9.2 — [10.5281/zenodo.25729586](https://doi.org/10.5281/zenodo.25729586)
 
 ### Version 1.8.1 on Zenodo
 

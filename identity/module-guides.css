@@ -1,0 +1,13 @@
+.p-laboratory #module-guides{scroll-margin-top:5.5rem;max-width:76rem;padding-bottom:1.15rem}
+.p-laboratory #module-guides h2{margin:0 0 .45rem}
+.p-laboratory #module-guides>p{margin:.35rem 0 1.25rem}
+.p-laboratory .guide-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem}
+.p-laboratory .guide-groups section{margin:0;padding:0;min-width:0;border:0}
+.p-laboratory .guide-groups h3{margin:0;padding:.65rem 0;border-top:2px solid var(--mx-wine);font:650 1.04rem/1.35 var(--mx-type);color:var(--mx-wine)}
+.p-laboratory .guide-groups ul{list-style:none;padding:0;margin:0}
+.p-laboratory .guide-groups li{margin:0;padding:0;border-top:1px solid var(--mx-hair)}
+.p-laboratory .guide-groups a{display:grid;grid-template-columns:1.35rem 1fr;gap:.45rem;min-height:2.7rem;padding:.65rem 0;text-decoration:none;overflow-wrap:anywhere;line-height:1.32;color:var(--mx-blue);font-size:1rem}
+.p-laboratory .guide-groups a:hover,.p-laboratory .guide-groups a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.p-laboratory .guide-groups a span{font-weight:550;color:var(--mx-muted);font-variant-numeric:tabular-nums}
+@media(max-width:83rem){.p-laboratory .guide-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:36rem){.p-laboratory .guide-groups{grid-template-columns:1fr}}

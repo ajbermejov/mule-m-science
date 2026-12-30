@@ -1257,7 +1257,7 @@ const comparison=(()=>{
  const heart=$('.heartChoice'),cell=$('.cellChoice');
  const title=$('#featureTitle'),intro=$('.feature-intro p'),link=$('.feature-intro a'),linkText=link.querySelector('span');
  const normal=[title.textContent,intro.textContent,link.getAttribute('href'),linkText.textContent];
- const featured=['Ventricular ECG by cell profile','Module 01 compares three independent O’Hara–Rudy simulations, each using one profile in both ventricles.',"https://ajbermejov.github.io/MULE-M/"+data.source.page,'Open module 01'];
+ const featured=['Ventricular ECG by cell profile','Module 01 compares three independent O’Hara–Rudy simulations, each using one profile in both ventricles.','https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula-profiles','Open module 01'];
  const originalLabels=[beatClock,chart].map(e=>e.getAttribute('aria-label'));
  let zoomT=false,plots,offset08=0;
  for(const name of data.lead_order)choose.add(new Option(name,name));
@@ -1665,8 +1665,37 @@ function onReturn(){
  if(window.scrollY<=1||rect.bottom>0&&rect.top<innerHeight&&rect.top>=-rect.height*.5)showHeart()
 }
 window.addEventListener('scroll',onReturn,{passive:true});
-const routes={"lab.module01": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula", "lab.module02": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "lab.module03": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "lab.module04": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "lab.module05": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "lab.module06": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "lab.module07": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "lab.module08": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "lab.module09": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "lab.module10": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio3d", "lab.module11": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "lab.module12": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "lab.module13": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "lab.module14": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "lab.module15": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "lab.module16": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "lab.module17": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "lab.module18": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "lab.module19": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "lab.module20": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "web.education": "education.html", "web.research": "research.html", "web.leadII": "#lead-ii", "web.v3": "research.html#v3", "web.thorax": "signals.html#thorax", "web.positions": "#positions", "web.study130": "explorar130.html?lang=en&caso=3", "lab.pairQ": "https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3&from=v3", "web.models": "experiment.html?mode=free&w=0.35", "web.track": "track-a.html"}, addresses={"#research": "research.html", "#education": "education.html", "#experiments": "laboratory.html#experiments", "#publications": "publications.html", "#about": "about.html", "#home": "index.html", "#thorax": "signals.html#thorax", "lab/identificabilidad.html?lang=en&pair=0&margin=50&view=v3": "research.html#v3", "lab/apd-islands.html?lang=en#anatomy": "apd-islands.html", "lab/anatomy-speed.html?mode=guided": "track-a.html", "lab/explorar130.html?lang=en&caso=3": "explorar130.html?lang=en&caso=3", "lab/explorar130.html?lang=en": "explorar130.html?lang=en", "lab/estudio130.html?lang=en": "estudio130.html?lang=en", "lab/apd-islands.html?lang=en": "apd-islands.html", "lab/vasos.html?lang=en": "vasos.html?lang=en", "lab/educacion-st.html?lang=en": "educacion-st.html?lang=en", "lab/inicio-st.html?lang=en": "inicio-st.html?lang=en", "lab/alumno.html?lang=en": "alumno.html?lang=en", "lab/profesor.html?lang=en": "profesor.html?lang=en"};
- const resolvePath=path=>Object.hasOwn(addresses,path)?addresses[path]:path.startsWith('lab/')?"https://ajbermejov.github.io/MULE-M/"+path.slice(4):path.startsWith('https://mule-m.org/')?path.slice(19)||'index.html':path;
+const routes={"lab.module01": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula", "lab.module02": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "lab.module03": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "lab.module04": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "lab.module05": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "lab.module06": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "lab.module07": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "lab.module08": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "lab.module09": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "lab.module10": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio3d", "lab.module11": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "lab.module12": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "lab.module13": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "lab.module14": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "lab.module15": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "lab.module16": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "lab.module17": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "lab.module18": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "lab.module19": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "lab.module20": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "web.education": "education.html", "web.research": "research.html", "web.leadII": "#lead-ii", "web.v3": "research.html#v3", "web.thorax": "signals.html#thorax", "web.positions": "#positions", "web.study130": "explorar130.html?lang=en&caso=3", "lab.pairQ": "https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3&from=v3", "web.models": "experiment.html?mode=free&w=0.35", "web.track": "track-a.html"}, addresses={
+  "#research": "research.html",
+  "#education": "education.html",
+  "#experiments": "laboratory.html#experiments",
+  "#publications": "publications.html",
+  "#about": "about.html",
+  "#home": "index.html",
+  "#thorax": "signals.html#thorax",
+  "lab/identificabilidad.html?lang=en&pair=0&margin=50&view=v3": "research.html#v3",
+  "lab/apd-islands.html?lang=en#anatomy": "apd-islands.html",
+  "lab/anatomy-speed.html?mode=guided": "track-a.html",
+  "lab/apd-islands.html?lang=en": "apd-islands.html"
+};
+ const studyPages = {
+  'explorar.html':'explorar.html', 'evidencia.html':'evidencia.html',
+  'inicio-st.html':'inicio-st.html', 'st.html':'laboratorio-st.html',
+  'educacion-st.html':'educacion-st.html', 'alumno.html':'alumno.html',
+  'profesor.html':'profesor.html', 'estudio130.html':'estudio130.html',
+  'explorar130.html':'explorar130.html', 'estudio-gx.html':'vasos.html',
+  'vasos.html':'laboratorio-gx.html'
+ };
+ const studiesEn = new Set(Object.values(studyPages));
+ function resolvePath(path){
+  if(Object.hasOwn(addresses,path))return addresses[path];
+  if(path.startsWith('lab/')){
+   const file=path.slice(4).split(/[?#]/,1)[0];
+   if(Object.hasOwn(studyPages,file))return studyPages[file]+path.slice(4+file.length);
+   return 'https://ajbermejov.github.io/MULE-M/'+path.slice(4);
+  }
+  return path.startsWith('https://mule-m.org/')?path.slice(19)||'index.html':path;
+ }
  const entries=[["01 Cardiac cell","lab/laboratorio.html?lang=en#celula","Module 1"],["02 Tissue propagation","lab/laboratorio.html?lang=en#tejido","Module 2"],["03 Bidomain","lab/laboratorio.html?lang=en#bidominio","Module 3"],["04 Torso potentials","lab/laboratorio.html?lang=en#torso","Module 4"],["05 Twelve leads","lab/laboratorio.html?lang=en#ecg","Module 5"],["06 Integrated ECG","lab/laboratorio.html?lang=en#integracion","Module 6"],["07 3D heart","lab/laboratorio.html?lang=en#corazon","Module 7"],["08 Heart and thorax","lab/laboratorio.html?lang=en#torax","Module 8 KCL 01 ECG time heart 12 leads data"],["09 Multiscale integration","lab/laboratorio.html?lang=en#multiescala","Module 9"],["10 3D bidomain","lab/laboratorio.html?lang=en#bidominio3d","Module 10 KCL 3D bidomain cardiac mesh and ECG"],["11 Measured ECG","lab/laboratorio.html?lang=en#validacion","Module 11"],["12 Optimization","lab/laboratorio.html?lang=en#optimizacion","Module 12 lead weighting"],["13 Personalization","lab/laboratorio.html?lang=en#personalizacion","Module 13"],["14 Imaging anatomy","lab/laboratorio.html?lang=en#imagenes","Module 14"],["15 Individual assessment","lab/laboratorio.html?lang=en#validacion3d","Module 15"],["16 3D fitting","lab/laboratorio.html?lang=en#optimizacion3d","Module 16"],["17 Paired ECGs","lab/laboratorio.html?lang=en#clinica","Module 17"],["18 Simulated centers","lab/laboratorio.html?lang=en#multicentrica","Module 18"],["19 Simulated registry","lab/laboratorio.html?lang=en#prospectiva","Module 19"],["20 Simulated countries","lab/laboratorio.html?lang=en#internacional","Module 20"],["Move electrodes","#positions","positions limbs ll"],["Calculate lead II","#lead-ii","lead 2 ECG lab exercise data table 08 samples"],["Compare two electrode positions","#positions","lead ii 4466"],["Data and models","#data","ECG PTB-XL datasets KCL"],["Brugada syndrome","https://mule-m.org/research-objectives.html#brugada","Pedro studies"],["Inverse problem","https://mule-m.org/inverse.html","research ECG"],["Teaching materials","#education","textbook class lectures lesson"],["Research protocols","#research","replication validation"],["Textbook and workbook","https://mule-m.org/education.html#books","books pdf"],["Publications","#publications","citations cite paper"],["Permissions","https://mule-m.org/licenses.html#uses","licenses reuse copyright"],["About MULE-M","#about","group laboratory"],["Contact","#contact","collaboration help bermejo"],["Forum","https://mule-m.org/forum.html","discussion questions"],["Experiments","#experiments","laboratory modules 20"],["Contact and permissions","#contact","email support technical help"],["KCL 01 and Gerach","#model-comparison","weights ptb-xl model fitting RMSE error"],["Cite MULE-M","#publications","DOI citation references"],["Inspect a single heartbeat","#thorax","KCL 01 ECG sample"],["Rotate the cardiac mesh","#mesh","3D anatomy"]],query=$('#mx-query');
 for(const item of entries)item[1]=routes['lab.module'+item[0].slice(0,2)]||resolvePath(item[1]);
  const moduleURL=n=>routes['lab.module'+String(n).padStart(2,'0')];
@@ -1681,15 +1710,28 @@ function find(){
  $('.frequent').hidden=!!str;
  if(!str)return;
  const hits=new Map();
+ const guideTokens=terms.filter(t=>t!=='module'&&t!=='modulo');
+ const guideNo=guideTokens.length===2&&guideTokens.some(t=>t==='guide'||t==='guia')&&guideTokens.find(t=>/^(?:0?[1-9]|1\d|20)$/.test(t));
+ const guidePath=guideNo&&'/modules/'+guideNo.padStart(2,'0')+'/';
  for(const [label,addr,tags] of entries){
+  if(guidePath&&!addr.endsWith(guidePath))continue;
   const words=norm(label+' '+tags+' '+(label.includes('V3')?'onda T repolarización par Q':'')+' '+(addr.includes('lead-ii')?'derivación II electrodos pierna brazo':'')+' '+(addr.includes('130')?'estudio sonda':''));
  
-  if(!hits.has(addr)&&terms.every(t=>words.includes(t)))hits.set(addr,[label,addr])
+  if(!terms.every(t=>words.includes(t)))continue;
+  const online=addr.startsWith('https://mule-m.org/')&&label.endsWith(' online');
+  const resolved=resolvePath(addr);
+  const remote=online&&terms.includes('online')&&location.protocol==='file:';
+  const target=remote?addr:resolved;
+  const display=online&&!remote?label.slice(0,-7):label;
+  const key=new URL(online&&terms.includes('online')?target:resolved,location.href);
+  if(key.protocol==='https:')key.pathname=key.pathname.replace(/\/index\.html$/,'/');
+  // Keep the entire query and fragment. They can identify different experiments.
+  if(!hits.has(key.href))hits.set(key.href,[display,target])
  }
  const results=Array.from(hits.values());
  if(/^\d{1,2}$/.test(str))results.sort((a,b)=>Number(b[0].startsWith(str.padStart(2,'0')+' '))-Number(a[0].startsWith(str.padStart(2,'0')+' ')));
  $('.found').textContent=results.length?results.length+(results.length===1?' match':' matches'):'No matches. Try “heart” or “08”.';
- const links=results.map(([label,addr])=>{const a=document.createElement('a');a.textContent=label;a.href=resolvePath(addr);externalLink(a);return a});
+ const links=results.map(([label,addr])=>{const a=document.createElement('a');a.textContent=label;a.href=addr;externalLink(a);return a});
  $('.list').replaceChildren(...links)
 }
 query.addEventListener('input',find);
@@ -1791,7 +1833,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
  const studies=[
   ['Compare KCL 01 and Gerach','#model-comparison','weights ptb-xl experiment'],
   ['Peak times in Study 130','explorar130.html?lang=en&caso=3','picos 80 ms'],
-  ['Move the probe in Study 130','explorar130.html?lang=en','sonda'],
+  ['Move the probe in Study 130','explorar130.html?lang=en&caso=2','mover la sonda'],
   ['Study 130 methods','estudio130.html?lang=en'],
   ['ST–T and Gₓ overview','explorar.html?lang=en','gx'],
   ['ST–T measurement','st.html?lang=en'],
@@ -1835,7 +1877,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Laboratory overview','index.html?lang=en#anatomy'],['Exercise guide','guia.html#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.14.1 and downloads',repo+'/releases/tag/v1.14.1','MULE-M laboratory v1.14.1 zip checksum SHA-256'],
+  ['MULE-M on GitHub',repo],['Release 1.15.0 and downloads',repo+'/releases/tag/v1.15.0','MULE-M laboratory v1.15.0 zip checksum SHA-256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -1944,12 +1986,41 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   cell:'Cardiac cell',tissue:'Propagation in tissue',electrodes:'Electrode potentials',formation:'ECG formation',selection:'Lead selection',
   compare:'Compare experiments',experiment:'Model weights',lesson:'Lead II lesson',gradient:'Ventricular gradient','apd-islands':'APD islands and layers',
   'track-a':'Path length and speed',laboratory:'Laboratory',publications:'Publications',education:'Education',research:'Research',about:'About MULE-M',
-  contribute:'Contribute',licenses:'Licenses',st:'ST–T',explorar:'ST–T and Gₓ','educacion-st':'ST–T education','inicio-st':'ST–T introduction',
-  'laboratorio-st':'ST–T laboratory',evidencia:'ST–T evidence',vasos:'Fixed charge','laboratorio-gx':'Gₓ laboratory',estudio130:'Study 130',explorar130:'Study 130 experiments'
- }))entries.push([label+' online',web+slug+'.html','web online '+slug]);
+  contribute:'Contribute',licenses:'Licenses',st:'ST displacement',explorar:'ST–T and Gₓ','educacion-st':'ST–T education','inicio-st':'ST–T introduction',
+  'laboratorio-st':'ST–T laboratory',evidencia:'ST–T evidence',vasos:'Fixed charge methods','laboratorio-gx':'Gₓ laboratory',estudio130:'Study 130',explorar130:'Study 130 experiments'
+ }))entries.push([label+' online',web+slug+'.html'+(studiesEn.has(slug+'.html')?'?lang=en':''),'web online '+slug]);
  entries.push(
+  ["ECG module guides","laboratory.html#module-guides","guides guide index manual modules laboratorio guías preguntas prácticas"],
+  ["Module 01 guide · Cardiac cell","https://ajbermejov.github.io/MULE-M/modules/01/","Guide module 01 1 guía módulo 01 1 cell membrane APD90 célula potencial de acción"],
+  ["Module 02 guide · Tissue propagation","https://ajbermejov.github.io/MULE-M/modules/02/","Guide module 02 2 guía módulo 02 2 propagation barrier probe tissue tejido propagación barrera"],
+  ["Module 03 guide · Extracellular potential","https://ajbermejov.github.io/MULE-M/modules/03/","Guide module 03 3 guía módulo 03 3 bidomain tissue extracellular field bidominio extracelular"],
+  ["Module 04 guide · Torso potentials","https://ajbermejov.github.io/MULE-M/modules/04/","Guide module 04 4 guía módulo 04 4 torso conductivity dipole lungs torso pulmones conductividad"],
+  ["Module 05 guide · The twelve leads","https://ajbermejov.github.io/MULE-M/modules/05/","Guide module 05 5 guía módulo 05 5 twelve leads limb electrodes Einthoven ECG derivaciones electrodos"],
+  ["Module 06 guide · Integrated ECG simulation","https://ajbermejov.github.io/MULE-M/modules/06/","Guide module 06 6 guía módulo 06 6 integrated cell tissue torso integration plane wave integración ECG"],
+  ["Module 07 guide · Three-dimensional heart","https://ajbermejov.github.io/MULE-M/modules/07/","Guide module 07 7 guía módulo 07 7 3D heart propagation branch activation ventricle corazón activación rama"],
+  ["Module 08 guide · Heart and thorax","https://ajbermejov.github.io/MULE-M/modules/08/","Guide module 08 8 guía módulo 08 8 thorax torso lead II electrodes KCL 202 ms heart tórax corazón derivación"],
+  ["Module 09 guide · Multiscale integration","https://ajbermejov.github.io/MULE-M/modules/09/","Guide module 09 9 guía módulo 09 9 multiscale cell waveform tissue propagation timing multiescala tiempo"],
+  ["Module 10 guide · Dynamic 3D bidomain","https://ajbermejov.github.io/MULE-M/modules/10/","Guide module 10 10 guía módulo 10 10 3D bidomain convergence mesh refinement bidominio convergencia malla"],
+  ["Module 11 guide · ECG comparison","https://ajbermejov.github.io/MULE-M/modules/11/","Guide module 11 11 guía módulo 11 11 measured comparison PTB XL RMSE correlation medición correlación"],
+  ["Module 12 guide · Optimization","https://ajbermejov.github.io/MULE-M/modules/12/","Guide module 12 12 guía módulo 12 12 optimization lead weighting ranking RMSE sensitivity PTB optimización pesos ajuste"],
+  ["Module 13 guide · Electrical personalization","https://ajbermejov.github.io/MULE-M/modules/13/","Guide module 13 13 guía módulo 13 13 personalization electrical fit individual temporal split personalización ajuste"],
+  ["Module 14 guide · MRI and CT anatomy","https://ajbermejov.github.io/MULE-M/modules/14/","Guide module 14 14 guía módulo 14 14 anatomy synthetic MRI CT contours imágenes anatomía TAC resonancia"],
+  ["Module 15 guide · Individual assessment","https://ajbermejov.github.io/MULE-M/modules/15/","Guide module 15 15 guía módulo 15 15 assessment validation adapted generic anatomy holdout prueba evaluación geometría"],
+  ["Module 16 guide · 3D fitting","https://ajbermejov.github.io/MULE-M/modules/16/","Guide module 16 16 guía módulo 16 16 3D fitting optimization search regularization weights images ajuste optimización"],
+  ["Module 17 guide · Paired ECGs","https://ajbermejov.github.io/MULE-M/modules/17/","Guide module 17 17 guía módulo 17 17 paired ECG signal agreement median comparación emparejada señal"],
+  ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
+  ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
+  ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
+  ["Laboratory software 1.15.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+  ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
+  ["Cite the scientific website 1.10.0", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["Cite archived software 1.9.2", "publications.html#citation-archive", "laboratory software DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
+  ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.15.0 citar programa laboratorio BibTeX RIS citation"],
+  ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','laboratory v1.14.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
-  ['Scientific website 1.9.2','updates.html#website-1-9-2','website v1.9.2 release notes'],
+  ['Scientific website 1.10.0','updates.html#website-1-10-0','website v1.10.0 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.9.2 archive','updates.html#website-1-9-2','website v1.9.2 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.9.1 archive','updates.html#website-1-9-1','website v1.9.1 release downloads ZIP checksum SHA-256']
  );
  entries.push(['MULE-M online',web,'home'],['Track A guide','lab/guia.html?lang=en#path-speed','speed'],['Laboratory results','lab/index.html?lang=en#method','waves']);
@@ -2171,7 +2242,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.14.1) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.1',
+ 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.15.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.15.0',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}

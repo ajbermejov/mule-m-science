@@ -1,27 +1,34 @@
 # MULE-M scientific website
 
-The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation.
+The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation. Experiment links open the live website. To repeat an earlier exercise, extract the ZIP for that release and open `index.html`.
+
+## 1.10.0
+
+- Choose a [module guide](https://mule-m.org/laboratory.html#module-guides) or open the simulation directly. Both search tools distinguish guide names from module numbers.
+- Download [BibTeX and RIS records](https://mule-m.org/publications.html#citation-website) for the website, the laboratory and the textbook. The archived software and textbook keep their original identifiers.
+- Use the [MULE-M 1.15.0 ZIP](https://mule-m.org/updates.html#lab-1-15-0) for the twenty guides and the laboratory. The website ZIP contains the web experiments.
+- Open J-point sessions saved in website 1.9.2 or earlier supported releases. The [profile exporters](https://mule-m.org/reproducibility.html#session-checks) remain unchanged.
 
 ## 1.9.2
 
-- Download [MULE-M 1.14.1 and its SHA-256 checksum](updates.html#lab-1-14-1). The [1.14.0 archive](updates.html#lab-1-14-0) remains available.
-- Use the [software citation](publications.html#citation-software) and [license](licenses.html#uses) for the laboratory version used in your work.
-- Check the [profile exporter versions](reproducibility.html#session-checks) when exchanging files. The underlying models and reference data are unchanged.
+- Download [MULE-M 1.14.1 and its SHA-256 checksum](https://mule-m.org/updates.html#lab-1-14-1). The [1.14.0 archive](https://mule-m.org/updates.html#lab-1-14-0) remains available.
+- Use the [software citation](https://mule-m.org/publications.html#citation-software) and [license](https://mule-m.org/licenses.html#uses) for the laboratory version used in your work.
+- Check the [profile exporter versions](https://mule-m.org/reproducibility.html#session-checks) when exchanging files. The underlying models and reference data are unchanged.
 
 ## 1.9.1
 
-- Open the [100 Hz diagram and 1,000 Hz exercise](research-objectives.html#brugada) in the laboratory or follow the original protocols separately.
-- Use the recovery bounds for the [inverse problem](research-objectives.html#inverse) and [ventricular scar](research-objectives.html#scar). The map comparison remains available.
-- Follow the [teaching links](education.html) to the current exercises and the archived files to reproduce earlier examples.
+- Open the [100 Hz diagram and 1,000 Hz exercise](https://mule-m.org/research-objectives.html#brugada) in the laboratory or follow the original protocols separately.
+- Use the recovery bounds for the [inverse problem](https://mule-m.org/research-objectives.html#inverse) and [ventricular scar](https://mule-m.org/research-objectives.html#scar). The map comparison remains available.
+- Follow the [teaching links](https://mule-m.org/education.html) to the current exercises and the archived files to reproduce earlier examples.
 - Keep the selected language on links from the home page and reach the contact section after the interactive figures load.
 - Save the Brugada study outline and the V3 data from an extracted website copy.
 
 ## 1.9.0
 
-- The [privacy guide](licenses.html#privacy) explains how to clear local records in [MULE-M 1.14.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0) and which file to keep to reopen a registry.
-- The [forum](forum.html) links to the private reporting channels for the website and laboratory. The [reporting guide](SECURITY.md) explains how to describe a problem with synthetic data.
-- The [link preview](licenses.html#kcl) shows the KCL 01 heart at 202 ms. The [square preview](https://mule-m.org/wa/) opens the same home page.
-- Website 1.9.0 and laboratory 1.14.0 can exchange profile sessions. The [verification guide](reproducibility.html) lists compatible earlier versions.
+- The [privacy guide](https://mule-m.org/licenses.html#privacy) explains how to clear local records in [MULE-M 1.14.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.14.0) and which file to keep to reopen a registry.
+- The [forum](https://mule-m.org/forum.html) links to the private reporting channels for the website and laboratory. The [reporting guide](SECURITY.md) explains how to describe a problem with synthetic data.
+- The [link preview](https://mule-m.org/licenses.html#kcl) shows the KCL 01 heart at 202 ms. The [square preview](https://mule-m.org/wa/) opens the same home page.
+- Website 1.9.0 and laboratory 1.14.0 can exchange profile sessions. The [verification guide](https://mule-m.org/reproducibility.html) lists compatible earlier versions.
 
 ## 1.8.0
 
@@ -40,23 +47,23 @@ Track A uses a vector wordmark and adjusts the reading size to match the other t
 
 ## 1.7.0
 
-The home page links ventricular activity to leads I, aVF and V6. Compare simulated V3 traces in [Research](research.html#v3) and inspect limb potentials in [Education](education.html#torso-ii). The [interactive torso](signals.html#thorax) retains the previous camera controls. Laboratory 1.12.0 accepts public simulation settings. The model data and archived editions are unchanged.
+The home page links ventricular activity to leads I, aVF and V6. Compare simulated V3 traces in [Research](https://mule-m.org/research.html#v3) and inspect limb potentials in [Education](https://mule-m.org/education.html#torso-ii). The [interactive torso](https://mule-m.org/signals.html#thorax) retains the previous camera controls. Laboratory 1.12.0 accepts public simulation settings. The model data and archived editions are unchanged.
 
 ## Laboratory download · 1.11.1
 
 [Download MULE-M 1.11.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.11.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.11.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.11.1)
 
-The laboratory ZIP includes Track A V3 in Module 12. The practice and both handouts work offline after extraction. The site also links the ZIP and its checksum from [the demonstration](track-a.html#offline) and [laboratory releases](updates.html#lab-1-11-1).
+The laboratory ZIP includes Track A V3 in Module 12. The practice and both handouts work offline after extraction. The site also links the ZIP and its checksum from [the demonstration](https://mule-m.org/track-a.html#offline) and [laboratory releases](https://mule-m.org/updates.html#lab-1-11-1).
 
 ## 1.6.0
 
-[Study 130](estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
+[Study 130](https://mule-m.org/estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](https://mule-m.org/explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
 
 The J-point exercise accepts sessions saved with website 1.5.0. The earlier twelve-lead ST displacement exercise retains its address.
 
 ## 1.5.0
 
-Use the [bilingual experiments](explorar.html?lang=en) to examine two measurement choices. In [ST–T](educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
+Use the [bilingual experiments](https://mule-m.org/explorar.html?lang=en) to examine two measurement choices. In [ST–T](https://mule-m.org/educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](https://mule-m.org/vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](https://mule-m.org/laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
 
 The same studies are available in MULE-M Laboratory 1.10.0. The ST displacement exercise retains its original address. The J-point exercise also accepts website 1.4.2 sessions.
 
@@ -86,7 +93,7 @@ The browser now simulates tissue propagation, displays the lead transformation m
 
 ## 1.3.1
 
-The website now supports laboratory 1.9.1. It offers keyboard previews of electrode positions, printing the T-wave comparison on a common scale, and opening verified 1.9.1 profile sessions. The J-point exercise displays imposed and measured changes together on small screens. The [reading guide](education.html#problem-47) links to the revised workbook and the settings for problem 47. The original model and dataset references remain unchanged.
+The website now supports laboratory 1.9.1. It offers keyboard previews of electrode positions, printing the T-wave comparison on a common scale, and opening verified 1.9.1 profile sessions. The J-point exercise displays imposed and measured changes together on small screens. The [reading guide](https://mule-m.org/education.html#problem-47) links to the revised workbook and the settings for problem 47. The original model and dataset references remain unchanged.
 
 ## 1.3.0
 
@@ -94,11 +101,11 @@ The transient ischemia experiment calculates ST displacement in all twelve leads
 
 ## 1.2.1
 
-The J-point exercise keeps the traces, measurement windows and results together in print. The instructions specify how each shortcut moves the J markers. If both timing and lead agreement fail, the exercise reports both reasons. The citation guide distinguishes the historical laboratory archive from the website release. The [website history](updates.html#website) links to the current change log.
+The J-point exercise keeps the traces, measurement windows and results together in print. The instructions specify how each shortcut moves the J markers. If both timing and lead agreement fail, the exercise reports both reasons. The citation guide distinguishes the historical laboratory archive from the website release. The [website history](https://mule-m.org/updates.html#website) links to the current change log.
 
 ## 1.2.0
 
-[Objective 08](research-objectives.html#alignment) adds a synthetic J-point exercise at 1,000 Hz. Four examples compare whole and half samples at ±5 µV. The updated study outline includes the interpolation check. The plot follows changes in width. The original 100 Hz example retains its laboratory 1.8.0 reference.
+[Objective 08](https://mule-m.org/research-objectives.html#alignment) adds a synthetic J-point exercise at 1,000 Hz. Four examples compare whole and half samples at ±5 µV. The updated study outline includes the interpolation check. The plot follows changes in width. The original 100 Hz example retains its laboratory 1.8.0 reference.
 
 ## 1.1.0
 
@@ -112,7 +119,7 @@ The initial website release includes nine teaching activities, student worksheet
 
 The scientific reference is [MULE-M Laboratory v1.8.0](https://github.com/ajbermejov/MULE-M/releases/tag/v1.8.0), [revision 10e2f5a](https://github.com/ajbermejov/MULE-M/tree/10e2f5a2e64d86a30e7132f4e93a43bfe55c2c89). The [laboratory](https://ajbermejov.github.io/MULE-M/) and its manuals remain at their original addresses.
 
-See [Licenses and disclosures](licenses.html) for the applicable terms and third-party credits.
+See [Licenses and disclosures](https://mule-m.org/licenses.html) for the applicable terms and third-party credits.
 
 ## Laboratory 1.8.2 archive
 
