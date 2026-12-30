@@ -2,6 +2,13 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation. Experiment links open the live website. To repeat an earlier exercise, extract the ZIP for that release and open `index.html`.
 
+## 1.11.0
+
+- Open a study in English or Spanish with a separate address for each language. Older links with a language setting still work with JavaScript enabled.
+- Find the [laboratory software](https://ajbermejov.github.io/MULE-M/software.html) and [textbook](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) from the home page. The [textbook citation](https://mule-m.org/publications.html#citation-textbook) also links to the PDF.
+- Use the [MULE-M 1.16.0 ZIP](https://mule-m.org/updates.html#lab-1-16-0) for the laboratory and the twenty module guides. The website ZIP contains the bilingual web experiments.
+- Open J-point sessions saved in website 1.10.0 or earlier supported releases. The [profile exporters](https://mule-m.org/reproducibility.html#session-checks) remain unchanged.
+
 ## 1.10.0
 
 - Choose a [module guide](https://mule-m.org/laboratory.html#module-guides) or open the simulation directly. Both search tools distinguish guide names from module numbers.

@@ -1,4 +1,6 @@
-# MULE-M scientific website 1.10.0
+# MULE-M scientific website 1.11.0
+
+<a id="mule-m-scientific-website-1100"></a>
 
 <a id="mule-m-scientific-website-192"></a>
 
@@ -10,19 +12,29 @@
 
 Experiment links open the live [science website](https://mule-m.org/). To work offline, use the ZIP for the version you need. Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
 
-## Website 1.10.0
+## Website 1.11.0
+
+Open the ST–T and Gₓ experiments in [English](explorar-en.html) or [Spanish](explorar.html). The APD study is also available in [English](apd-islands.html) and [Spanish](apd-islands-es.html). The language selector keeps the experiment settings when you switch editions.
 
 [Choose a module guide](https://mule-m.org/laboratory.html#module-guides) or [open the laboratory guide index](https://ajbermejov.github.io/MULE-M/modules/). The guide pages are part of the laboratory download. The experiments on this website remain available in the website download.
 
-[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.10.0.bib) · [RIS](citations/mule-m-science-1.10.0.ris)
+[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.11.0.bib) · [RIS](citations/mule-m-science-1.11.0.ris)
 
 Include the page title, URL and access date when citing a web page. The [laboratory](https://ajbermejov.github.io/MULE-M/software.html) and the [textbook](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) have separate records. Their archive identifiers belong to the editions listed below.
 
-[Download website 1.10.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.10.0/MULE-M-Science-1.10.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.10.0/MULE-M-Science-1.10.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.10.0)
+[Download website 1.11.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.11.0/MULE-M-Science-1.11.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.11.0/MULE-M-Science-1.11.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.11.0)
 
-[Download MULE-M 1.15.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.15.0)
+[Download MULE-M 1.16.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.16.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.16.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.16.0)
 
-Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.15.0 and website 1.10.0 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.16.0 and website 1.11.0 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+
+## Website 1.10.0
+
+[Archived website 1.10.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.10.0/MULE-M-Science-1.10.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.10.0/MULE-M-Science-1.10.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.10.0)
+
+[Archived MULE-M 1.15.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.15.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.15.0)
+
+Website 1.10.0 linked to MULE-M 1.15.0. The [laboratory](citations/MULE-M-1.15.0.bib) and [website](citations/mule-m-science-1.10.0.bib) BibTeX records identify those releases.
 
 ## Website 1.9.2
 

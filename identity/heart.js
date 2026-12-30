@@ -1665,7 +1665,7 @@ function onReturn(){
  if(window.scrollY<=1||rect.bottom>0&&rect.top<innerHeight&&rect.top>=-rect.height*.5)showHeart()
 }
 window.addEventListener('scroll',onReturn,{passive:true});
-const routes={"lab.module01": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula", "lab.module02": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "lab.module03": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "lab.module04": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "lab.module05": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "lab.module06": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "lab.module07": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "lab.module08": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "lab.module09": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "lab.module10": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio3d", "lab.module11": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "lab.module12": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "lab.module13": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "lab.module14": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "lab.module15": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "lab.module16": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "lab.module17": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "lab.module18": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "lab.module19": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "lab.module20": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "web.education": "education.html", "web.research": "research.html", "web.leadII": "#lead-ii", "web.v3": "research.html#v3", "web.thorax": "signals.html#thorax", "web.positions": "#positions", "web.study130": "explorar130.html?lang=en&caso=3", "lab.pairQ": "https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3&from=v3", "web.models": "experiment.html?mode=free&w=0.35", "web.track": "track-a.html"}, addresses={
+const routes={"lab.module01": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#celula", "lab.module02": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "lab.module03": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "lab.module04": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "lab.module05": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "lab.module06": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "lab.module07": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "lab.module08": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "lab.module09": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "lab.module10": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio3d", "lab.module11": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "lab.module12": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "lab.module13": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "lab.module14": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "lab.module15": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "lab.module16": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "lab.module17": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "lab.module18": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "lab.module19": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "lab.module20": "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "web.education": "education.html", "web.research": "research.html", "web.leadII": "#lead-ii", "web.v3": "research.html#v3", "web.thorax": "signals.html#thorax", "web.positions": "#positions", "web.study130": "explorar130-en.html?caso=3", "lab.pairQ": "https://ajbermejov.github.io/MULE-M/identificabilidad.html?lang=en&pair=0&margin=50&view=v3&from=v3", "web.models": "experiment.html?mode=free&w=0.35", "web.track": "track-a.html"}, addresses={
   "#research": "research.html",
   "#education": "education.html",
   "#experiments": "laboratory.html#experiments",
@@ -1691,7 +1691,10 @@ const routes={"lab.module01": "https://ajbermejov.github.io/MULE-M/laboratorio.h
   if(Object.hasOwn(addresses,path))return addresses[path];
   if(path.startsWith('lab/')){
    const file=path.slice(4).split(/[?#]/,1)[0];
-   if(Object.hasOwn(studyPages,file))return studyPages[file]+path.slice(4+file.length);
+   if(Object.hasOwn(studyPages,file)){
+    const target=studyPages[file]+path.slice(4+file.length);
+    return target.replace(/\.html\?lang=en(?:(&)|(?=#|$))/,(_,more)=>'-en.html'+(more?'?':''));
+   }
    return 'https://ajbermejov.github.io/MULE-M/'+path.slice(4);
   }
   return path.startsWith('https://mule-m.org/')?path.slice(19)||'index.html':path;
@@ -1826,7 +1829,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
  const diseases=[
   ['ST–T tissue and gradients','st.html?lang=en&view=tissue','repolarization'],
   ['Transient ischemia','fisiopatologia.html?lang=en','isquemia'],
-  ['Local STAFF III viewer','staff/index.html?lang=en'],
+  ['Local STAFF III viewer','staff/'],
   ['Brugada pattern','brugada.html?lang=en'],
   ['Ventricular tachycardia','tv.html?lang=en','taquicardia vt']
  ];
@@ -1874,10 +1877,10 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Anatomical sources',web+'licenses.html#body']
  ];
  const help=[
-  ['Laboratory overview','index.html?lang=en#anatomy'],['Exercise guide','guia.html#reading-en'],
+  ['Laboratory overview','https://ajbermejov.github.io/MULE-M/?view=overview#anatomy'],['Exercise guide','guia.html?lang=en#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.15.0 and downloads',repo+'/releases/tag/v1.15.0','MULE-M laboratory v1.15.0 zip checksum SHA-256'],
+  ['MULE-M on GitHub',repo],['Release 1.16.0 and downloads',repo+'/releases/tag/v1.16.0','MULE-M laboratory v1.16.0 zip checksum SHA-256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -1988,7 +1991,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   'track-a':'Path length and speed',laboratory:'Laboratory',publications:'Publications',education:'Education',research:'Research',about:'About MULE-M',
   contribute:'Contribute',licenses:'Licenses',st:'ST displacement',explorar:'ST–T and Gₓ','educacion-st':'ST–T education','inicio-st':'ST–T introduction',
   'laboratorio-st':'ST–T laboratory',evidencia:'ST–T evidence',vasos:'Fixed charge methods','laboratorio-gx':'Gₓ laboratory',estudio130:'Study 130',explorar130:'Study 130 experiments'
- }))entries.push([label+' online',web+slug+'.html'+(studiesEn.has(slug+'.html')?'?lang=en':''),'web online '+slug]);
+ }))entries.push([label+' online',web+slug+(studiesEn.has(slug+'.html')?'-en.html':'.html'),'web online '+slug]);
  entries.push(
   ["ECG module guides","laboratory.html#module-guides","guides guide index manual modules laboratorio guías preguntas prácticas"],
   ["Module 01 guide · Cardiac cell","https://ajbermejov.github.io/MULE-M/modules/01/","Guide module 01 1 guía módulo 01 1 cell membrane APD90 célula potencial de acción"],
@@ -2011,15 +2014,17 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
   ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
   ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
-  ["Laboratory software 1.15.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+  ["Laboratory software 1.16.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
   ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
-  ["Cite the scientific website 1.10.0", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["Cite the scientific website 1.11.0", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
   ["Cite archived software 1.9.2", "publications.html#citation-archive", "laboratory software DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
   ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
-  ["Laboratory citation files", "publications.html#citation-software", "software 1.15.0 citar programa laboratorio BibTeX RIS citation"],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.16.0 citar programa laboratorio BibTeX RIS citation"],
+  ['MULE-M 1.15.0 archive','updates.html#lab-1-15-0','laboratory v1.15.0 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','laboratory v1.14.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
-  ['Scientific website 1.10.0','updates.html#website-1-10-0','website v1.10.0 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.11.0','updates.html#website-1-11-0','website v1.11.0 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.10.0 archive','updates.html#website-1-10-0','website v1.10.0 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.9.2 archive','updates.html#website-1-9-2','website v1.9.2 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.9.1 archive','updates.html#website-1-9-1','website v1.9.1 release downloads ZIP checksum SHA-256']
  );
@@ -2242,7 +2247,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.15.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.15.0',
+ 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.16.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.16.0',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}

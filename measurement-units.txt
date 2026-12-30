@@ -1,5 +1,5 @@
 MULE-M | CSV measurement dictionary
-Edition 1.1 | Website 1.10.0 | Earlier edition 1.0, website 1.6.0
+Edition 1.1 | Website 1.11.0 | Earlier edition 1.0, website 1.6.0
 
 Module 01. Isolated cell
 ------------------------
