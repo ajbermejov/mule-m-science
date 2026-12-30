@@ -7,6 +7,7 @@
 #experiments strong{display:block;font:610 1.22rem/1.27 var(--sans);letter-spacing:-.02em;color:#003fae;margin:4px 0}
 #experiments span{display:block;font-weight:400;color:#243f59;font-size:.965rem;line-height:1.38}
 #experiments b{font:500 1.3rem/1 var(--sans);color:#0056bb}
+@media screen and (min-width:981px){#experiments a.noise-practice:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(105px,calc(13% - 5.72px)) 1fr auto}}
 .p-laboratory main .intro .lead{max-width:95ch}
 .p-laboratory .labMore{margin-bottom:20px}
 @media screen and (min-width:981px) and (max-height:810px){#experiments a{padding-block:10px}#experiments svg{max-height:74px}.p-laboratory main .intro{padding-top:16px}}

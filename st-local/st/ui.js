@@ -19,7 +19,7 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge=tr('ST–T y Gₓ','ST–T and Gₓ');
 function shell(){
- const version='1.11.0';
+ const version='1.12.0';
  const other=tr('en','es');
  const url=new URL(location.href);url.searchParams.set('lang',other);
  $('top').innerHTML=`<a href="#main" class="skip">${tr('Saltar al contenido','Skip to content')}</a><div class="wrap head">

@@ -1880,7 +1880,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Laboratory overview','https://ajbermejov.github.io/MULE-M/?view=overview#anatomy'],['Exercise guide','guia.html?lang=en#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.16.0 and downloads',repo+'/releases/tag/v1.16.0','MULE-M laboratory v1.16.0 zip checksum SHA-256'],
+  ['MULE-M on GitHub',repo],['Release 1.17.0 and downloads',repo+'/releases/tag/v1.17.0','MULE-M laboratory v1.17.0 zip checksum SHA-256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -2014,21 +2014,27 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
   ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
   ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
-  ["Laboratory software 1.16.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+  ["Laboratory software 1.17.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
   ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
-  ["Cite the scientific website 1.11.0", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["Cite the scientific website 1.12.0", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
   ["Cite archived software 1.9.2", "publications.html#citation-archive", "laboratory software DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
   ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
-  ["Laboratory citation files", "publications.html#citation-software", "software 1.16.0 citar programa laboratorio BibTeX RIS citation"],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.17.0 citar programa laboratorio BibTeX RIS citation"],
+  ['MULE-M 1.16.0 archive','updates.html#lab-1-16-0','laboratory v1.16.0 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.15.0 archive','updates.html#lab-1-15-0','laboratory v1.15.0 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','laboratory v1.14.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
-  ['Scientific website 1.11.0','updates.html#website-1-11-0','website v1.11.0 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.12.0','updates.html#website-1-12-0','website v1.12.0 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.11.0 archive','updates.html#website-1-11-0','website v1.11.0 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.10.0 archive','updates.html#website-1-10-0','website v1.10.0 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.9.2 archive','updates.html#website-1-9-2','website v1.9.2 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.9.1 archive','updates.html#website-1-9-1','website v1.9.1 release downloads ZIP checksum SHA-256']
  );
  entries.push(['MULE-M online',web,'home'],['Track A guide','lab/guia.html?lang=en#path-speed','speed'],['Laboratory results','lab/index.html?lang=en#method','waves']);
+ entries.push(
+ ['Noise and the L-curve','l-curve.html','inverse problem ECGI Tikhonov regularization noise signal SNR angle beta β lambda λ L curve'],
+ ['El ruido y la curva L','l-curve-es.html','problema inverso ECGI Tikhonov regularización ruido señal SNR ángulo beta β lambda λ'],
+ );
  entries.push(['V3 in pair Q',routes['web.v3'],'onda T repolarización cortes comparación'],['Ventricular gradient','gradient.html','gradiente ventricular'],['Electrode sites','electrodes.html','electrodos posiciones']);
  // Native disclosures provide Enter and Space. Escape backs up one level.
  tree.addEventListener('keydown',e=>{
@@ -2247,7 +2253,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.16.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.16.0',
+ 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.17.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.0',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}
