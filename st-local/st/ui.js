@@ -7,12 +7,12 @@ const routes=area?{
  evidence:'evidencia.html',student:'alumno.html',teacher:'profesor.html'
 }:{home:'st.html',lab:'app/st.html',edu:'web/educacion-st.html',evidence:'web/evidencia.html',student:'web/alumno.html',teacher:'web/profesor.html'};
 const guided=['home','edu','student'].includes(page)||(page==='lab'&&(args.get('predict')==='1'||(args.get('zoom')==='early'&&!args.has('predict'))));
-const en=args.get('lang')==='en', tr=(a,b)=>en?b:a, lang=tr('es','en');
-document.documentElement.lang=lang;
+const en=document.documentElement.lang==='en', tr=(a,b)=>en?b:a, lang=tr('es','en');
 const $=s=>document.getElementById(s);
 const dec=(n,d=3)=>Number(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d).replace('.',tr(',','.'));
 const signed=(n,d=0)=>(n>=.5*10**(-d)?'+':'')+dec(n,d);
-const path=(key,extra='')=>routes[key]+'?lang='+lang+extra;
+const studyFile=name=>en?name.replace(/\.html$/,'-en.html'):name;
+const path=(key,extra='')=>studyFile(routes[key])+extra.replace(/^&/,'?');
 const link=(key,label,cls='',extra='')=>`<a class="${cls}" href="${path(key,extra)}" ${page===key?'aria-current="page"':''}>${label}</a>`;
 const words={study:tr('Estudio 130','Study 130'),explore:tr('Experimentos','Experiments'),lab:tr('Laboratorio','Laboratory'),edu:tr('Educación','Education'),evidence:tr('Investigación','Research'),student:tr('Ficha del estudiante','Student worksheet'),teacher:tr('Guía docente','Instructor guide'),home:tr('Inicio','Home')};
 const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 10H17M10 3L17 10L10 17"/></svg>';
@@ -22,7 +22,6 @@ function shell(){
  const version='1.10.0';
  const other=tr('en','es');
  const url=new URL(location.href);url.searchParams.set('lang',other);
- if(['student','teacher'].includes(page))url.pathname=url.pathname.replace(/-(en|es)\.html$/,'-'+other+'.html');
  $('top').innerHTML=`<a href="#main" class="skip">${tr('Saltar al contenido','Skip to content')}</a><div class="wrap head">
  <a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
  <div class="edition"><a href="${path('home')}">ST–T</a> ${tr('Web científica','Science')} <strong>${version}</strong></div>
@@ -31,8 +30,7 @@ function shell(){
  const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')} (EN)</a>`;
  const baseWeb=area==='app'?'':`<a href="${area?'':'web/'}index.html">${tr('Web científica','Science website')} (EN)</a>`;
  const hint=tr('Material de docencia e investigación.','For teaching and research.');
- $('bottom').innerHTML=`<div class="wrap foot"><div><b>MULE-M · ${badge}</b><br>${tr('Señales simuladas para docencia e investigación. Sin uso clínico.','Simulated signals for teaching and research. No clinical use.')}<br><small>${hint}</small></div><div class="inline"><a href="${area?'explorar.html':'index.html'}?lang=${lang}">${tr('Ambos estudios','Both studies')}</a><a href="${area?(area==='app'?'estudio-gx.html':'vasos.html'):'web/vasos.html'}?lang=${lang}">Gₓ · ${tr('Carga constante','Fixed charge')}</a>${baseLab}${baseWeb}<a href="${assets}datos/creditos.txt">${tr('Créditos','Credits')}</a></div></div>`;
- document.title=words[page]+' · ST–T | MULE-M '+version;
+ $('bottom').innerHTML=`<div class="wrap foot"><div><b>MULE-M · ${badge}</b><br>${tr('Señales simuladas para docencia e investigación. Sin uso clínico.','Simulated signals for teaching and research. No clinical use.')}<br><small>${hint}</small></div><div class="inline"><a href="${studyFile('explorar.html')}">${tr('Ambos estudios','Both studies')}</a><a href="${studyFile('vasos.html')}">Gₓ · ${tr('Carga constante','Fixed charge')}</a>${baseLab}${baseWeb}<a href="${assets}datos/creditos.txt">${tr('Créditos','Credits')}</a></div></div>`;
 }
 shell();
 const xy={X:'#0859b8',Y:'#b54713'};

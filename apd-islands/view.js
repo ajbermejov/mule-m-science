@@ -6,7 +6,7 @@ const app=document.body.dataset.host==='app',preview=document.body.dataset.previ
 const inputs=new URLSearchParams(location.search);
 const state={pair:Object.hasOwn(pairs,inputs.get('pair'))?inputs.get('pair'):'6ml',
  common:inputs.get('scale')!=='each',short:inputs.get('w')==='rec',overlay:inputs.get('view')==='both',
- es:inputs.has('lang')?inputs.get('lang')==='es':preview,
+ es:document.documentElement.lang==='es',
  t:346.5};
 const levels=()=>pairs[state.pair].levels, max=()=>levels().length-1;
 const level=()=>levels()[state.level], fmtL=n=>n===6?'L6c':'L'+n;
@@ -18,7 +18,6 @@ const f=(n,d=3)=>n.toFixed(d).replace('.',T('.',','));
 const nlevel=Number(inputs.get('l')),nt=Number(inputs.get('t'));
 state.level=inputs.has('l')&&Number.isInteger(nlevel)&&nlevel>=0&&nlevel<=max()?nlevel:max();
 if(nt>=180&&nt<=560)state.t=180+index(nt)/2;
-const translations=Array.from(document.querySelectorAll('[data-es]'),el=>[el,el.textContent]);
 const pressed=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
 const chartLabel=()=>state.overlay?T('Island and layer','Isla y lámina'):T('Island minus layer','Isla menos lámina');
 const sample=(row,j)=>row.I[j]-row.C[j];
@@ -30,14 +29,14 @@ function link(){
 }
 function sync(){
  const el=$('switchHost');if(el)el.search=params();
+ const settings=new URLSearchParams(params());
+ settings.delete('lang');
+ $('lang').search=settings.toString();
+ $('lang').hash=location.hash;
  $('copyable').hidden=true;$('msg').textContent='';
  if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'',link()+location.hash);
 }
 function translate(){
- document.documentElement.lang=T('en','es');
- translations.forEach(([el,en])=>el.textContent=T(en,el.dataset.es));
- document.title=document.querySelector('h1').textContent+' · MULE-M';
- $('lang').textContent=T('Español','English');$('lang').lang=T('es','en');
  $('domain').textContent=(app?T('Laboratory','Laboratorio'):T('Research','Investigación'))+(preview?T(' / Preview',' / Vista previa'):'');
  $('intro').textContent=app?T('Inspect how the mesh and the measurement window affect the difference between two simulated T waves.','Examina cómo influyen la malla y la ventana de medida en la diferencia entre dos ondas T simuladas.'):T('If the same volume of tissue has a longer action potential duration (APD), which lead best distinguishes the two distributions?','Con igual volumen de tejido y la misma prolongación del potencial de acción, ¿qué derivación distingue mejor la isla de la lámina?');
  $('short').textContent=T('Recovery','Recuperación')+' · '+f(duration,2)+' ms';
@@ -168,7 +167,6 @@ for(const ch of channels){
 for(const [id,k,v] of [['short','short',true],['protocol','short',false],['overlay','overlay',true],['difference','overlay',false]]){
  $(id).onclick=()=>{state[k]=v;refresh()};
 }
-$('lang').onclick=()=>{state.es=!state.es;refresh()};
 $('reset').onclick=()=>{Object.assign(state,{pair:'6ml',level:5,common:true,short:false,overlay:false,t:346.5});refresh()};
 $('print').onclick=()=>window.print();
 $('share').onclick=async()=>{

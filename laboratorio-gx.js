@@ -53,7 +53,7 @@ $('main').innerHTML=`<div class="lead"><div><div class="up">${T('Gradiente ventr
  <p class="small">${T('Puedes copiar el texto seleccionado. El CSV usa comas entre campos y punto decimal. Para cruzar las tablas usa la columna id.','You can copy the selected text. The CSV uses commas between fields and a decimal point. Match records using the id column.')}</p>
  </details>
  <div id="dataTable"></div><p class="small">${T('Áreas en mV·ms. Solo se ofrecen combinaciones calculadas. El sombreado marca la altura seleccionada. No se estiman raíces entre muestras.','Areas in mV·ms. Only computed combinations are shown. Shading indicates the selected height. Roots between samples are not estimated.')}</p>
- <p><a id="localLink">${T('Enlace a esta selección','Link to this selection')}</a> · <a id="toEvidence" href="${web}#evidence">${T('Qué se puede afirmar','Scope of evidence')}</a> · <a href="${inApp?'guia.html#svg-en':'explorar.html?lang='+lang}">${inApp?T('Guía original ampliada','Extended guide'):T('Ambos estudios','Both studies')}</a></p></section>`;
+ <p><a id="localLink">${T('Enlace a esta selección','Link to this selection')}</a> · <a id="toEvidence" href="${web}#evidence">${T('Qué se puede afirmar','Scope of evidence')}</a> · <a href="${inApp?'guia.html#svg-en':studyFile('explorar.html')}">${inApp?T('Guía original ampliada','Extended guide'):T('Ambos estudios','Both studies')}</a></p></section>`;
 
 function resetTo(law,g,h){
  let list=series(law,g);
@@ -134,7 +134,7 @@ function waves(){
  $('reading2').textContent=pair?signed(pair[1][idx],6):'—';
  $('timeLabel').textContent=sep(t[idx])+' ms';$('tm').value=idx;$('tm').setAttribute('aria-valuetext',$('timeLabel').textContent);
  const shared=['G','G45','G90','toRT'].includes(key);
- const studyLink=web+'&k='+(shared?key:'G');
+ const studyLink=web+'?k='+(shared?key:'G');
  $('toStudy').href=studyLink;
  $('toData').href=studyLink+'#data';
  $('toEvidence').href=studyLink+'#evidence';

@@ -90,6 +90,7 @@ function hash(){
 function sync(){
  const fragment=hash(),host=$('switchHost');
  if(host)host.hash=fragment;
+ $('lang').hash=fragment;
  if(location.hash!==fragment&&/^(https?|file):$/.test(location.protocol)){
   // A local file may change its fragment, but not its query string.
   try{history.replaceState(history.state,'',fragment||'#')}catch{}
@@ -275,7 +276,6 @@ document.addEventListener('click',e=>{
   }
  }
 });
-$('lang').addEventListener('click',()=>{intro=$('intro').textContent;show()});
 document.querySelector('.skip').addEventListener('click',e=>{
  if(state.tab!=='original'){e.preventDefault();$('kcl-'+state.tab).focus()}
 });

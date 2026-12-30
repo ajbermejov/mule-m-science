@@ -15,11 +15,11 @@ function startingQuery(){
  return current;
 }
 
-const $=id=>document.getElementById(id), query=startingQuery(), en=query.get('lang')==='en', T=(es,eng)=>en?eng:es, lang=en?'en':'es', {rows,params}=ARCHIVO;
-document.documentElement.lang=lang;
+const $=id=>document.getElementById(id), query=startingQuery(), en=document.documentElement.lang==='en', T=(es,eng)=>en?eng:es, lang=en?'en':'es', {rows,params}=ARCHIVO;
+const studyFile=name=>en?name.replace(/\.html$/,'-en.html'):name;
 const sep=x=>en?String(x):String(x).replace('.',','), fmt=(x,n=3)=>sep(Number(x).toFixed(n)).replace('-','−'), signed=(x,n=5)=>(x>0?'+':'')+fmt(x,n), cl=x=>x<0?'neg':'pos', sign=x=>x<0?'−':x>0?'+':'0', color=x=>x<0?'#ab3a0c':'#006962';
 const inApp=document.body.dataset.area==='app';
-const view=(id)=>(inApp?'vasos.html':'laboratorio-gx.html')+'?lang='+lang+'&id='+id,web=(inApp?'estudio-gx.html':'vasos.html')+'?lang='+lang;
+const view=id=>studyFile('laboratorio-gx.html')+'?id='+id,web=studyFile('vasos.html');
 let recorded=location.search,selection=new URLSearchParams(),sliding=false;
 function sectionLinks(){
  const dest=new URLSearchParams(selection);
@@ -96,10 +96,9 @@ window.addEventListener('pagehide',e=>{
 window.addEventListener('hashchange',sectionLinks);
 window.addEventListener('pageshow',sectionLinks);
 function shell(app){
- document.title=(app?'05 · ':'')+T('Carga constante y microcirculación','Fixed charge and microcirculation')+' | MULE-M';
- $('mast').innerHTML=`<a class="skip" href="#main">${T('Ir al contenido','Skip to content')}</a><div class="mast"><div class="wrap"><div class="ident"><a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a><span class="up">1.10.0</span></div><nav class="links">${app?`<a href="${inApp?'index.html#gradient':'explorar.html?lang='+lang}">${T('Experimentos','Experiments')}</a><a id="toStudy" href="${web}">${T('Estudio','Study')}</a><a href="#signals">${T('Señales','Signals')}</a>`:`<a href="${inApp?'explorar.html?lang='+lang:'research.html#gx-estudio'}">${T('Investigación','Research')}</a><a id="toLab" href="${view('c_capilar_7500')}">${T('Laboratorio','Laboratory')}</a><a href="#evidence">${T('Evidencia','Evidence')}</a>`}<a id="toData" href="${app?web:''}#data">${T('Datos','Data')}</a><a href="inicio-st.html?lang=${lang}">ST–T</a><a class="lang" id="language" lang="${en?'es':'en'}">${en?'ES':'EN'}</a></nav></div></div>`;
+ $('mast').innerHTML=`<a class="skip" href="#main">${T('Ir al contenido','Skip to content')}</a><div class="mast"><div class="wrap"><div class="ident"><a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a><span class="up">1.10.0</span></div><nav class="links">${app?`<a href="${inApp?'index.html#gradient':studyFile('explorar.html')}">${T('Experimentos','Experiments')}</a><a id="toStudy" href="${web}">${T('Estudio','Study')}</a><a href="#signals">${T('Señales','Signals')}</a>`:`<a href="${inApp?'explorar.html?lang='+lang:'research.html#gx-estudio'}">${T('Investigación','Research')}</a><a id="toLab" href="${view('c_capilar_7500')}">${T('Laboratorio','Laboratory')}</a><a href="#evidence">${T('Evidencia','Evidence')}</a>`}<a id="toData" href="${app?web:''}#data">${T('Datos','Data')}</a><a href="${studyFile('inicio-st.html')}">ST–T</a><a class="lang" id="language" lang="${en?'es':'en'}">${en?'ES':'EN'}</a></nav></div></div>`;
  sectionLinks();
- $('foot').innerHTML=`<div class="row"><span>MULE-M · ${T('Cuaderno 123 · Simulaciones de investigación. Sin uso diagnóstico.','Study 123 · Research simulations. No diagnostic use.')}</span><a href="explorar.html?lang=${lang}">${T('Ambos estudios','Both studies')}</a><a href="#main">${T('Volver arriba','Back to top')} ↑</a></div>`;
+ $('foot').innerHTML=`<div class="row"><span>MULE-M · ${T('Cuaderno 123 · Simulaciones de investigación. Sin uso diagnóstico.','Study 123 · Research simulations. No diagnostic use.')}</span><a href="${studyFile('explorar.html')}">${T('Ambos estudios','Both studies')}</a><a href="#main">${T('Volver arriba','Back to top')} ↑</a></div>`;
 }
 const gridName={b:'1',c:'0.5',d:'0.5',s:'⅓',t:'⅓',VF:'0.5',VFdt:'0.5'};
 const grid=g=>(g.startsWith('VF')?T('VF','FV'):T('EF','FE'))+' '+sep(gridName[g])+' mm · '+sep(['d','t','VFdt'].includes(g)?0.0125:0.025)+' ms';
