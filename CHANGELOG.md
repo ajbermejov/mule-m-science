@@ -2,9 +2,15 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation. Experiment links open the live website. To repeat an earlier exercise, extract the ZIP for that release and open `index.html`.
 
+## 1.12.1
+
+- [Noise and the L-curve](https://mule-m.org/l-curve.html) now uses US English throughout. Both search tools link to the same exercise. Earlier links still open the exercise.
+- The [MULE-M 1.17.1 laboratory](https://mule-m.org/updates.html#lab-1-17-1) includes the same exercise. The mathematical model and numerical results are unchanged.
+- J-point sessions saved in website 1.12.0 and earlier supported releases remain readable.
+
 ## 1.12.0
 
-- Explore the L-curve in [English](https://mule-m.org/l-curve.html) or [Spanish](https://mule-m.org/l-curve-es.html). Vary the signal-to-noise ratio (SNR) and the Tikhonov regularization parameter. Inspect the angle β and compare the reconstruction with the known synthetic source on a ring.
+- Explore [Noise and the L-curve](https://mule-m.org/l-curve.html). Vary the signal-to-noise ratio (SNR) and the Tikhonov regularization parameter. Inspect the angle β and compare the reconstruction with the known synthetic source on a ring.
 - The [MULE-M 1.17.0 laboratory](https://mule-m.org/updates.html#lab-1-17-0) also includes this exercise for nonclinical teaching.
 - Open J-point sessions saved in website 1.11.0 or earlier supported releases. The [profile exporters](https://mule-m.org/reproducibility.html#session-checks) remain unchanged.
 
