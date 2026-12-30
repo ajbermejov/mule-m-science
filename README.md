@@ -1,4 +1,6 @@
-# MULE-M scientific website 1.12.1
+# MULE-M scientific website 1.13.0
+
+<a id="mule-m-scientific-website-1121"></a>
 
 <a id="mule-m-scientific-website-1120"></a>
 
@@ -16,23 +18,37 @@
 
 Experiment links open the live [science website](https://mule-m.org/). To work offline, use the ZIP for the version you need. Check the ZIP against its SHA-256 checksum before extracting it. Use [SHA256SUMS.txt](SHA256SUMS.txt) to check the extracted files. [Report a security concern privately](SECURITY.md).
 
-## Website 1.12.1
+## Cardiac sodium identifiability
+
+[Laboratory](sodium.html) · [Five chapters](sodium-guide.html)
+
+Open the extracted files together. Explore two-pulse stimulation in Beeler–Reuter, then switch to voltage clamp in the reduced human O’Hara–Rudy fast sodium model. Compare calculated examples, test time and voltage offsets and inspect the scaled Jacobian. The figures and CSV records are local synthetic experiments. Use the [model credits and terms](sodium.html#credits) with the examples. The [reproduction guide](reproducibility.html#sodium-checks) gives a numerical example to check against your results.
+
+## Website 1.13.0
 
 Open [Noise and the L-curve](l-curve.html). Change the signal-to-noise ratio (SNR) and the Tikhonov regularization parameter, inspect the angle β and compare the reconstruction with a known synthetic source on a ring. This teaching exercise is also available in the laboratory. It is for nonclinical use only.
 
-Open the ST–T and Gₓ experiments in [English](explorar-en.html) or [Spanish](explorar.html). The APD study is also available in [English](apd-islands.html) and [Spanish](apd-islands-es.html). The language selector keeps the experiment settings when you switch editions.
+Open the [ST–T and Gₓ experiments](explorar-en.html) or the [APD study](apd-islands.html). Historical links retain their settings and open in English.
 
 [Choose a module guide](https://mule-m.org/laboratory.html#module-guides) or [open the laboratory guide index](https://ajbermejov.github.io/MULE-M/modules/). The guide pages are part of the laboratory download. The experiments on this website remain available in the website download.
 
-[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.12.1.bib) · [RIS](citations/mule-m-science-1.12.1.ris)
+[Cite this website](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.13.0.bib) · [RIS](citations/mule-m-science-1.13.0.ris)
 
 Include the page title, URL and access date when citing a web page. The [laboratory](https://ajbermejov.github.io/MULE-M/software.html) and the [textbook](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) have separate records. Their archive identifiers belong to the editions listed below.
 
-[Download website 1.12.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.12.1/MULE-M-Science-1.12.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.12.1/MULE-M-Science-1.12.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.12.1)
+[Download website 1.13.0 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.0/MULE-M-Science-1.13.0.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.0/MULE-M-Science-1.13.0.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.13.0)
 
-[Download MULE-M 1.17.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
+[Download MULE-M 1.18.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.18.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.18.0)
 
-Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.17.1 and website 1.12.1 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.18.0 and website 1.13.0 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+
+## Website 1.12.1
+
+[Archived website 1.12.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.12.1/MULE-M-Science-1.12.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.12.1/MULE-M-Science-1.12.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.12.1)
+
+[Archived MULE-M 1.17.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.17.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.17.1)
+
+Website 1.12.1 linked to MULE-M 1.17.1. The [laboratory](citations/MULE-M-1.17.1.bib) and [website](citations/mule-m-science-1.12.1.bib) BibTeX records identify those releases.
 
 ## Website 1.12.0
 
@@ -96,9 +112,9 @@ The laboratory ZIP includes [Module 12 · Track A V3](https://mule-m.org/track-a
 
 [Study 130](https://mule-m.org/estudio130.html?lang=en) follows 87 early matches between two simulated signals as the recording poles, time markers, grid and cell model change. In the [four experiments](https://mule-m.org/explorar130.html?lang=en), compare the level at +60 ms and the mean slope from +40 to +80 ms. At one selected position on the 72-column grid the two signals meet all three early tolerances, yet their measured maxima are 80 ms apart. That three-part match fails on the other five grids at the same position. These simulations do not establish clinical criteria.
 
-[Move the probe](https://mule-m.org/explorar130.html?lang=en&caso=2) · [Estudio 130 en español](https://mule-m.org/estudio130.html?lang=es) · [Cuatro experimentos](https://mule-m.org/explorar130.html?lang=es) · [Mover la sonda](https://mule-m.org/explorar130.html?lang=es&caso=2)
+[Move the probe](https://mule-m.org/explorar130.html?lang=en&caso=2)
 
-Use the [bilingual experiments](https://mule-m.org/explorar.html?lang=en) to examine two measurement choices. In [ST–T](https://mule-m.org/educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](https://mule-m.org/vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](https://mule-m.org/laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
+Use the [experiments](https://mule-m.org/explorar.html?lang=en) to examine two measurement choices. In [ST–T](https://mule-m.org/educacion-st.html?lang=en), predict which of two simulated signals will peak first, then move each timing marker. The fitted example loses its early agreement on the held-out mesh. In [Gₓ](https://mule-m.org/vasos.html?lang=en), vary the stimulated cap at fixed total charge, compare two numerical methods and inspect [three beats](https://mule-m.org/laboratorio-gx.html?lang=en#cycles). The bipolar area depends on electrode distance, time window and beat. These simulations do not establish a vascular mechanism in patients.
 
 **Module 12 · [Two paths, one travel time](https://mule-m.org/track-a.html)** · Track A V3. Move two wave fronts, compare the speeds that fit an exact observation and find the range allowed by a tolerance. [Classroom materials](https://mule-m.org/education.html#track-a) and [analytic checks](https://mule-m.org/reproducibility.html#track-a) accompany the [laboratory exercise](https://ajbermejov.github.io/MULE-M/anatomy-speed.html?mode=guided). This idealized teaching example does not estimate conduction speed from a surface ECG.
 

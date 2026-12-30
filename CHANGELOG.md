@@ -2,6 +2,13 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation. Experiment links open the live website. To repeat an earlier exercise, extract the ZIP for that release and open `index.html`.
 
+## 1.13.0
+
+- The [six sodium experiments](https://mule-m.org/sodium.html) and [five-chapter guide](https://mule-m.org/sodium-guide.html) examine how conductance, activation, recovery, and the sodium gradient affect simulated measurements.
+- The [reproduction guide](https://mule-m.org/reproducibility.html#sodium-checks) explains how to check a paired-stimulus example and record the settings for voltage-clamp experiments. CSV exports retain the simulation settings and model credits.
+- [MULE-M 1.18.0](https://mule-m.org/updates.html#lab-1-18-0) includes the same experiments. The laboratory and website have separate citation records and downloads.
+- J-point sessions saved in website 1.12.1 and earlier supported releases remain readable.
+
 ## 1.12.1
 
 - [Noise and the L-curve](https://mule-m.org/l-curve.html) now uses US English throughout. Both search tools link to the same exercise. Earlier links still open the exercise.

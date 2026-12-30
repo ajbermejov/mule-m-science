@@ -7,8 +7,14 @@ const routes=area?{
  evidence:'evidencia.html',student:'alumno.html',teacher:'profesor.html'
 }:{home:'st.html',lab:'app/st.html',edu:'web/educacion-st.html',evidence:'web/evidencia.html',student:'web/alumno.html',teacher:'web/profesor.html'};
 const guided=['home','edu','student'].includes(page)||(page==='lab'&&(args.get('predict')==='1'||(args.get('zoom')==='early'&&!args.has('predict'))));
-const en=document.documentElement.lang==='en', tr=(a,b)=>en?b:a, lang=tr('es','en');
-const $=s=>document.getElementById(s);
+const en=true, lang='en';
+const tr=(_,value)=>typeof value==='string'
+ ? value.replace(/\b([Cc])entred\b/g,'$1entered').replace(/\b([Cc])entre(s)?\b/g,'$1enter$2').replace(/\bcentring\b/g,'centering')
+        .replace(/neighbour/g,'neighbor').replace(/favour/g,'favor')
+ : value;
+// Keep the URL target expected by the archived study scripts off the page.
+const selectionURL=new URL(location.href);
+const $=s=>s==='lng'?selectionURL:document.getElementById(s);
 const dec=(n,d=3)=>Number(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d).replace('.',tr(',','.'));
 const signed=(n,d=0)=>(n>=.5*10**(-d)?'+':'')+dec(n,d);
 const studyFile=name=>en?name.replace(/\.html$/,'-en.html'):name;
@@ -19,16 +25,14 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge=tr('ST–T y Gₓ','ST–T and Gₓ');
 function shell(){
- const version='1.12.1';
- const other=tr('en','es');
- const url=new URL(location.href);url.searchParams.set('lang',other);
+ const version='1.13.0';
  $('top').innerHTML=`<a href="#main" class="skip">${tr('Saltar al contenido','Skip to content')}</a><div class="wrap head">
  <a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
  <div class="edition"><a href="${path('home')}">ST–T</a> ${tr('Web científica','Science')} <strong>${version}</strong></div>
  <nav aria-label="${tr('Principal','Main')}">${['lab','edu','evidence','study'].map(k=>link(k,['study','evidence'].includes(k)&&guided?words[k]+tr(' · soluciones',' · answers'):words[k],'',k==='lab'&&guided?'&predict=1&zoom=early':'')).join('')}</nav>
- <a class="lng" id="lng" lang="${other}" href="${url.href}" hreflang="${other}" aria-label="${tr('Switch to English','Cambiar a español')}">${other.toUpperCase()}</a></div>`;
- const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')} (EN)</a>`;
- const baseWeb=area==='app'?'':`<a href="${area?'':'web/'}index.html">${tr('Web científica','Science website')} (EN)</a>`;
+ </div>`;
+ const baseLab=area==='web'?'':`<a href="${area?'':'app/'}laboratorio.html?lang=en#torax">${tr('Laboratorio principal','Main laboratory')}</a>`;
+ const baseWeb=area==='app'?'':`<a href="${area?'':'web/'}index.html">${tr('Web científica','Science website')}</a>`;
  const hint=tr('Material de docencia e investigación.','For teaching and research.');
  $('bottom').innerHTML=`<div class="wrap foot"><div><b>MULE-M · ${badge}</b><br>${tr('Señales simuladas para docencia e investigación. Sin uso clínico.','Simulated signals for teaching and research. No clinical use.')}<br><small>${hint}</small></div><div class="inline"><a href="${studyFile('explorar.html')}">${tr('Ambos estudios','Both studies')}</a><a href="${studyFile('vasos.html')}">Gₓ · ${tr('Carga constante','Fixed charge')}</a>${baseLab}${baseWeb}<a href="${assets}datos/creditos.txt">${tr('Créditos','Credits')}</a></div></div>`;
 }
