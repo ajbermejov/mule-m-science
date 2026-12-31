@@ -29,7 +29,7 @@ function paint(host,field,unit,label){
  const x=t=>left+(right-left)*t/43, y=v=>25+(h-53)*(top-v)/(top-bottom)
  const line=(x,y,x1,y1,color,extra='')=>`<path d="M${x} ${y}L${x1} ${y1}" stroke="${color}" fill="none" ${extra}/>`
  const text=(x,y,v,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${v}</text>`
- let svg=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label} over 44 beats" viewBox="0 0 ${w} ${h}" font-size="${fs}" fill="#284965">`
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label} over 44 pairs of beats" viewBox="0 0 ${w} ${h}" font-size="${fs}" fill="#284965">`
  svg+=text(left,15,unit,'start')+text(right,15,'Beat','end')
  for(const v of ticks)svg+=line(left,y(v),right,y(v),'#d0deeb')+text(left-7,y(v)+4,fmt(v),'end')
  for(const b of [1,8,15,22,29,36,44])svg+=line(x(b-1),25,x(b-1),h-28,'#dbe6f1')+text(x(b-1),h-6,b)

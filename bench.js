@@ -124,7 +124,7 @@ function calculate(key,s){
  if(key==='lead'){
  const round=x=>Number(x.toFixed(j)),r=torso.I.map((y,i)=>round(y)+round(torso.III[i])),v=torso.II.map(round)
  const mismatch=v.filter((z,i)=>Math.abs(z-r[i])>1e-8).length
- desc='At '+t+' ms, I + III = '+num(r[t],j)+' mV after rounding each lead. II = '+num(v[t],j)+' mV. The readings differ at '+mismatch+' of 701 samples with '+j+' decimal places.'
+ desc='At '+t+' ms, I + III = '+num(r[t],j)+' mV after rounding each lead. II = '+num(v[t],j)+' mV. The readings differ at '+mismatch+' of 701 samples with '+j+(j===1?' decimal place.':' decimal places.')
  pair(r,v,'I + III after rounding','Rounded II',t)
  rows=[['Lead','Original (mV)','Displayed (mV)'],...['I','III','II'].map(l=>[l,num(torso[l][t],9),num(torso[l][t],j)])]
  data[0].push('I (mV)','III (mV)','II (mV)');torso.I.forEach((v,i)=>data[i+1].push(v,torso.III[i],torso.II[i]))

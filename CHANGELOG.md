@@ -4,6 +4,12 @@ The website and the laboratory follow independent release schedules. Website cha
 
 <a id="changes-after-1131"></a>
 
+## 1.14.1
+
+- The [ST–T guide](st-local/datos/metodo.txt) lists the exact CSV column names. The [gradient experiment](gradient.html) distinguishes 44 pairs of beats per pacing site from individual beats.
+- The [sodium guide](sodium-guide.html) specifies the reference simulation and the voltage-clamp protocols. The [L-curve](l-curve.html) identifies both axes in its accessible description.
+- The site now uses singular units for a single millisecond or millimeter and names both series in the ventricular gradient tables. The numerical models and CSV formats are unchanged.
+
 ## 1.14.0
 
 - [Spatial sampling in module 02](tissue.html#sampling) compares wavefront positions on four grids. The website search includes this exercise. The 1.13.1 ZIP predates it.
@@ -141,7 +147,7 @@ The website now supports laboratory 1.9.1. It offers keyboard previews of electr
 
 ## 1.3.0
 
-The transient ischemia experiment calculates ST displacement in all twelve leads. The ventricular profile comparison displays twelve ECGs with a shared cursor. The J-point exercise exports samples and measurements. Both comparisons can restore compatible settings from a session file.
+The transient ischemia experiment calculates ST displacement in all twelve leads. The ventricular profile comparison displays all 12 ECG leads with a shared cursor. The J-point exercise exports samples and measurements. Both comparisons can restore compatible settings from a session file.
 
 ## 1.2.1
 
@@ -149,7 +155,7 @@ The J-point exercise keeps the traces, measurement windows and results together 
 
 ## 1.2.0
 
-[Objective 08](https://mule-m.org/research-objectives.html#alignment) adds a synthetic J-point exercise at 1,000 Hz. Four examples compare whole and half samples at ±5 µV. The updated study outline includes the interpolation check. The plot follows changes in width. The original 100 Hz example retains its laboratory 1.8.0 reference.
+[Objective 08](https://mule-m.org/research-objectives.html#alignment) adds a synthetic J-point exercise at 1,000 Hz. Four examples compare whole-sample and half-sample shifts near the ±5 µV thresholds. The updated study outline includes the interpolation check. The plot follows changes in width. The original 100 Hz example retains its laboratory 1.8.0 reference.
 
 ## 1.1.0
 

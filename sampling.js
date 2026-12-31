@@ -8,6 +8,7 @@
  const mm=x=>x===null?'—':x.toFixed(2)
  const signed=x=>x===null?'—':(x>0?'+':'')+mm(x)
  const selected=()=>Number(by('Step').value)
+ const spokenUnit=(n,unit)=>n+' '+unit+(n===1?'':'s')
  const anchor=()=>Number(by('Anchor').value)
  const announce=s=>{if(by('Live').textContent!==s)by('Live').textContent=s}
  const reason={
@@ -158,7 +159,7 @@
        mark.textContent=v===null?'—':signed(v)
        spoken.className='spLive'
        spoken.textContent=v===null?'Unavailable':
-         (v<0?'minus ':v>0?'plus ':'')+mm(Math.abs(v))+' millimeters'
+         (v<0?'minus ':v>0?'plus ':'')+(Math.abs(v)===1?'1 millimeter':mm(Math.abs(v))+' millimeters')
        cell.append(mark,spoken)
      })
    }
@@ -187,14 +188,14 @@
    last={s,t,r,q,...computed}
    by('Notice').hidden=true;by('Return').hidden=true;by('Study').hidden=false
    by('Time').style.setProperty('--elapsed',t/2+'%')
-   by('Time').value=t;by('Time').setAttribute('aria-valuetext',t+' milliseconds')
+   by('Time').value=t;by('Time').setAttribute('aria-valuetext',spokenUnit(t,'millisecond'))
    by('Clock').textContent=t+' ms'
    paint()
    if(revealed)results()
  }
  const seek=t=>{time.value=String(t);time.dispatchEvent(new Event('input',{bubbles:true}))}
  function announceObservation(){
-   announce('Sites are '+selected()/2+' millimeters apart. '+by('Observation').textContent+(revealed?' '+labels[last.verdict]:''))
+   announce('Sites are '+spokenUnit(selected()/2,'millimeter')+' apart. '+by('Observation').textContent+(revealed?' '+labels[last.verdict]:''))
  }
  by('Time').oninput=e=>seek(e.target.valueAsNumber)
  by('Time').onchange=()=>{if(last)announceObservation()}
@@ -232,10 +233,10 @@
      page:'tissue.html#sampling',model_module:'02-1.9.1',
      time_ms:t,anchor_mm:E.xMM(r),selected_mm:q/2,activation_file:'MULE-M-02-plane-activation.csv'
    })
-   announce('CSV download requested for the comparison at '+t+' milliseconds.')
+   announce('CSV download requested for the comparison at '+spokenUnit(t,'millisecond')+'.')
  }
  new ResizeObserver(paint).observe(by('Plot'))
- window.SampleView={draw,reset,pause:()=>{if(last)announce('Simulation paused at '+last.t+' milliseconds.'+(revealed?' '+labels[last.verdict]:''))},
+ window.SampleView={draw,reset,pause:()=>{if(last)announce('Simulation paused at '+spokenUnit(last.t,'millisecond')+'.'+(revealed?' '+labels[last.verdict]:''))},
    pending:()=>inactive('Calculating the activation map…',false),
    failure:()=>inactive('The simulation stopped. Restore the default settings to try again.')}
 })()

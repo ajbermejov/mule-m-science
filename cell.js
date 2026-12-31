@@ -32,7 +32,7 @@ function upstrokeText({model, metrics, upstroke: u}) {
     warning,
     sample: 'Trace (' + u.sample + ' ms) · ' + format(metrics.maxRate, u.sampledAt),
     step: 'Solver (' + u.step + ' ms) · ' + format(u.internalMax, u.internalAt),
-    note: 'Both maxima include the stimulus and use the first 50 ms from S₁ onset. APD90 starts at the trace maximum slope. A narrow upstroke can peak between stored samples, changing the order of slopes across settings.'
+    note: 'Both maxima include the stimulus and use the first 50 ms from S₁ onset. APD90 starts at the sample with the steepest upstroke in the first 50 ms after S₁ onset. A narrow upstroke can peak between stored samples, changing the order of slopes across settings.'
   }
 }
 function read(){

@@ -356,7 +356,7 @@ function update(){
   by('operands').innerHTML=list.map(k=>'<span><strong>'+k+'</strong>'+formatSignal(data[k][t],4)+' mV</span>').join('');
  }
  const pair=pairs[lead],ref=pair.slice(1),pos=pair[0];
- by('track').setAttribute('aria-valuetext',t+' milliseconds, lead '+lead+(blind?'':', '+v));
+ by('track').setAttribute('aria-valuetext',t+(t===1?' millisecond':' milliseconds')+', lead '+lead+(blind?'':', '+v));
  by('chart').setAttribute('aria-label','Simulated lead '+lead+(blind?'':', '+v)+' at '+t+' ms. Main range ±'+(by('chart')._plot?.lim||3)+' mV. Use the time control to select a sample.');
  const tokens=pair.map(x=>x+' '+formatSignal(data[x][t],4));
  if(ref.length>1)tokens.push((ref.length===3?'WCT':'Mean')+' '+formatSignal(ref.reduce((n,k)=>n+data[k][t],0)/ref.length,4));

@@ -90,7 +90,7 @@
    state.t=t
    $('Copied').replaceChildren()
    $('Time').value=t;$('Clock').textContent=t+' ms'
-   $('Time').setAttribute('aria-valuetext',t+' milliseconds')
+   $('Time').setAttribute('aria-valuetext',t+(t===1?' millisecond':' milliseconds'))
    $('Legend').innerHTML=WB.line('A  '+f(r.traceA[t/traceInterval],3),0)+WB.line('B  '+f(r.traceB[t/traceInterval],3),1,true)
    paintField(r);graph.cursor(t)
    window.SampleView?.draw(r,t)
