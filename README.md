@@ -42,9 +42,9 @@ Include the page title, URL and access date when citing a web page. The [laborat
 
 [Download website 1.13.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.1/MULE-M-Science-1.13.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.13.1/MULE-M-Science-1.13.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.13.1)
 
-[Download MULE-M 1.19.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.19.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.19.0)
+[Download MULE-M 1.20.0 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.20.0/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.20.0)
 
-Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.19.0 and website 1.13.1 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.20.0 and website 1.13.1 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
 
 ## Website 1.13.0
 
