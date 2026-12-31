@@ -15,9 +15,9 @@ function startingQuery(){
  return current;
 }
 
-const $=id=>document.getElementById(id), query=startingQuery(), en=true, T=(_,text)=>typeof text==='string'?text.replace(/centre/g,'center'):text, lang='en', {rows,params}=ARCHIVO;
-const studyFile=name=>en?name.replace(/\.html$/,'-en.html'):name;
-const sep=x=>en?String(x):String(x).replace('.',','), fmt=(x,n=3)=>sep(Number(x).toFixed(n)).replace('-','−'), signed=(x,n=5)=>(x>0?'+':'')+fmt(x,n), cl=x=>x<0?'neg':'pos', sign=x=>x<0?'−':x>0?'+':'0', color=x=>x<0?'#ab3a0c':'#006962';
+const $=id=>document.getElementById(id), query=startingQuery(), lang='en', {rows,params}=ARCHIVO;
+const studyFile=name=>name.replace(/\.html$/,'-en.html');
+const sep=x=>String(x), fmt=(x,n=3)=>sep(Number(x).toFixed(n)).replace('-','−'), signed=(x,n=5)=>(x>0?'+':'')+fmt(x,n), cl=x=>x<0?'neg':'pos', sign=x=>x<0?'−':x>0?'+':'0', color=x=>x<0?'#ab3a0c':'#006962';
 const inApp=document.body.dataset.area==='app';
 const view=id=>studyFile('laboratorio-gx.html')+'?id='+id,web=studyFile('vasos.html');
 let recorded=location.search,selection=new URLSearchParams(),sliding=false;
@@ -33,10 +33,10 @@ function indicateFailure(failed){
   note.id='historyNotice';
   note.className='note caution';
   note.setAttribute('role','status');
-  note.textContent=T('El navegador ha limitado el historial. La dirección aún no coincide con la selección. ','Browser history is limited. The address does not yet match the selection. ');
+  note.textContent='Browser history is limited. The address does not yet match the selection. ';
   const link=document.createElement('a');
   link.id='saveLocation';
-  link.textContent=T('Abrir la selección actual','Open the current selection');
+  link.textContent='Open the current selection';
   note.append(link);
   ($('metrics')||$('reading')).after(note);
   sectionLinks();
@@ -93,12 +93,12 @@ window.addEventListener('pagehide',e=>{
 window.addEventListener('hashchange',sectionLinks);
 window.addEventListener('pageshow',sectionLinks);
 function shell(app){
- $('mast').innerHTML=`<a class="skip" href="#main">${T('Ir al contenido','Skip to content')}</a><div class="mast"><div class="wrap"><div class="ident"><a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a><span class="up">1.13.1</span></div><nav class="links">${app?`<a href="${inApp?'index.html#gradient':studyFile('explorar.html')}">${T('Experimentos','Experiments')}</a><a id="toStudy" href="${web}">${T('Estudio','Study')}</a><a href="#signals">${T('Señales','Signals')}</a>`:`<a href="${inApp?'explorar.html?lang='+lang:'research.html#gx-estudio'}">${T('Investigación','Research')}</a><a id="toLab" href="${view('c_capilar_7500')}">${T('Laboratorio','Laboratory')}</a><a href="#evidence">${T('Evidencia','Evidence')}</a>`}<a id="toData" href="${app?web:''}#data">${T('Datos','Data')}</a><a href="${studyFile('inicio-st.html')}">ST–T</a></nav></div></div>`;
+ $('mast').innerHTML=`<a class="skip" href="#main">Skip to content</a><div class="mast"><div class="wrap"><div class="ident"><a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a><span class="up">1.14.0</span></div><nav class="links">${app?`<a href="${inApp?'index.html#gradient':studyFile('explorar.html')}">Experiments</a><a id="toStudy" href="${web}">Study</a><a href="#signals">Signals</a>`:`<a href="${inApp?'explorar.html?lang='+lang:'research.html#gx-estudio'}">Research</a><a id="toLab" href="${view('c_capilar_7500')}">Laboratory</a><a href="#evidence">Evidence</a>`}<a id="toData" href="${app?web:''}#data">Data</a><a href="${studyFile('inicio-st.html')}">ST–T</a></nav></div></div>`;
  sectionLinks();
- $('foot').innerHTML=`<div class="row"><span>MULE-M · ${T('Cuaderno 123 · Simulaciones de investigación. Sin uso diagnóstico.','Study 123 · Research simulations. No diagnostic use.')}</span><a href="${studyFile('explorar.html')}">${T('Ambos estudios','Both studies')}</a><a href="#main">${T('Volver arriba','Back to top')} ↑</a></div>`;
+ $('foot').innerHTML=`<div class="row"><span>MULE-M · Study 123 · Research simulations. No diagnostic use.</span><a href="${studyFile('explorar.html')}">Both studies</a><a href="#main">Back to top ↑</a></div>`;
 }
 const gridName={b:'1',c:'0.5',d:'0.5',s:'⅓',t:'⅓',VF:'0.5',VFdt:'0.5'};
-const grid=g=>(g.startsWith('VF')?T('VF','FV'):T('EF','FE'))+' '+sep(gridName[g])+' mm · '+sep(['d','t','VFdt'].includes(g)?0.0125:0.025)+' ms';
+const grid=g=>(g.startsWith('VF')?'FV':'FE')+' '+sep(gridName[g])+' mm · '+sep(['d','t','VFdt'].includes(g)?0.0125:0.025)+' ms';
 const gridOrder=['b','c','d','s','t','VF','VFdt'];
 const series=(law,g)=>rows.filter(r=>r.law===law&&r.grid===g).sort((a,b)=>a.H-b.H);
 function flips(s,k){let res=[];s.forEach((v,i)=>{if(i>0&&v[k]*s[i-1][k]<0)res.push(sep(s[i-1].H)+'–'+sep(v.H))});return res}
@@ -129,7 +129,7 @@ function graph(target,groups,k,sel,select,he=240){
  if(select)body+=`<circle class="dot" data-h="${r.H}" cx="${X}" cy="${Y}" r="12" fill="transparent"><title>${title}</title></circle>`;
  })
  })
- box.innerHTML=svg(W,H,body,T('Área bipolar según altura del casquete. Valores en la tabla.','Bipolar area by cap height. Values in the table.'));
+ box.innerHTML=svg(W,H,body,'Bipolar area by cap height. Values in the table.');
  if(select){
   // Con varios marcadores superpuestos se elige el centro más cercano en la pantalla.
   const markers=Array.from(box.querySelectorAll('[data-h]'),el=>({
@@ -155,7 +155,7 @@ function graph(target,groups,k,sel,select,he=240){
  }
 }
 const opts=(xs,v)=>xs.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');
-const windows=()=>({G:T('Ciclo completo','Full beat'),G45:T('Ciclo completo','Full beat'),G90:T('Ciclo completo','Full beat'),toRT:T('Hasta la última RT90','To last RT90'),to400:'0 – 400 ms',to450:'0 – 450 ms',after6:'6 – 800 ms'});
+const windows=()=>({G:'Full beat',G45:'Full beat',G90:'Full beat',toRT:'To last RT90',to400:'0 – 400 ms',to450:'0 – 450 ms',after6:'6 – 800 ms'});
 const atD=d=>d===60?'G':'G'+d;
 function polar(d,h,wide=false){
  const w=wide?500:320,y=wide?142:61,R=wide?87:38,cx=w/2,k=1.47;
@@ -174,7 +174,7 @@ function polar(d,h,wide=false){
  }
  b+=`<rect x="${cx-R-1}" width="${L-cx+R+1}" y="${y-R}" height="${2*R}" fill="#fdaa68" opacity=".98"/></g>`+line(L,y-hh,L,y+hh,'#fff1c8',1.5)+line(A,y,B,y,wide?'#e1f3f0':'#234555',1,'stroke-dasharray="4 4"');
  for(let i of [A,B])b+=`<circle cx="${i}" cy="${y}" r="${wide?6:4}" fill="${dark}"/>`+label(i,y-13,(i===A?'−':'+')+d,'middle',dark,wide?15:12);
- if(wide)b+=line(193,104,121,54,mark,1.3)+line(121,54,39,54,mark)+label(39,44,T('Estímulo','Stimulus'),'start',mark,15)+line(287,169,353,230,dark)+line(353,230,460,230,dark)+label(460,250,T('Vasos y pared','Vessel walls'),'end',dark,15)+label(40,251,'−X','start','#b5d5d9',14)+label(460,42,'+X','end','#b5d5d9',14);
- else b+=label(cx,119,T('Radio 20 mm','Radius 20 mm'),'middle',dark,11)+label(7,15,'−X','start',dark,11)+label(313,15,'+X','end',dark,11);
- return svg(w,wide?277:126,b,T('Corte esquemático de la esfera con estímulo en −X','Schematic sphere section with a stimulus on −X'))
+ if(wide)b+=line(193,104,121,54,mark,1.3)+line(121,54,39,54,mark)+label(39,44,'Stimulus','start',mark,15)+line(287,169,353,230,dark)+line(353,230,460,230,dark)+label(460,250,'Vessel walls','end',dark,15)+label(40,251,'−X','start','#b5d5d9',14)+label(460,42,'+X','end','#b5d5d9',14);
+ else b+=label(cx,119,'Radius 20 mm','middle',dark,11)+label(7,15,'−X','start',dark,11)+label(313,15,'+X','end',dark,11);
+ return svg(w,wide?277:126,b,'Schematic sphere section with a stimulus on −X')
 }

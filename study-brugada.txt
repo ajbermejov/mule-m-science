@@ -37,7 +37,7 @@ At −16.5 ms, the aligned times fall between samples. Linear interpolation join
 
 Choose one flat and one inverted lead, then four flat leads. With four flat leads, the exercise withholds the measurement. Check the same behavior for a shift of 35 ms with all eight leads available.
 
-The sign describes one choice of markers. The ±5 µV band is illustrative. The synthetic exercise uses no patient data and cannot quantify the effects of electrode placement.
+The ΔY classification applies only to the selected marker positions. The ±5 µV band is illustrative. The synthetic exercise uses no patient data and cannot quantify the effects of electrode placement.
 
 Saving and verifying a measurement
 
@@ -45,7 +45,7 @@ Copy the settings link or save the JSON session. Open the session in the J-point
 
 Independent contribution
 
-Replicate the marker test. In an independent series, test whether repeated lead placement changes the estimate beyond the sampling effect.
+Replicate the marker test. In an independent series, test whether repeated electrode placement changes the estimate beyond the sampling effect.
 
 Scope
 

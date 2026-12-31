@@ -85,7 +85,7 @@ function validLeads11(contacts,leads,factor){
   check(match(expected,x))
   check(x.signals.every(row=>validLeads11(row.contact_uV,row.lead_uV,1)))
   const notes=[]
-  if(section.open)notes.push('The spatial section is available in the advanced laboratory.')
+  if(section.open)notes.push('The spatial section is available in the full laboratory.')
   if(!state.zoom&&x.window_ms[0]!==0)notes.push('The full beat is shown to preserve the cursor time.')
   if(x.scale==='lead')notes.push('The grid uses a common voltage scale.')
   if(!a)notes.push('The file contains no T-wave settings. The viewer uses lead V1 with cursor A at 300 ms and cursor B at 400 ms.')

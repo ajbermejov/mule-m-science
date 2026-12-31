@@ -46,12 +46,19 @@ function setup(key,style,read=false){
  get('resources').innerHTML=get('resources').innerHTML.replace(/<a [^>]+>Source protocol ↗<\/a>/,'')+'<a href="reproducibility.html">Reproducibility</a>'
  if(['brugada','vt'].includes(key))get('resources').innerHTML+='<a href="education.html#pilots">Chapters 25 and 26 and problems 55 to 60</a>'
  const initial={at:key==='brugada'?240:202,first:2068,last:2348,w:0,omit:0,digits:3,channel:'II',fraction:40,offset:20,metric:'APD90',pair:0}
- let invalid=read&&((single('case')!==null&&single('case')!==key)||(single('mode')!==null&&single('mode')!==style))
+ const invalid=new Set()
+ if(read){
+ const query=searchState()
+ if(query.has('case')&&single('case')!==key)invalid.add('case')
+ if(query.has('mode')&&single('mode')!==style)invalid.add('mode')
+ if(query.has('show')&&single('show')!==(shown?'1':'0'))invalid.add('show')
+ if(query.has('present')&&single('present')!==(document.body.classList.contains('present')?'1':'0'))invalid.add('present')
+ }
  for(const e of allNodes('input,select',get('choices'))){
  let id=e.id,v=initial[id]
  if(read&&searchState().has(id)){
  let value=e.tagName==='SELECT'?allowed(id,Array.from(e.options,x=>x.value),null):bounded(id,+e.min,+e.max,null,id!=='w')
- if(value===null||(e.type==='range'&&id!=='w'&&(+value-e.min)%e.step!==0))invalid=true
+ if(value===null||(e.type==='range'&&id!=='w'&&(+value-e.min)%e.step!==0))invalid.add(id)
  else v=typeof v==='string'?value:+value
  }
  settings[id]=v
@@ -70,8 +77,10 @@ function setup(key,style,read=false){
  if(key==='vt'&&settings.first>=settings.last){if(id==='first')settings.last=settings.first+2;else settings.first=settings.last-2}
  render()}
  }
- if(key==='vt'&&settings.first>=settings.last){invalid=true;settings.first=2068;settings.last=2348}
- get('invalid').textContent=invalid?'Some settings were out of range. Check the controls before interpreting this example.':''
+ if(key==='vt'&&settings.first>=settings.last){
+ invalid.add('first');invalid.add('last')
+ settings.first=initial.first;settings.last=initial.last
+ }
  for(const n of [186,202,319])if(get('at'+n))get('at'+n).onclick=()=>{settings.at=n;render()}
  if(key==='weight'){
  get('startW').onclick=()=>{settings.w=0;render()}
@@ -80,6 +89,17 @@ function setup(key,style,read=false){
  get('tie').onclick=()=>{let t=pooled(0,settings.omit).tie;if(t>=0&&t<=1)settings.w=t;shown=true;render()}
  }
  render()
+ get('invalid').textContent=invalid.size?'Some link settings were invalid. Review the settings below before interpreting the results. '+Array.from(invalid,restoredSetting).join(' '):''
+}
+function restoredSetting(id){
+ if(id==='case')return 'The activity was set to “'+get('exercise').selectedOptions[0].textContent+'.”'
+ if(id==='mode')return 'The activity opened in '+get(mode).textContent+' mode.'
+ if(id==='show')return 'The result was '+(shown?'shown.':'hidden.')
+ if(id==='present')return 'Presentation mode was '+(document.body.classList.contains('present')?'on.':'off.')
+ const control=get(id),label=control.labels[0].firstChild.textContent.trim()
+ const value=control.tagName==='SELECT'?control.selectedOptions[0].textContent:settings[id]
+ const unit=label.endsWith(' (ms)')?' ms':''
+ return 'MULE-M reset “'+label.replace(/ \(ms\)$/,'')+'” to '+value+unit+'.'
 }
 function pooled(w,omit=0){
  const valid=m.groups.filter((g,i)=>i+1!==omit),n=valid.length

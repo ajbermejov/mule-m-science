@@ -2,6 +2,17 @@
 
 The website and the laboratory follow independent release schedules. Website changes do not change the laboratory release used for a calculation. Experiment links open the live website. To repeat an earlier exercise, extract the ZIP for that release and open `index.html`.
 
+<a id="changes-after-1131"></a>
+
+## 1.14.0
+
+- [Spatial sampling in module 02](tissue.html#sampling) compares wavefront positions on four grids. The website search includes this exercise. The 1.13.1 ZIP predates it.
+- The sampling CSV identifies the website calculation revision in `website_version`. The tissue model identifier remains `02-1.9.1`. Earlier sampling CSVs displayed 1.13.1.
+- Save the separate source record after exporting a sampling or sodium CSV. See the [measurement dictionary](measurement-units.txt) for file and field definitions.
+- The dictionary distinguishes the website activation map from the laboratory sampling map. The [citation archive](publications.html#earlier-citations) lists earlier laboratory and website releases separately.
+- The [J-point exercise](research-objectives.html#alignment) describes the alignment and measurement windows separately. It can reopen sessions from website 1.13.1 and earlier supported releases.
+- The [sodium guide](sodium-guide.html) explains when the current changes sign and how the model weights the two gating terms. The updated pages include keyboard controls, clearer error messages, and accessible figure descriptions.
+
 ## 1.13.1
 
 - Module 01 reports the voltage criterion and the timing of the sampled peak relative to the stimulus.
@@ -106,11 +117,11 @@ A new Module 12 activity links the science demonstration, guided exercise, free 
 
 ## APD islands and layers · KCL r2
 
-Follow the two 1 ml controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources.
+Follow the two 1 mL controls to level 7, compare ventricular boundary contact and test a signed aVF contrast on five reduced KCL anatomies. The P-negative, X-positive result in case 03 did not recur in the four primary transfers. Cases 01 and 02 passed both final stability steps with two positive areas. Results are exploratory and apply to the prescribed sources.
 
 ## APD islands and layers · KCL 03 r1
 
-Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 ml example, both 1 ml controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A.
+Compare the simulated T waves of two equal-volume patterns in V3 and aVF. Inspect the 6 mL example, both 1 mL controls and the effect of the measurement window. The spatial test uses the original 180–560 ms window. This exploratory study is separate from I11-A.
 
 ## 1.4.2
 

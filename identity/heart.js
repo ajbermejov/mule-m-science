@@ -1699,7 +1699,7 @@ const routes={"lab.module01": "https://ajbermejov.github.io/MULE-M/laboratorio.h
   }
   return path.startsWith('https://mule-m.org/')?path.slice(19)||'index.html':path;
  }
- const entries=[["01 Cardiac cell","lab/laboratorio.html?lang=en#celula","Module 1"],["02 Tissue propagation","lab/laboratorio.html?lang=en#tejido","Module 2"],["03 Bidomain","lab/laboratorio.html?lang=en#bidominio","Module 3"],["04 Torso potentials","lab/laboratorio.html?lang=en#torso","Module 4"],["05 Twelve leads","lab/laboratorio.html?lang=en#ecg","Module 5"],["06 Integrated ECG","lab/laboratorio.html?lang=en#integracion","Module 6"],["07 3D heart","lab/laboratorio.html?lang=en#corazon","Module 7"],["08 Heart and thorax","lab/laboratorio.html?lang=en#torax","Module 8 KCL 01 ECG time heart 12 leads data"],["09 Multiscale integration","lab/laboratorio.html?lang=en#multiescala","Module 9"],["10 3D bidomain","lab/laboratorio.html?lang=en#bidominio3d","Module 10 KCL 3D bidomain cardiac mesh and ECG"],["11 Measured ECG","lab/laboratorio.html?lang=en#validacion","Module 11"],["12 Optimization","lab/laboratorio.html?lang=en#optimizacion","Module 12 lead weighting"],["13 Personalization","lab/laboratorio.html?lang=en#personalizacion","Module 13"],["14 Imaging anatomy","lab/laboratorio.html?lang=en#imagenes","Module 14"],["15 Individual assessment","lab/laboratorio.html?lang=en#validacion3d","Module 15"],["16 3D fitting","lab/laboratorio.html?lang=en#optimizacion3d","Module 16"],["17 Paired ECGs","lab/laboratorio.html?lang=en#clinica","Module 17"],["18 Simulated centers","lab/laboratorio.html?lang=en#multicentrica","Module 18"],["19 Simulated registry","lab/laboratorio.html?lang=en#prospectiva","Module 19"],["20 Simulated countries","lab/laboratorio.html?lang=en#internacional","Module 20"],["Move electrodes","#positions","positions limbs ll"],["Calculate lead II","#lead-ii","lead 2 ECG lab exercise data table 08 samples"],["Compare two electrode positions","#positions","lead ii 4466"],["Data and models","#data","ECG PTB-XL datasets KCL"],["Brugada syndrome","https://mule-m.org/research-objectives.html#brugada","Pedro studies"],["Inverse problem","https://mule-m.org/inverse.html","research ECG"],["Teaching materials","#education","textbook class lectures lesson"],["Research protocols","#research","replication validation"],["Textbook and workbook","https://mule-m.org/education.html#books","books pdf"],["Publications","#publications","citations cite paper"],["Permissions","https://mule-m.org/licenses.html#uses","licenses reuse copyright"],["About MULE-M","#about","group laboratory"],["Contact","#contact","collaboration help bermejo"],["Forum","https://mule-m.org/forum.html","discussion questions"],["Experiments","#experiments","laboratory modules 20"],["Contact and permissions","#contact","email support technical help"],["KCL 01 and Gerach","#model-comparison","weights ptb-xl model fitting RMSE error"],["Cite MULE-M","#publications","DOI citation references"],["Inspect a single heartbeat","#thorax","KCL 01 ECG sample"],["Rotate the cardiac mesh","#mesh","3D anatomy"]],query=$('#mx-query');
+ const entries=[["01 Cardiac cell","lab/laboratorio.html?lang=en#celula","Module 1"],["02 Tissue propagation","lab/laboratorio.html?lang=en#tejido","Module 2"],["03 Bidomain","lab/laboratorio.html?lang=en#bidominio","Module 3"],["04 Torso potentials","lab/laboratorio.html?lang=en#torso","Module 4"],["05 Twelve leads","lab/laboratorio.html?lang=en#ecg","Module 5"],["06 Integrated ECG","lab/laboratorio.html?lang=en#integracion","Module 6"],["07 3D heart","lab/laboratorio.html?lang=en#corazon","Module 7"],["08 Heart and thorax","lab/laboratorio.html?lang=en#torax","Module 8 KCL 01 ECG time heart 12 leads data"],["09 Multiscale integration","lab/laboratorio.html?lang=en#multiescala","Module 9"],["10 3D bidomain","lab/laboratorio.html?lang=en#bidominio3d","Module 10 KCL 3D bidomain cardiac mesh and ECG"],["11 Measured ECG","lab/laboratorio.html?lang=en#validacion","Module 11"],["12 Optimization","lab/laboratorio.html?lang=en#optimizacion","Module 12 lead weighting"],["13 Personalization","lab/laboratorio.html?lang=en#personalizacion","Module 13"],["14 Image-based anatomy","lab/laboratorio.html?lang=en#imagenes","Module 14 imaging anatomy"],["15 Individual assessment","lab/laboratorio.html?lang=en#validacion3d","Module 15"],["16 3D fitting","lab/laboratorio.html?lang=en#optimizacion3d","Module 16"],["17 Paired prediction errors","lab/laboratorio.html?lang=en#clinica","Module 17 paired ECGs"],["18 Simulated centers","lab/laboratorio.html?lang=en#multicentrica","Module 18"],["19 Simulated registry","lab/laboratorio.html?lang=en#prospectiva","Module 19"],["20 Simulated countries","lab/laboratorio.html?lang=en#internacional","Module 20"],["Move electrodes","#positions","positions limbs ll"],["Calculate lead II","#lead-ii","lead 2 ECG lab exercise data table 08 samples"],["Compare two electrode positions","#positions","lead ii 4466"],["Data and models","#data","ECG PTB-XL datasets KCL"],["Brugada syndrome","https://mule-m.org/research-objectives.html#brugada","Pedro studies"],["Inverse problem","https://mule-m.org/inverse.html","research ECG"],["Teaching materials","#education","textbook class lectures lesson"],["Research protocols","#research","replication validation"],["Textbook and workbook","https://mule-m.org/education.html#books","books pdf"],["Publications","#publications","citations cite paper"],["Permissions","https://mule-m.org/licenses.html#uses","licenses reuse copyright"],["About MULE-M","#about","group laboratory"],["Contact","#contact","collaboration help bermejo"],["Forum","https://mule-m.org/forum.html","discussion questions"],["Experiments","#experiments","laboratory modules 20"],["Contact and permissions","#contact","email support technical help"],["KCL 01 and Gerach","#model-comparison","weights ptb-xl model fitting RMSE error"],["Cite MULE-M","#publications","DOI citation references"],["Inspect a single heartbeat","#thorax","KCL 01 ECG sample"],["Rotate the cardiac mesh","#mesh","3D anatomy"]],query=$('#mx-query');
 for(const item of entries)item[1]=routes['lab.module'+item[0].slice(0,2)]||resolvePath(item[1]);
  const moduleURL=n=>routes['lab.module'+String(n).padStart(2,'0')];
  function externalLink(a){
@@ -1733,7 +1733,7 @@ function find(){
  }
  const results=Array.from(hits.values());
  if(/^\d{1,2}$/.test(str))results.sort((a,b)=>Number(b[0].startsWith(str.padStart(2,'0')+' '))-Number(a[0].startsWith(str.padStart(2,'0')+' ')));
- $('.found').textContent=results.length?results.length+(results.length===1?' match':' matches'):'No matches. Try “heart” or “08”.';
+ $('.found').textContent=results.length?results.length+(results.length===1?' result':' results'):'No results. Try “heart” or “08”.';
  const links=results.map(([label,addr])=>{const a=document.createElement('a');a.textContent=label;a.href=addr;externalLink(a);return a});
  $('.list').replaceChildren(...links)
 }
@@ -1880,7 +1880,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Laboratory overview','https://ajbermejov.github.io/MULE-M/?view=overview#anatomy'],['Exercise guide','guia.html?lang=en#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.20.0 and downloads',repo+'/releases/tag/v1.20.0','MULE-M laboratory v1.20.0 zip checksum SHA-256 SHA256'],
+  ['MULE-M on GitHub',repo],['Release 1.21.0 and downloads',repo+'/releases/tag/v1.21.0','MULE-M laboratory v1.21.0 zip checksum SHA-256 SHA256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -2007,19 +2007,20 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ["Module 11 guide · ECG comparison","https://ajbermejov.github.io/MULE-M/modules/11/","Guide module 11 11 guía módulo 11 11 measured comparison PTB XL RMSE correlation medición correlación"],
   ["Module 12 guide · Optimization","https://ajbermejov.github.io/MULE-M/modules/12/","Guide module 12 12 guía módulo 12 12 optimization lead weighting ranking RMSE sensitivity PTB optimización pesos ajuste"],
   ["Module 13 guide · Electrical personalization","https://ajbermejov.github.io/MULE-M/modules/13/","Guide module 13 13 guía módulo 13 13 personalization electrical fit individual temporal split personalización ajuste"],
-  ["Module 14 guide · MRI and CT anatomy","https://ajbermejov.github.io/MULE-M/modules/14/","Guide module 14 14 guía módulo 14 14 anatomy synthetic MRI CT contours imágenes anatomía TAC resonancia"],
+  ["Module 14 guide · Anatomy from synthetic CT and MRI","https://ajbermejov.github.io/MULE-M/modules/14/","Guide module 14 14 guía módulo 14 14 MRI and CT anatomy synthetic MRI CT contours imágenes anatomía TAC resonancia"],
   ["Module 15 guide · Individual assessment","https://ajbermejov.github.io/MULE-M/modules/15/","Guide module 15 15 guía módulo 15 15 assessment validation adapted generic anatomy holdout prueba evaluación geometría"],
   ["Module 16 guide · 3D fitting","https://ajbermejov.github.io/MULE-M/modules/16/","Guide module 16 16 guía módulo 16 16 3D fitting optimization search regularization weights images ajuste optimización"],
-  ["Module 17 guide · Paired ECGs","https://ajbermejov.github.io/MULE-M/modules/17/","Guide module 17 17 guía módulo 17 17 paired ECG signal agreement median comparación emparejada señal"],
+  ["Module 17 guide · Paired comparison of ECG predictions","https://ajbermejov.github.io/MULE-M/modules/17/","Guide module 17 17 guía módulo 17 17 paired ECGs paired ECG signal agreement median comparación emparejada señal"],
   ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
   ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
   ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
-  ["Laboratory software 1.20.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+  ["Laboratory software 1.21.0", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
   ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
-  ["Cite the scientific website 1.13.1", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["Cite the scientific website 1.14.0", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
   ["Cite archived software 1.9.2", "publications.html#citation-archive", "laboratory software DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
   ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
-  ["Laboratory citation files", "publications.html#citation-software", "software 1.20.0 citar programa laboratorio BibTeX RIS citation"],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.0 citar programa laboratorio BibTeX RIS citation"],
+  ['MULE-M 1.20.0 archive','updates.html#lab-1-20-0','laboratory v1.20.0 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.19.0 archive','updates.html#lab-1-19-0','laboratory v1.19.0 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.18.1 archive','updates.html#lab-1-18-1','laboratory v1.18.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.18.0 archive','updates.html#lab-1-18-0','laboratory v1.18.0 release downloads ZIP checksum SHA-256'],
@@ -2029,7 +2030,8 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['MULE-M 1.15.0 archive','updates.html#lab-1-15-0','laboratory v1.15.0 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','laboratory v1.14.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
-  ['Scientific website 1.13.1','updates.html#website-1-13-1','website v1.13.1 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.14.0','updates.html#website-1-14-0','website v1.14.0 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.13.1 archive','updates.html#website-1-13-1','website v1.13.1 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.13.0 archive','updates.html#website-1-13-0','website v1.13.0 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.12.1 archive','updates.html#website-1-12-1','website v1.12.1 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.12.0 archive','updates.html#website-1-12-0','website v1.12.0 release downloads ZIP checksum SHA-256'],
@@ -2041,8 +2043,8 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
  entries.push(['MULE-M online',web,'home'],['Track A guide','lab/guia.html?lang=en#path-speed','speed'],['Laboratory results','lab/index.html?lang=en#method','waves']);
  entries.push(
  ['Spatial sampling and wavefront localization', 'tissue.html#sampling', 'Module 02 muestreo espacial localización del frente de onda'],
- ['Sodium identifiability','sodium.html','sodium GNa INa NaV1.5 S1 S2 voltage clamp recovery conductance activation ENa Jacobian conductance density BR77 ORd TT06 paired stimuli 1.13.1'],
- ['Sodium conductance and availability','sodium-guide.html','sodium theory GNa conductance S1 S2 counterexamples identifiability'],
+ ['Sodium identifiability','sodium.html','sodium GNa INa NaV1.5 S1 S2 voltage clamp recovery conductance activation ENa Jacobian conductance density BR77 ORd TT06 paired stimuli 1.14.0'],
+ ['Cardiac sodium identifiability guide','sodium-guide.html','sodium theory GNa conductance S1 S2 counterexamples identifiability sodium conductance and availability sodio'],
  ['Noise and the L-curve','l-curve.html','inverse problem ECGI Tikhonov regularization noise signal SNR angle beta β lambda λ L curve curva L'],
  );
  entries.push(['V3 in pair Q',routes['web.v3'],'onda T repolarización cortes comparación'],['Ventricular gradient','gradient.html','gradiente ventricular'],['Electrode sites','electrodes.html','electrodos posiciones']);
@@ -2263,7 +2265,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.20.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.20.0',
+ 'Bermejo Valdés, A. J. (2026). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.21.0) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.0',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}

@@ -1,5 +1,6 @@
 MULE-M | CSV measurement dictionary
-Edition 1.1 | Website 1.13.1 | Earlier edition 1.0, website 1.6.0
+Base edition 1.1 | Website 1.13.1 | Earlier edition 1.0, website 1.6.0
+Website 1.14.0 adds spatial sampling and source records for CSV exports.
 
 Module 01. Isolated cell
 ------------------------
@@ -29,7 +30,7 @@ MULE-M-01-<model>-upstroke.csv | S1 slope measurements
   model                  br or ms
   slope_unit             mV/ms (BR) or 1/ms (MS)
   S1_ms, window_ms       stimulus onset and interval length in ms
-  sample_ms, step_ms     recorded and internal sampling intervals in ms
+  sample_ms, step_ms     output sampling interval and integration time step, respectively, in ms
   sample_max, step_max   peak derivatives in the initial window
   *_at_ms                time of each maximum from simulation start
   captured               1 when the S1 response meets the capture criterion
@@ -80,6 +81,86 @@ the two exported samples that bracket the crossing gives 28.563238 ms.
 The latter estimate uses a sampling interval ten times the integration
 step. Use the activation columns to reproduce the reported delay.
 
+MULE-M-02-sampling-<time>ms-r<r>.csv | Spatial sampling
+First included in website 1.14.0. Each of the four rows describes
+one sampling grid on the same simulated wave. Distances are in mm.
+Row and column indices start at zero.
+
+  website_version       git: followed by the website revision supplying
+                        the calculation code. Earlier exports listed
+                        1.13.1, whose ZIP lacks this exercise.
+  model_module          02-1.9.1 identifies the underlying tissue model
+  mode                  plane (a wave moving to the right)
+  axis                  x (horizontal fibers)
+  D_long_mm2_per_ms     longitudinal diffusion coefficient in mm²/ms
+  ratio                 longitudinal / transverse diffusion coefficient
+  row                   tissue row index, 40
+  y_mm                  vertical coordinate of that row, 20.25 mm
+  time_ms               observation time in ms from the simulation start
+  r                     anchor column index, 0 through 7
+  anchor_mm             anchor position, 0.25 + 0.5 × r
+  selected_mm           spacing displayed in the plot when exported
+  spacing_mm            spacing for this row, 4, 2, 1, or 0.5
+  first_index           leftmost sampled column, r modulo index_stride
+  index_stride          number of grid columns per sampling interval
+  last_index            rightmost sampled column
+  status                ok, before (none activated), or after (all activated)
+                        on this sampling grid at time_ms
+  left_mm               position of the last activated site in the pair
+  right_mm              position of the next site, still below threshold
+                        at all times through time_ms
+  width_mm              right_mm minus left_mm
+  midpoint_mm           mean of left_mm and right_mm
+  reference_mm          midpoint on the full 0.5 mm grid
+  signed_mm             midpoint_mm minus reference_mm
+  absolute_mm           absolute value of signed_mm
+  delta_abs_2_minus_4_mm
+                        absolute_mm at 2 mm minus absolute_mm at 4 mm
+  comparison            closer (negative delta), farther (positive),
+                        equal (zero), or unavailable (missing delta)
+
+The full-grid midpoint is a discrete estimate. A positive signed_mm
+places the sampled midpoint to its right. A missing interval means the
+sampled sites do not bracket the wavefront at this time. By itself,
+that observation does not establish conduction block.
+
+A blank measurement is unavailable. A grid without an interval can
+still have a reference from the full grid. Invalid input or a pattern
+inconsistent with a single rightward wave prevents comparison export.
+Keep MULE-M-02-plane-activation.csv at the same cursor_ms. To recover
+row 40, select y_mm = 20.25 and use first_index through last_index
+in steps of index_stride. Column i has x_mm = 0.25 + 0.5 × i.
+The interval runs from the last sampled site with activated_by_cursor
+equal to 1 to the next sampled site with a value of 0.
+
+The website map gives x_mm and y_mm instead of column and row indices.
+first_activation_ms can report a crossing later than cursor_ms. Use
+activated_by_cursor to determine whether it has happened by cursor_ms.
+The lab_version value 1.9.1 identifies the underlying experiment.
+
+The laboratory 1.21.0 comparison uses the same filename but starts
+with laboratory_version and identifies the model as 02-Mitchell-Schaeffer.
+Its companion MULE-M-02-sampling-map-<time>ms.csv includes row and
+column indices. In this map, first_activation_ms stays blank until the
+site has activated by time_ms. Keep the two programs’ files separate.
+
+Source records for spatial sampling and cardiac sodium CSVs
+----------------------------------------------------------
+After exporting, save the matching -source.json file before the next
+export. It identifies the producer, repository, calculation_revision,
+page, CSV filename and byte count. csv_sha256 is null if the browser
+cannot compute the digest. The revision identifies the source of the
+numerical calculations. Keep the website or laboratory copy used for
+the export as well. A source record cannot reopen a session.
+For sodium/2, the software row lists two editions. Use the source
+record to identify which one produced the file.
+
+Compare csv_file and csv_bytes with the original download. If csv_sha256
+is non-null, verify the digest before resaving the CSV in another program.
+For sampling, check model_module, time_ms, anchor_mm, selected_mm, and
+activation_file. The digest covers the comparison CSV only. For sodium,
+check experiment, format, and model. Keep the source record with its CSV.
+
 Ventricular gradient. Paired beats
 ----------------------------------
 MULE-M-ORd-88-pairs.csv
@@ -110,7 +191,7 @@ Archived beat data and methods | MULE-M Laboratory 1.9.1
 https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-beats.csv
 https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-methods.md
 
-Website 1.13.1 supplement | Cardiac sodium identifiability
+Website 1.14.0 supplement | Cardiac sodium identifiability
 MULE-M-sodium-*.csv
 Each file describes one simulated experiment. Read the metadata and
 settings first. Subsequent tables have their own column headings.

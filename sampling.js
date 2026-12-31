@@ -139,12 +139,15 @@
      th.scope='row'
      th.textContent=m.q===1?'0.5 (full)':String(m.q/2)
      tr.append(th)
-     const missing=reason[m.status]||'No interval is available.'
      if(m.mid===null){
-       const note=document.createElement('span')
+       const note=document.createElement('span'),cause=document.createElement('span')
        note.className='spCause'
-       note.textContent=m.status==='after'?'All activated':'None activated'
-       th.append(note)
+       note.textContent=m.status==='after'?'All activated':m.status==='before'?'None activated':'No interval'
+       cause.id='spCause'+m.q
+       cause.hidden=true
+       cause.textContent=reason[m.status]||'No interval is available.'
+       th.append(note,cause)
+       tr.setAttribute('aria-describedby',cause.id)
      }
      const values=[m.left,m.right,m.width,m.mid,ref.mid,m.error,m.abs]
      values.forEach((v,i)=>{
@@ -154,7 +157,7 @@
        mark.setAttribute('aria-hidden','true')
        mark.textContent=v===null?'—':signed(v)
        spoken.className='spLive'
-       spoken.textContent=v===null?'Unavailable. '+missing:
+       spoken.textContent=v===null?'Unavailable':
          (v<0?'minus ':v>0?'plus ':'')+mm(Math.abs(v))+' millimeters'
        cell.append(mark,spoken)
      })
@@ -222,8 +225,13 @@
    if(!last||!revealed)return
    const {s,t,r,q,rows,delta,verdict}=last
    const data=[['website_version','model_module','mode','axis','D_long_mm2_per_ms','ratio','row','y_mm','time_ms','r','anchor_mm','selected_mm','spacing_mm','first_index','index_stride','last_index','status','left_mm','right_mm','width_mm','midpoint_mm','reference_mm','signed_mm','absolute_mm','delta_abs_2_minus_4_mm','comparison']]
-   for(const m of rows)data.push(['1.13.1','02-1.9.1',s.mode,s.axis,s.d,s.ratio,40,20.25,t,r,E.xMM(r),q/2,m.q/2,m.indices[0],m.q,m.indices.at(-1),m.status,m.left,m.right,m.width,m.mid,rows[3].mid,m.error,m.abs,delta,verdict].map(v=>v??''))
-   download('MULE-M-02-sampling-'+t+'ms-r'+r+'.csv',linesCSV(data),'text/csv')
+   for(const m of rows)data.push(['git:'+window.csvSource.revision,'02-1.9.1',s.mode,s.axis,s.d,s.ratio,40,20.25,t,r,E.xMM(r),q/2,m.q/2,m.indices[0],m.q,m.indices.at(-1),m.status,m.left,m.right,m.width,m.mid,rows[3].mid,m.error,m.abs,delta,verdict].map(v=>v??''))
+   const name='MULE-M-02-sampling-'+t+'ms-r'+r+'.csv',csv=linesCSV(data)
+   download(name,csv,'text/csv')
+   window.csvSource.record(by('Record'),name,csv,{
+     page:'tissue.html#sampling',model_module:'02-1.9.1',
+     time_ms:t,anchor_mm:E.xMM(r),selected_mm:q/2,activation_file:'MULE-M-02-plane-activation.csv'
+   })
    announce('CSV download requested for the comparison at '+t+' milliseconds.')
  }
  new ResizeObserver(paint).observe(by('Plot'))

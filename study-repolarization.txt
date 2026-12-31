@@ -6,7 +6,7 @@ Determine whether similar QT intervals can accompany different effects on ionic 
 
 The comparison would use matched cellular models at the same pacing rate and document how the tissue model generates each ECG. The study would evaluate the selected features in independent recordings with documented drug exposure.
 
-Compare QT duration alone with QT duration supplemented by measures of T-wave morphology and early repolarization. Report discrimination and uncertainty in new data.
+Compare the QT interval alone with the QT interval combined with measures of T-wave morphology and the early phase of ventricular repolarization. Report discrimination and uncertainty in new data.
 
 The existing cellular examples motivate the comparison. Predicting clinical arrhythmia risk would require separate evidence and a defined clinical endpoint.
 

@@ -1,7 +1,7 @@
 STUDY 130 · ST–T MEASUREMENTS · DATA GUIDE
-MULE-M 1.18.1 and science website 1.13.1
+MULE-M 1.21.0 and science website 1.14.0
 
-Open explorar130.html?lang=en and select case 3. In the exported CSV check that F = X − Y and g = [F(80) − F(40)]/40. X and Y are in µV and all times are in ms. The earliest maximum is used in a tie. The peaks at 212 and 132 refer to elapsed time from each shifted mark. They do not measure absolute cellular recovery time.
+Open explorar130-en.html and select case 3. In the exported CSV check that F = X − Y and g = [F(80) − F(40)]/40. X and Y are in µV and all times are in ms. The earliest maximum is used in a tie. The peaks at 212 and 132 refer to elapsed time from each shifted mark. They do not measure absolute cellular recovery time.
 
 To reproduce the example in series.csv, select ORd, n=72, i=3013. Each t_ms is relative to that arm’s J*. At time t read X(t+1) and Y(t). In geometria.csv, Jx_ms and Jy_ms are times from cycle onset. The table gives P and N in mm and a simulation identifier. Cases 1, 2 and 4 use +4 and 0 as centers. None of the four presets uses a filter. The table relojes.csv enumerates operators by effective center and triangular smoothing. When enabled the weights are 1/4, 1/2, 1/4 at center−1, center and center+1. For the causal filter subtract 1 ms from both offsets to find the centers.
 
