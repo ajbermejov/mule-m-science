@@ -2039,6 +2039,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
  );
  entries.push(['MULE-M online',web,'home'],['Track A guide','lab/guia.html?lang=en#path-speed','speed'],['Laboratory results','lab/index.html?lang=en#method','waves']);
  entries.push(
+ ['Spatial sampling and wavefront localization', 'tissue.html#sampling', 'Module 02 muestreo espacial localización del frente de onda'],
  ['Sodium identifiability','sodium.html','sodium GNa INa NaV1.5 S1 S2 voltage clamp recovery conductance activation ENa Jacobian conductance density BR77 ORd TT06 paired stimuli 1.13.1'],
  ['Sodium conductance and availability','sodium-guide.html','sodium theory GNa conductance S1 S2 counterexamples identifiability'],
  ['Noise and the L-curve','l-curve.html','inverse problem ECGI Tikhonov regularization noise signal SNR angle beta β lambda λ L curve curva L'],

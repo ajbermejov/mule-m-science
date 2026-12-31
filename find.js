@@ -46,6 +46,7 @@ const catalog=[
  ['Module 12   Lead selection and model ranking','selection.html','Module 12 PTB-XL fifteen pairs of limb leads metrics Pearson MAE RMSE sensitivity KCL Gerach'],
  ['Ventricular gradient and APD90','gradient.html','O’Hara Rudy ORd 44 beats Problem 47 integral bipolar Gx activation marker'],
  ['APD islands and layers · Five KCL torsos','apd-islands.html#anatomy','APD islands layers KCL ventricular repolarization aVF V3 mesh refinement signed area islas capas anatomías'],
+ ['Spatial sampling and wavefront localization', 'tissue.html#sampling', 'Module 02 muestreo espacial localización del frente de onda'],
  ['Sodium identifiability','sodium.html','sodium GNa INa NaV1.5 S1 S2 voltage clamp recovery conductance activation ENa Jacobian conductance density BR77 ORd TT06 paired stimuli 1.13.1'],
  ['Sodium conductance and availability','sodium-guide.html','sodium theory GNa conductance S1 S2 counterexamples identifiability'],
  ['Noise and the L-curve','l-curve.html','inverse problem ECGI Tikhonov regularization noise signal SNR angle beta β lambda λ L curve curva L'],
