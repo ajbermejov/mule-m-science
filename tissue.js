@@ -34,6 +34,7 @@
    download('MULE-M-02-'+r.mode+'-'+kind+'.csv',linesCSV(rows),'text/csv')
  }
  function stop(){
+   if(animation)window.SampleView?.pause()
    cancelAnimationFrame(animation);animation=0
    $('Play').textContent='Play'
  }
@@ -92,6 +93,7 @@
    $('Time').setAttribute('aria-valuetext',t+' milliseconds')
    $('Legend').innerHTML=WB.line('A  '+f(r.traceA[t/traceInterval],3),0)+WB.line('B  '+f(r.traceB[t/traceInterval],3),1,true)
    paintField(r);graph.cursor(t)
+   window.SampleView?.draw(r,t)
    $('Printed').textContent=name()+' · '+state.axis.toUpperCase()+' fibers · D∥ = '+state.d+' mm²/ms · D∥/D⊥ = '+state.ratio+' · '+t+' ms'
    if(updateURL)remember(link())
  }
@@ -193,6 +195,7 @@
    $('Arrival').textContent=''
    const runId=++sequence
    E.current=null
+   window.SampleView?.pending()
    $('Copied').replaceChildren()
    panel.setAttribute('aria-busy','true')
    panel.querySelector('.tsBody').inert=true
@@ -213,6 +216,7 @@
        job=setTimeout(step,0)
      }catch{
        E.current=null
+       window.SampleView?.failure()
        panel.setAttribute('aria-busy','false')
        $('Progress').textContent='The calculation stopped. Reset the experiment to try again.'
      }
@@ -220,6 +224,7 @@
    job=setTimeout(step,delay)
  }
  function restore(reset=false){
+   window.SampleView?.reset()
    const query=reset?new URLSearchParams():searchState()
    const parsed={...base}
    let invalid=false
