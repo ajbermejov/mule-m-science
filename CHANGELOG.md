@@ -4,6 +4,13 @@ The website and the laboratory follow independent release schedules. Website cha
 
 <a id="changes-after-1131"></a>
 
+## 1.14.2
+
+- Research and Education show the original scientific illustrations if the interactive viewer cannot start.
+- The mobile menu and search include direct routes to experiments, privacy information, terms of use, and license permissions.
+- Keyboard navigation, contrast, print layouts, and the missing-page search have been updated.
+- J-point sessions saved in website 1.14.1 remain readable. The numerical models and data are unchanged.
+
 ## 1.14.1
 
 - The [ST–T guide](st-local/datos/metodo.txt) lists the exact CSV column names. The [gradient experiment](gradient.html) distinguishes 44 pairs of beats per pacing site from individual beats.

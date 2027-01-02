@@ -1,6 +1,5 @@
 main .mxTopics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:8px 26px;margin:12px 0 24px}
 main .mxTopics section{border-top:1px solid #c3c6c8;padding:12px 0 4px;min-width:0}
-main.prosepage .mxTopics h2{margin:0;font:630 1.15rem/1.26 var(--mx-type,"Plex",sans-serif);color:#191a1c}
 main .mxTopics p{margin:5px 0 7px;font-size:1rem}
 main .mxTopics section>div{display:flex;flex-wrap:wrap;gap:3px 16px}
 main .mxTopics a{font-size:.96rem;line-height:1.55;min-height:26px}
@@ -12,6 +11,9 @@ main .mxScene>div{min-width:0}
 main .mxStudy .mxScene svg{display:block;width:100%;height:auto;max-height:22rem;font:500 16px var(--mx-type,"Plex",sans-serif)}
 main .mxLegend{display:flex;justify-content:space-around;gap:5px;font-weight:600}
 main .mxLegend span+span,#v3 .mxReadings span:last-child{color:#ffac64}
+@media screen and (scripting:enabled) and (max-width:850px) {
+ main .mxStudy:not(:target):not(:focus-within) .mxSlice[data-deferred]:not([data-ready]){background-image:none!important}
+}
 main .mxSlice{aspect-ratio:560/244;width:100%;background-repeat:no-repeat}
 main #torso-ii .mxSlice{max-width:17rem;aspect-ratio:1;margin:auto}
 main .mxScale{display:flex;align-items:center;gap:10px;font-size:.95rem;justify-content:center}
@@ -43,3 +45,23 @@ main .mxStudy :focus-visible{outline:3px solid #b43900;outline-offset:3px}
  main .mxAdjust:not([hidden]){gap:6px}
 }
 @media print{main .mxAdjust:not([hidden]){display:none}main .mxScene{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* One direct route to each directory, before the interactive study. */
+main.prosepage .intro .mxBrowse{display:inline-flex;align-items:center;min-height:32px;font-size:1rem;font-weight:600;line-height:1.35}
+main.prosepage .intro:has(.mxBrowse){padding-bottom:0}
+main.prosepage .intro:has(.mxBrowse) .lead{margin-bottom:3px}
+main.prosepage .intro + .mxStudy{margin-top:12px}
+main.prosepage .mxDirectory{border-top:2px solid var(--mx-wine);padding-top:16px;margin-block:28px 20px;scroll-margin-top:94px}
+main.prosepage .mxDirectory>h2{margin:0 0 14px}
+main.prosepage .mxDirectory h3{margin:0;font:625 1.14rem/1.26 var(--mx-type,Plex,sans-serif);letter-spacing:-.01em}
+main.prosepage .mxDirectory:focus-visible{outline-offset:5px}
+main.prosepage #research-areas .mxTopics{grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr))}
+@media screen and (max-width:560px){
+ main.prosepage .intro .mxBrowse{min-height:38px}
+ main.prosepage .intro + .mxStudy{margin-top:9px;padding-top:13px}
+}
+@media print{
+ main.prosepage .intro .mxBrowse{display:none}
+ main.prosepage .mxDirectory section{break-inside:avoid}
+ main.prosepage .mxDirectory>h2{break-after:avoid}
+}

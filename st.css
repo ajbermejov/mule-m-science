@@ -24,6 +24,14 @@
 #legend button:nth-child(2) i {border-top:3px solid}
 #legend button:nth-child(3) i {border-top:3px dotted}
 #legend b {margin-left:auto;font:500 .91rem var(--mono);white-space:nowrap;letter-spacing:-.03em}
+/* Active phase labels use the trace colors even while the pointer is over them. */
+#st #legend button[aria-pressed=true] {background:white;border-color:currentColor}
+#st #legend button[aria-pressed=true]:not([aria-disabled=true]):hover {box-shadow:inset 0 0 0 1px currentColor}
+#st :is(#legend,#view,#times,#leads) button:focus-visible {position:relative;z-index:2;outline:2px solid var(--mx-ink);outline-offset:1px}
+@media (forced-colors:active) {
+ #st #legend button[aria-pressed=true] {border-color:Highlight}
+ #st :is(#legend,#view,#times,#leads) button:focus-visible {outline-color:Highlight}
+}
 #legend button[aria-pressed=false] {color:#52667c;background:#f6f8fa}
 #legend button[aria-pressed=false] span {text-decoration:line-through}
 #legend button[aria-disabled=true] {cursor:default}

@@ -540,7 +540,6 @@ html:has(#mx-institute .lightbox[open]){overflow:hidden}
 #mx-institute #sections #modulelist h3{font-size:1.15em;line-height:1.26}
 #mx-institute #sections #modulelist a,#mx-institute #sections #filelist a{display:flex;min-height:45px;padding:.56em 0;gap:1em;align-items:baseline;border-top:1px solid var(--faint);font-weight:530;line-height:1.3}
 #mx-institute #sections #modulelist span{font:400 .9em var(--mono);color:#494c50}
-#mx-institute #sections #modulelist i{color:inherit;margin-left:auto;font-style:normal}
 #mx-institute #sections #filelist span{margin-left:auto;white-space:nowrap;font-weight:400;color:#41464c;font-size:.9em}
 #mx-institute #sections .scope{background:radial-gradient(ellipse at 20% 24%,#203b50,#081a2b 68%);display:grid;grid-template-columns:minmax(0,41%) minmax(0,59%);align-items:center;color:#fff;padding:.85em .95em .85em 0}
 #mx-institute #sections .anatomy{position:relative;width:100%;aspect-ratio:1/1.03}
@@ -685,9 +684,9 @@ html:has(#mx-institute .lightbox[open]){overflow:hidden}
 
 #mx-institute .arrange :is(.frequent a[href='#publications'],.frequent a[href='#research']){color:var(--mx-blue)}
 #mx-institute .arrange .frequent a[aria-current=page]{color:var(--mx-red)}
-#mx-institute #sections #modulelist a{color:var(--mx-ink);font-weight:510}
-#mx-institute #sections #modulelist a i{color:var(--mx-red)}
-#mx-institute #sections #modulelist a:hover i{color:var(--mx-orange)}
+#mx-institute #sections #modulelist a{color:var(--mx-blue);font-weight:510}
+#mx-institute #sections #modulelist a:is(:hover,:focus-visible){color:var(--mx-orange);text-decoration:underline}
+#mx-institute #sections #modulelist a i[aria-hidden=true]{display:none}
 #mx-institute #sections :is(#copyaddress,.citecopy)[data-state=ok]{color:var(--mx-green);opacity:1}
 #mx-institute #sections .experiment-heading h1{min-width:0}
 #mx-institute .arrange .course nav a:focus-visible{color:var(--mx-orange)}
@@ -866,7 +865,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute .feature-intro h1{font-size:clamp(23px,1.88cqw,31px);letter-spacing:-.033em;line-height:1.15;margin:0 0 5px}
 #mx-institute .feature-intro p{font-size:var(--read);font-weight:410;line-height:1.42;letter-spacing:-.007em}
 #mx-institute .feature-intro a{color:var(--mx-red);white-space:nowrap;display:inline-flex;align-items:center;gap:.55em;font-size:var(--body-size);font-weight:560}
-#mx-institute .feature-intro a svg{width:17px}
 #mx-institute .heading{padding:10px 0 11px;border-top:1.5px solid var(--ink)}
 #mx-institute .heading h2{font-size:clamp(20px,1.53cqw,26px);font-weight:630;letter-spacing:-.031em;line-height:1.22}
 #mx-institute :is(.research,#mx-teaching){padding-bottom:18px}
@@ -1362,12 +1360,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
  min-height:clamp(39px,3.15cqw,49px);padding:8px 0;font:590 1em/1.26 var(--type);color:var(--ink)
 }
 #mx-institute #labpaths summary::-webkit-details-marker{display:none}
-#mx-institute #labpaths summary::before,#mx-institute .mobilepaths button::after{
+#mx-institute #labpaths summary::after{
+ content:"+";flex:none;margin-left:auto;padding-right:2px;font:400 18px/1 var(--type)
+}
+#mx-institute #labpaths details[open]>summary::after{content:"−";color:var(--mx-red)}
+#mx-institute .mobilepaths button::after{
  content:"";width:.47em;height:.47em;border:solid currentColor;border-width:0 1.65px 1.65px 0;
  transform:rotate(-45deg);margin:0 2px;flex:none
 }
-#mx-institute #labpaths summary small{font:400 .84em/1.25 var(--mono);letter-spacing:-.03em;margin-left:auto;white-space:nowrap;color:var(--mx-muted)}
-#mx-institute #labpaths details[open]>summary::before,#mx-institute .mobilepaths button[aria-expanded=true]::after{transform:rotate(45deg) translate(-1px,-1px)}
+#mx-institute #labpaths summary small{font:400 .84em/1.25 var(--mono);letter-spacing:-.03em;white-space:nowrap;color:var(--mx-muted)}
+#mx-institute .mobilepaths button[aria-expanded=true]::after{transform:rotate(45deg) translate(-1px,-1px)}
 #mx-institute #labpaths details[open]>summary,#mx-institute #moduleTree>summary{color:var(--mx-red)}
 #mx-institute #labpaths a{display:block;padding:7px 3px 7px 19px;font:470 .95em/1.3 var(--type);color:var(--mx-blue)}
 #mx-institute #labpaths :is(a,summary):focus-visible{outline-offset:0}
@@ -1423,9 +1425,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute .paths .spotlight{display:block;color:var(--mx-red)}
 #mx-institute .paths .heading{align-items:center;gap:6px}
 #mx-institute .paths .heading h2{color:var(--mx-ink);margin:0}
-#mx-institute .paths .browse{font-size:clamp(14px,1.05cqw,16px);font-weight:550;display:flex;align-items:center;gap:.45em}
+#mx-institute .paths .browse{color:var(--mx-blue);font-size:clamp(14px,1.05cqw,16px);font-weight:550;display:flex;align-items:center;gap:.45em}
 #mx-institute .paths .heading svg{width:1em}
 #mx-institute .paths .spotlight:is(:hover,:focus-visible) :is(.browse,h2){color:var(--mx-orange)}
+#mx-institute .paths .spotlight:is(:hover,:focus-visible) .browse,
+#mx-institute .feature-intro a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
 #mx-institute .paths .spotlight:focus-visible{outline:2px solid var(--mx-orange);outline-offset:3px}
 #mx-institute .paths .art{position:relative;display:flex;width:100%;height:clamp(155px,min(14cqw,22svh),250px);aspect-ratio:auto}
 #mx-institute .paths .recovery{background:linear-gradient(112deg,#25262a,#111216)}
@@ -1495,14 +1499,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute :is(.paths,.teaching-example) .symbol{width:1em;height:1em}
 #mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"]{color:var(--mx-red);font-weight:620}
 #mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"] b{color:inherit}
-#mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"]::after{content:"→";margin-left:auto}
 #mx-institute:is([data-current=home],:not([data-current])) #moduleTree details>a[href$="#torax"]:is(:hover,:focus-visible){color:var(--mx-orange)}
 @container mxhome (max-width:980px){
  #mx-institute .teaching-example{grid-template-columns:1fr}
  #mx-institute .teaching-example .lessonTorso{height:clamp(175px,48cqw,244px)}
 }
 @container mxhome (max-width:779px){
- #mx-institute #mx-narrow .inmenu :is(a[href="#research"],a[href="#education"]){display:none}
+ #mx-institute #mx-narrow .inmenu :is(a[href="#research"],a[href="#education"],a[href="research.html"],a[href="education.html"]){display:none}
 }
 
 /* Keep the same subject headings in the search rail and Research. */
@@ -1549,10 +1552,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute #labpaths>details>details>summary{
  font-size:clamp(13px,1cqw,14.5px);font-weight:530;gap:7px;min-height:34px;padding-block:6px
 }
-#mx-institute #labpaths>details>details>summary::before{width:.4em;height:.4em}
 #mx-institute #labpaths>details>details[open]>summary{font-weight:610}
 #mx-institute #labpaths>details>details[open]>summary:not(:hover,:focus-visible){color:var(--mx-ink)}
-#mx-institute #labpaths>details>details[open]>summary:not(:hover,:focus-visible)::before{color:var(--mx-red)}
 #mx-institute #labpaths #moduleTree details>a,
 #mx-institute #labpaths :is(#researchTree,#educationTree)>details>a{
  padding-left:34px;font-size:clamp(13px,.96cqw,14px);line-height:1.32
@@ -1651,3 +1652,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute .meshNotice{position:absolute;inset:auto 8px 36px;z-index:5;padding:8px;
  background:#102a40;color:#fff;font:500 14px/1.35 var(--type)}
 #mx-institute .meshNotice button{padding:5px 9px;color:#ffb481;text-decoration:underline}
+
+#mx-institute[data-static] .stillPoster{display:block;width:100%;height:clamp(210px,25cqw,345px);object-fit:contain;background:#081e31}
+#mx-institute[data-static] .staticPanel{display:block;width:100%;height:100%;object-fit:contain}
+#mx-institute[data-static] #frontThorax{width:100%}
+#mx-institute[data-static] [hidden]{display:none!important}

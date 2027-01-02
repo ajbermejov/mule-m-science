@@ -72,7 +72,7 @@ function curve({a,b=null,t0=0,dt=1,pos=null,range=null,ylabel='mV',xlabel='Time 
 }
 let currentFigure
 function sharePath(link){const u=new URL(link);return u.protocol==='file:'?u.pathname.split('/').pop()+u.hash:u.href}
-const websiteVersion='1.14.1'
+const websiteVersion='1.14.2'
 function figureSource(f){
  // A figure link is built from the active controls, never from a local folder or the incoming query.
  const page=new URL(f.link()).pathname.split('/').pop()

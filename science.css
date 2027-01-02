@@ -245,7 +245,7 @@ thead th:first-child{text-align:left}
  .controls select{appearance:none;background:white;color:black;border:0;min-height:0}
 }
 
-@font-face{font-family:Barlow;src:url(barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Barlow;src:url(identity/barlow.woff2) format("woff2");font-weight:800;font-display:swap}
 .tasks .section{flex-shrink:0;white-space:nowrap}
 .readLine label,.readline label{display:flex;align-items:center;gap:8px}
 #mod{white-space:pre-wrap}
@@ -516,7 +516,7 @@ footer textarea{color:var(--ink)}
  .sheetOnly main>:not(.reading),.sheetOnly .reading>:not(#sheet),.sheetOnly #sheet .row,.sheetOnly #sheet .actions{display:none!important}
  .sheetOnly #sheet{border:0;margin-top:0;padding-top:0}
  .sheetOnly #sheet h2{font-size:20pt}
- .sheetOnly #sheet:before{content:'MULE-M 1.8.0     Module 12     Website 1.14.1';font:600 11pt var(--sans)}
+ .sheetOnly #sheet:before{content:'MULE-M 1.8.0     Module 12     Website 1.14.2';font:600 11pt var(--sans)}
  .sheetOnly #sheet p,.sheetOnly #sheet li{font-size:11pt}
 }
 

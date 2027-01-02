@@ -1,5 +1,5 @@
-@font-face{font-family:Plex;src:url(plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
-@font-face{font-family:Meter;src:url(plex-mono.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;src:url(identity/plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Meter;src:url(identity/plex-mono.woff2) format("woff2");font-display:swap}
 :root{--ink:#07182c;--blue:#0040bd;--orange:#b43900;--line:#acbdcf;--teal:#006760;--navy:#082344;--mono:Meter,monospace;--title:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:1.07rem/1.49 Plex,Arial,sans-serif;background:white;overflow-wrap:anywhere}

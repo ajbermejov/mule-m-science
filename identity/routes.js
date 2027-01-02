@@ -26,8 +26,39 @@
     }
     if(['','main','home','top','mesh'].includes(part)){
       const link=document.createElement('link');
-      link.rel='preload';link.as='script';link.href='identity/ventricles.js';document.head.append(link);
+      link.rel='preload';link.as='script';link.fetchPriority='high';link.href='identity/ventricles.js';document.head.append(link);
     }
   }
+  // Preserve the published stills and the native module directory if the viewer fails to load.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const root=document.getElementById('mx-institute');
+    if(!root || root.hasAttribute('data-current'))return;
+    root.dataset.static='';
+    const movie=root.querySelector('.movie');
+    const poster=document.createElement('img');
+    poster.className='stillPoster';
+    poster.src='identity/poster.webp';
+    poster.alt='Simulated ventricular transmembrane potential at 202 ms in the KCL 01 heart model.';
+    movie.replaceWith(poster);
+    const tip=root.querySelector('.motion-tip');
+    const methods=document.createElement('a');
+    methods.href='reproducibility.html#thorax';
+    methods.textContent='Module 08 methods';
+    tip.replaceChildren('Static view at 202 ms. Reload the page to retry the interactive model. ',methods);
+    const modules=document.createElement('a');
+    modules.href='laboratory.html';
+    modules.textContent='Modules';
+    root.querySelector('.mobilepaths button').replaceWith(modules);
+    root.querySelectorAll('.rail .find,.toggle,#mx-lesson #mx-time,#mx-lesson .rangeends,#mx-lesson .tableview').forEach(el=>el.hidden=true);
+    const preview=document.createElement('img');
+    preview.id='study-preview';
+    preview.className='staticPanel';
+    preview.src='identity/v3-rest.webp';
+    preview.alt='Ventricular repolarization in KCL 01, pair Q at 310 ms.';
+    root.querySelector('#study-preview').replaceWith(preview);
+    root.querySelector('#frontThorax').src='identity/module08.png';
+    root.querySelector('#lead-preview').remove();
+    root.querySelector('#mx-teaching .spotlight').setAttribute('aria-describedby','frontThorax');
+  },{once:true});
   window.addEventListener('hashchange',resolve);
 })();

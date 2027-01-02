@@ -12,6 +12,18 @@
   });
  }
  const slider=one('input'),play=one('.mxPlay'),image=one('.mxSlice'),link=one('#openPairQ');
+ // The entire atlas is required for every time, including bookmarked positions.
+ if('IntersectionObserver' in window){
+  const show=()=>{image.dataset.ready='';near.disconnect()};
+  const near=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))show()
+  },{rootMargin:'240px 0px'});
+  near.observe(image);
+  image.dataset.deferred='';
+  root.addEventListener('focusin',show,{once:true});
+  window.addEventListener('beforeprint',show,{once:true});
+  if(location.hash.slice(1).split('?')[0]===root.id||location.search.includes('t='))show()
+ }else image.dataset.ready='';
  const dots=root.querySelectorAll('circle'), numbers=root.querySelectorAll('.mxReadings b');
  const source=link?.getAttribute('href');
  const digits=q?3:4, n=times.length, cols=data.columns, rows=Math.ceil(n/cols);

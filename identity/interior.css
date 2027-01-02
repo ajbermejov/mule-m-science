@@ -165,11 +165,13 @@ body #side #modules #mxShort span{color:var(--mx-contact-name)}
 body #side #modules #mxShort:focus-visible{outline-offset:-4px}
 body #side #modules #closeNav:hover{background:white;color:var(--mx-orange)}
 body main#main :is(h1,h2,h3):not(.mxScene *,#forum *,figure *),body main .intro .lead{color:var(--mx-ink)}
-body main #experiments :is(strong,b){color:var(--mx-blue)}
+body main #experiments strong{color:var(--mx-blue)}
 body main #experiments span{color:var(--mx-ink)}
 body main #experiments small{color:var(--mx-muted)}
 body main #experiments a:hover strong{color:var(--mx-orange);text-decoration:underline}
 body #main :is(.edu-task>.label,.edu-key,.kicker,.labEdition,.workhead .label,.intro>.label){color:var(--mx-muted)}
+body main .heading .kicker > b{color:inherit}
+body main .presets .preset[aria-pressed=true] span{color:inherit}
 body #main #orientation summary{color:var(--mx-ink)}
 body #main input[type=range]{accent-color:var(--mx-red)}
 body #main input[type=range]:is(:focus,:hover,:active){accent-color:var(--mx-orange)}
@@ -193,7 +195,7 @@ body header .toprow nav:has(.lab) a{display:inline-flex}
  body #siteHeader .toprow .brand .mxName{max-width:9.35em}
 }
 @media screen{
- body #main .repStudies{background:#f3f3f2;border-left-color:var(--mx-wine)}
+ body #main .repStudies{background:transparent;border-left:0;border-top:1px solid var(--mx-hair);padding-inline:0}
  body #main .repStudies a,body #main .repStudies a:first-child{color:var(--mx-blue)}
  body #main .repStudies a:hover{color:var(--mx-orange)}
  body.site main .split h2{font:625 clamp(1.24rem,1.53vw,1.52rem)/1.24 var(--mx-type)}
@@ -219,4 +221,21 @@ body header .toprow nav:has(.lab) a{display:inline-flex}
     text-decoration-line: underline;
     text-decoration-color: currentColor;
   }
+}
+
+/* Title and published edition share a baseline when space permits. */
+@media screen{
+ body #main .edition-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.32rem 1.4rem}
+ body #main .edition-heading h1{margin:0}
+ body #main .edition-heading .labEdition{font:550 .9rem/1.45 var(--mx-type);letter-spacing:normal;color:var(--mx-muted)}
+ body:is(.p-publications,.p-forum,.p-about,.p-updates) #main .intro h1{margin-top:0}
+ body:is(.p-publications,.p-forum) #main .intro{padding-bottom:.2rem}
+ body:is(.p-publications,.p-forum) #main .intro+nav.row{gap:0 1.35rem;margin:0 0 .85rem}
+ body:is(.p-publications,.p-forum) #main .intro+nav.row a,
+ .p-about #main :is(.project-citations,.project-history) a{min-height:44px}
+ .p-about #main .reading>h2:first-child,.p-publications #main .reading>h2:first-child{margin-top:.7rem}
+ .p-about #main .author-id{margin:.4rem 0 1.1rem;font-size:1rem}
+ .p-about #main .reading :is(.project-citations,.project-history){display:flex;flex-wrap:wrap;gap:0 1.35rem;padding:.28rem 0;margin:0;border-top:1px solid var(--mx-hair)}
+ .p-forum #main .intro+nav.row span{display:flex;flex-wrap:wrap;gap:0 1.35rem}
+ .p-forum #main #answers h2:first-child,.p-forum #main #forum h2:first-child{margin-top:0}
 }

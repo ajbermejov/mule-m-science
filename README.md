@@ -1,5 +1,7 @@
 # MULE-M scientific website
 
+<a id="mule-m-scientific-website-1141"></a>
+
 <a id="mule-m-scientific-website-1140"></a>
 
 <a id="mule-m-scientific-website-1131"></a>
@@ -26,15 +28,15 @@ Experiment links open the live [science website](https://mule-m.org/). To work o
 
 <a id="changes-after-website-release-1131"></a>
 
-## Website 1.14.1
+## Website 1.14.2
 
-The [measurement dictionary](measurement-units.txt) explains the 44 pairs of beats at each pacing site and the units used in the profile comparison. The [ST–T guide](st-local/datos/metodo.txt) and [sodium guide](sodium-guide.html) clarify the exported fields and experimental protocols. See the [release notes](updates.html#website-1-14-1) for the accessibility changes.
+The [V3 comparison](research.html#v3) and [lead II exercise](education.html#torso-ii) retain their illustrations if the viewer fails to load. See the [release notes](updates.html#website-1-14-2), [privacy notice](privacy.html), and [terms of use](terms.html).
 
 [Spatial sampling and wavefront localization](tissue.html#sampling) uses the same plane wave at four sampling intervals. The [website 1.13.1 ZIP](#website-1131) predates this exercise. To repeat a trial, keep the comparison CSV, its source record, and the activation map at the same settings. See the [verification steps](reproducibility.html#sampling-checks) and [CSV dictionary](measurement-units.txt).
 
 The source record identifies the program that exported the CSV and the repository revision of the numerical code. It accompanies spatial sampling and sodium exports. Save it before downloading the next CSV.
 
-Website and laboratory comparisons can have identical filenames. Keep them in separate folders. The website comparison starts with `website_version` and uses the activation map at the same `cursor_ms`. Laboratory 1.21.1 uses `laboratory_version` and a sampling map with row and column indices. The [laboratory guide](https://ajbermejov.github.io/MULE-M/modules/02/) describes that exercise.
+Website and laboratory comparisons can have identical filenames. Keep them in separate folders. The website comparison starts with `website_version` and uses the activation map at the same `cursor_ms`. Laboratory 1.21.2 uses `laboratory_version` and a sampling map with row and column indices. The [laboratory guide](https://ajbermejov.github.io/MULE-M/modules/02/) describes that exercise.
 
 ## Cardiac sodium identifiability
 
@@ -52,15 +54,27 @@ Open the [ST–T and Gₓ experiments](explorar-en.html) or the [APD study](apd-
 
 ## Downloads and citations
 
-[Cite website release 1.14.1](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.14.1.bib) · [RIS](citations/mule-m-science-1.14.1.ris)
+[Cite website release 1.14.2](https://mule-m.org/publications.html#citation-website) · [CFF](CITATION.cff) · [BibTeX](citations/mule-m-science-1.14.2.bib) · [RIS](citations/mule-m-science-1.14.2.ris)
 
 Include the page title, URL and access date when citing a web page. The [laboratory](https://ajbermejov.github.io/MULE-M/software.html) and the [textbook](https://ajbermejov.github.io/MULE-M/manual/en/textbook.html) have separate records. Their archive identifiers belong to the editions listed below.
 
-[Download website 1.14.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.14.1/MULE-M-Science-1.14.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.14.1/MULE-M-Science-1.14.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.14.1)
+[Download website 1.14.2 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.14.2/MULE-M-Science-1.14.2.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.14.2/MULE-M-Science-1.14.2.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.14.2)
 
-[Download MULE-M 1.21.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.1)
+[Download MULE-M 1.21.2 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.2/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.2/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.2)
 
-Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.21.1 and website 1.14.1 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+Use the [software citation](https://mule-m.org/publications.html#citation-software) for the laboratory release that produced your results. MULE-M 1.21.2 and website 1.14.2 exchange profile files using the 1.14.0 and 1.9.0 exporters. The [verification guide](https://mule-m.org/reproducibility.html#session-checks) explains how to identify each version.
+
+## Website 1.14.1
+
+The [measurement dictionary](measurement-units.txt) explains the 44 pairs of beats at each pacing site and the units used in the profile comparison. The [ST–T guide](st-local/datos/metodo.txt) and [sodium guide](sodium-guide.html) clarify the exported fields and experimental protocols. See the [release notes](updates.html#website-1-14-1) for the accessibility changes.
+
+[Archived website 1.14.1 (ZIP)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.14.1/MULE-M-Science-1.14.1.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/mule-m-science/releases/download/v1.14.1/MULE-M-Science-1.14.1.zip.sha256) · [Release notes](https://github.com/ajbermejov/mule-m-science/releases/tag/v1.14.1)
+
+[Archived MULE-M 1.21.1 (ZIP)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip) · [ZIP checksum (SHA-256)](https://github.com/ajbermejov/MULE-M/releases/download/v1.21.1/MULE-M-GitHub-Pages.zip.sha256) · [Release notes](https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.1)
+
+Website 1.14.1 · [BibTeX](citations/mule-m-science-1.14.1.bib) · [RIS](citations/mule-m-science-1.14.1.ris)
+
+Laboratory 1.21.1 · [BibTeX](citations/MULE-M-1.21.1.bib) · [RIS](citations/MULE-M-1.21.1.ris)
 
 ## Website 1.14.0
 

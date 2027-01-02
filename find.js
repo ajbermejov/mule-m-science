@@ -47,20 +47,23 @@ const catalog=[
  ['Ventricular gradient and APD90','gradient.html','O’Hara Rudy ORd 44 beats Problem 47 integral bipolar Gx activation marker'],
  ['APD islands and layers · Five KCL torsos','apd-islands.html#anatomy','APD islands layers KCL ventricular repolarization aVF V3 mesh refinement signed area islas capas anatomías'],
  ['Spatial sampling and wavefront localization', 'tissue.html#sampling', 'Module 02 muestreo espacial localización del frente de onda'],
- ['Sodium identifiability','sodium.html','sodium GNa INa NaV1.5 S1 S2 voltage clamp recovery conductance activation ENa Jacobian conductance density BR77 ORd TT06 paired stimuli 1.14.1'],
+ ['Sodium identifiability','sodium.html','sodium GNa INa NaV1.5 S1 S2 voltage clamp recovery conductance activation ENa Jacobian conductance density BR77 ORd TT06 paired stimuli'],
  ['Cardiac sodium identifiability guide','sodium-guide.html','sodium theory GNa conductance S1 S2 counterexamples identifiability sodium conductance and availability sodio'],
  ['Noise and the L-curve','l-curve.html','inverse problem ECGI Tikhonov regularization noise signal SNR angle beta β lambda λ L curve curva L'],
  ['Recovery maps and ECG nonuniqueness','inverse.html','Inverse problem recovery I11-A sensitivity RMS bounds lead tolerance'],
  ['T waves in all 12 leads','cell.html#profiles?grid=1','Module 01 twelve leads print comparison A4 Letter common scale signed peaks Endo M Epi APD90 T wave compare profiles grid import session CSV SVG'],
- ['ST displacement in twelve leads','st.html','Synthetic transient ischemia injury vector ST segment elevation depression 12 lead recovery J reference CSV'],
+ ['ST displacement in twelve leads','st.html','Synthetic transient ischemia injury vector ST segment elevation depression 12 lead recovery J reference CSV measure st', "Measure ST"],
 
- ['Module 08   Electrode placement and the 12-lead ECG','electrodes.html','Module 08 8 move electrodes 3569 electrode placement Reposition keyboard preview skin node cardiac heart thorax KCL LL node 4466 Wilson 12 leads local experiment simulation calculation'],
+ ['Module 08   Electrode placement and the 12-lead ECG','electrodes.html','Module 08 8 move electrodes 3569 electrode placement Reposition keyboard preview skin node cardiac heart thorax KCL LL node 4466 Wilson 12 leads local experiment simulation calculation', "Move electrodes"],
  ['Heart and thorax','signals.html#thorax','Module 08 ECG leads and electrode potentials 8 twelve leads 12 derivations lead II at 202 203 ms Left lateral chest precordial Figure 1 KCL 01 Einthoven voltage 08 torso thorax electrodes Wilson terminal QRS I II III aVR aVL aVF V1 V2 V3 V4 V5 V6 ECG EKG'],
  ['Lead II at 202 and 203 ms','education.html#orientation','Module 08 Lead II at 202 ms Left lateral lead III exercise KCL 01'],
  ['Module 12   Path length and speed','track-a.html','Module 12 Track A Two paths one travel time timing conduction velocity anatomy uncertainty identifiability tolerance model comparison guided practice free exploration worksheet instructor guide'],
  ['Classroom activities and worksheets','education.html#activities','Exercise activity student teacher worksheet answer solutions Teachers students worksheet handout printed activities practice answer keys instructor guides education'],
  ['Research objectives','research-objectives.html','Open clinical research questions collaboration studies methods'],
  ['Study protocols','research.html#projects','P1 P2 P3 protocols Research proposals three pilot studies priorities methods'],
+ ["Privacy and local data", "privacy.html", "privacy policy browser storage cookies site data privacidad"],
+ ["Terms of use", "terms.html", "legal notice terms conditions permissions reuse copyright condiciones de uso"],
+ ["View the 3D mesh", "signals.html#model10?lead=V6&ms=229", "V6 229 ms heart model"],
  ['Licenses and disclosures','licenses.html#uses','license terms conditions copyright reuse rights Permissions copyright reuse fair use commercial noncommercial images figures software license'],
  ['Contact and permissions','index.html#contact','Contact permissions rights email reuse Contact Alejandro Bermejo author write request license permission private use email bermejo@mule-m.org course teaching research collaboration issue problem report contact address'],
  ['Cardiac mesh and ECG','signals.html#model10','Module 10 simulation ECG animation Rotate mesh KCL ECG playback rhythm 10 electrode V6'],
@@ -73,7 +76,7 @@ const catalog=[
  ['Regional action potential duration','compare.html?case=apd','Figure 4 APD APD90 bipolar integral Gx repolarization spheres practice'],
  ['J marker placement at 100 Hz','compare.html?case=brugada&mode=guided','Figure 5 Placement of the J marker Brugada V1 V2 segment measurement markers practice J point'],
  ['Ventricular tachycardia intervals','compare.html?case=vt','Figure 6 VT tachycardia episode R-R wide QRS markers cycle practice'],
- ['Lead weighting and model selection','experiment.html','Figure 7 Module 12 optimization model comparison twelve leads root mean square error KCL Gerach PTB-XL compare models ranking error RMSE pooled w weight practice'],
+ ['Lead weighting and model selection','experiment.html','Figure 7 Module 12 optimization model comparison twelve leads root mean square error KCL Gerach PTB-XL compare models ranking error RMSE pooled w weight practice', "Compare models"],
  ['30-minute class on lead weights','education.html#class','Module 12 lead weighting model selection class plan Class instructor lesson students worksheet teacher handout teach weights RMSE'],
  ['Membrane voltage and propagation','education.html#beat','Module 09 9 lead II Potential cell transmembrane activation 319 ms Beeler Reuter'],
  ['Problem 47. Ventricular gradient and APD90','education.html#problem-47','O’Hara Rudy ORd 44 beat pacing minus X Rest 50 mV activation marker I B chapter 22 workbook'],
@@ -115,12 +118,12 @@ const catalog=[
   ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
   ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
   ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
- ["Laboratory software 1.21.1", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+ ["Laboratory software 1.21.2", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
   ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
-  ["Cite the scientific website 1.14.1", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["Cite the scientific website 1.14.2", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
   ["Cite archived software 1.9.2", "publications.html#citation-archive", "laboratory software DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
   ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
-  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.1 citar programa laboratorio BibTeX RIS citation"],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.2 citar programa laboratorio BibTeX RIS citation"],
   ['Publications, data, and citations','publications.html','Cite MULE-M manuscript publications bibliography literature references textbook software'],
  ['Independent verification','contribute.html#replication','Replication reuse contribution calculation model evaluation'],
  ['Propose a study','contribute.html#study','Contribution collaboration research team hypothesis method authorship'],
@@ -131,7 +134,8 @@ const catalog=[
  ['Privacy and clinical limits','licenses.html#disclosures','Disclosures privacy clinical limits Disclosure privacy disclaimer health data clinical use limitations'],
  ['About MULE-M','about.html','Author Alejandro Bermejo Valdes name project scope licenses'],
  ['Discussion topics','discussions/index.html','Forum GitHub directory bookmarks Q&A Science Ideas Modules Collaborations Announcements'],
- ['MULE-M 1.21.1 and downloads','updates.html#lab-1-21-1','Laboratory release v1.21.1 ZIP checksum SHA-256 SHA256'],
+ ['MULE-M 1.21.2 and downloads','updates.html#lab-1-21-2','Laboratory release v1.21.2 ZIP checksum SHA-256 SHA256'],
+ ['MULE-M 1.21.1 archive','updates.html#lab-1-21-1','Laboratory release v1.21.1 downloads ZIP checksum SHA-256 SHA256'],
  ['MULE-M 1.21.0 archive','updates.html#lab-1-21-0','Laboratory release v1.21.0 downloads ZIP checksum SHA-256 SHA256'],
  ['MULE-M 1.20.0 archive','updates.html#lab-1-20-0','Laboratory release v1.20.0 downloads ZIP checksum SHA-256 SHA256'],
  ['MULE-M 1.19.0 archive','updates.html#lab-1-19-0','Laboratory release v1.19.0 downloads ZIP checksum SHA-256 SHA256'],
@@ -143,7 +147,8 @@ const catalog=[
  ['MULE-M 1.15.0 archive','updates.html#lab-1-15-0','Laboratory release v1.15.0 downloads ZIP checksum SHA-256'],
  ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','Laboratory release v1.14.1 downloads ZIP checksum SHA-256'],
  ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','Laboratory release v1.14.0 downloads ZIP checksum SHA-256'],
- ['Scientific website 1.14.1','updates.html#website-1-14-1','Website release v1.14.1 notes downloads ZIP checksum SHA-256'],
+ ['Scientific website 1.14.2','updates.html#website-1-14-2','Website release v1.14.2 notes downloads ZIP checksum SHA-256'],
+ ['Scientific website 1.14.1 archive','updates.html#website-1-14-1','Website release v1.14.1 downloads ZIP checksum SHA-256'],
  ['Scientific website 1.14.0 archive','updates.html#website-1-14-0','Website release v1.14.0 downloads ZIP checksum SHA-256'],
  ['Scientific website 1.13.1 archive','updates.html#website-1-13-1','Website release v1.13.1 downloads ZIP checksum SHA-256'],
  ['Scientific website 1.13.0 archive','updates.html#website-1-13-0','Website release v1.13.0 downloads ZIP checksum SHA-256'],
@@ -153,9 +158,9 @@ const catalog=[
  ['Scientific website 1.10.0 archive','updates.html#website-1-10-0','Website release v1.10.0 downloads ZIP checksum SHA-256'],
  ['Scientific website 1.9.2 archive','updates.html#website-1-9-2','Website release v1.9.2 downloads ZIP checksum SHA-256'],
  ['Scientific website 1.9.1 archive','updates.html#website-1-9-1','Website release v1.9.1 downloads ZIP checksum SHA-256'],
- ['Release history','updates.html','Versions updates changelog GitHub changes new features sessions JSON download ZIP offline checksum SHA-256 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.12.1 1.12.0 1.11.0 1.10.0 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.0.0 1.2.0 1.2.1 1.14.1 1.14.0 1.13.1 1.13.0 1.12.1 1.12.0 1.11.0 1.10.0 1.9.2 1.9.1 1.9.0 1.8.0 1.7.2 1.7.1 1.7.0 1.6.0 1.5.0 1.4.2 1.4.1 1.4.0 1.3.1 1.3.0 1.1.0 scientific website history release laboratory'],
-["Module 01   Action potential in an isolated cardiac cell", "cell.html", "Module 01 Cardiac cell Beeler Reuter Mitchell Schaeffer second pulse CSV stimulus APD90 simulation"],
-["Module 01   Cell profiles and 12-lead ECG", "cell.html#profiles", "Module 01 Cardiac cell T wave ventricular profiles O Hara Rudy cursor JSON CSV projection calculation"],
+ ['Release history','updates.html','Versions updates changelog GitHub changes new features sessions JSON download ZIP offline checksum SHA-256 1.21.2 1.21.1 1.21.0 1.20.0 1.19.0 1.18.1 1.18.0 1.17.1 1.17.0 1.16.0 1.15.0 1.14.1 1.14.0 1.13.0 1.12.2 1.12.1 1.12.0 1.11.0 1.10.0 1.9.1 1.9.0 1.8.2 1.8.1 1.8.0 1.0.0 1.2.0 1.2.1 1.14.2 1.14.1 1.14.0 1.13.1 1.13.0 1.12.1 1.12.0 1.11.0 1.10.0 1.9.2 1.9.1 1.9.0 1.8.0 1.7.2 1.7.1 1.7.0 1.6.0 1.5.0 1.4.2 1.4.1 1.4.0 1.3.1 1.3.0 1.1.0 scientific website history release laboratory'],
+["Module 01   Action potential in an isolated cardiac cell", "cell.html", "Module 01 Cardiac cell Beeler Reuter Mitchell Schaeffer second pulse CSV stimulus APD90 simulation simulate a cell", "Simulate a cell"],
+["Module 01   Cell profiles and 12-lead ECG", "cell.html#profiles", "Module 01 Cardiac cell T wave ventricular profiles O Hara Rudy cursor JSON CSV projection calculation compare t waves", "Compare T waves"],
 ["Chapter 20   Cellular action potentials and the T wave", "education.html#cell-profiles", "cardiac cell from a to the Cell profiles 12 lead ECG manual chapter 20 textbook T wave teaching"], ["Module 02   Tissue propagation (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#tejido", "Module 02 Tissue propagation"], ["Module 03   Bidomain (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#bidominio", "Module 03 Bidomain"], ["Module 04   Torso potentials (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torso", "Module 04 Torso potentials"], ["Module 05   Twelve leads (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#ecg", "Module 05 Twelve leads"], ["Module 06   Integrated ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#integracion", "Module 06 Integrated ECG"], ["Module 07   3D heart (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#corazon", "Module 07 3D heart"], ["Module 09   Multiscale integration (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multiescala", "Module 09 Multiscale integration"], ["Module 10   3D bidomain", "signals.html#model10", "Module 10 3D bidomain"], ["Module 11   Measured ECG (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion", "Module 11 Measured ECG"], ["Module 12   Optimization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion", "Module 12 Optimization"], ["Module 13   Personalization (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#personalizacion", "Module 13 Personalization"], ["Module 14   Image-based anatomy (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#imagenes", "Module 14 imaging anatomy"], ["Module 15   Individual assessment (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#validacion3d", "Module 15 Individual assessment"], ["Module 16   3D fitting (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#optimizacion3d", "Module 16 3D fitting"], ["Module 17   Paired prediction errors (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#clinica", "Module 17 paired ECGs"], ["Module 18   Simulated centers (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#multicentrica", "Module 18 Simulated centers"], ["Module 19   Simulated registry (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#prospectiva", "Module 19 Simulated registry"], ["Module 20   Simulated countries (full laboratory)", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#internacional", "Module 20 Simulated countries"], ["Move an electrode in the full laboratory", "https://ajbermejov.github.io/MULE-M/laboratorio.html?lang=en#torax", "move an electrode change position lead thorax adjust"], ["Rotate the torso and measure a lead", "signals.html#thorax", "rotation heart view simulation zoom play cursor presentation"]
 ]
 const button=get('openFinder'),box=get('finder'),input=get('find'),list=get('findList')
@@ -191,6 +196,12 @@ function update(){
  found.push(directory)
  }else if(term)found.sort((a,b)=>Number(fold(b[0]).includes(term))-Number(fold(a[0]).includes(term)))
  else found=found.slice(0,6)
+ if(version){
+  const priority=([, url]) => /updates\.html#(?:lab|website)-/.test(url) ? 0 : 1
+  found.sort((a,b)=>priority(a)-priority(b))
+ }
+ const exact=term?found.findIndex(item=>item[3]&&fold(item[3])===term):-1
+ if(exact>0)found.unshift(...found.splice(exact,1))
  const seen=new Set()
  found=found.filter(([,url])=>{
   if(seen.has(url))return false
