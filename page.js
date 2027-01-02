@@ -13,7 +13,7 @@ if(el('query')&&el('searchGH')){
   el('found').textContent=count+' of '+qa.length+' project notes on this page.';
   el('nomatch').hidden=count>0;
   el('searchGH').href=target+(q?'?discussions_q='+encodeURIComponent(q):'');
-  el('searchGH').textContent=q?'Search GitHub Discussions ↗':'Browse discussions on GitHub ↗';
+  el('searchGH').textContent=q?'Search GitHub Discussions':'Browse discussions on GitHub';
  }
  el('query').addEventListener('input',filter);
  filter();
@@ -42,7 +42,7 @@ const actions={
 function publicReference(){
  const canonical=document.querySelector('link[rel="canonical"]')?.href||'https://mule-m.org/';
  const cite=el('intent').value;
- let reference='Web page: '+canonical+'\nMULE-M scientific website 1.14.4. MULE-M release 1.18.1 included the ST–T and Gₓ experiments. Earlier exercises retain their own laboratory references. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The synthetic ST model comes from laboratory 1.9.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
+ let reference='Web page: '+canonical+'\nMULE-M scientific website 1.14.5. MULE-M release 1.18.1 included the ST–T and Gₓ experiments. Earlier exercises retain their own laboratory references. Objective 08 includes the synthetic timing exercise from laboratory 1.9.0 at 1,000 Hz. The synthetic ST model comes from laboratory 1.9.0. The reference ECG figures use laboratory 1.8.0. The cell and electrode placement calculations use laboratory 1.8.2.';
  const chooser=el('requestScope');
  chooser.hidden=cite!=='paper'||!el('model10');
  if(!chooser.hidden){

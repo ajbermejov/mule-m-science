@@ -140,7 +140,7 @@ first_activation_ms can report a crossing later than cursor_ms. Use
 activated_by_cursor to determine whether it has happened by cursor_ms.
 The lab_version value 1.9.1 identifies the underlying experiment.
 
-The laboratory 1.21.4 comparison uses the same filename but starts
+The laboratory 1.21.5 comparison uses the same filename but starts
 with laboratory_version and identifies the model as 02-Mitchell-Schaeffer.
 Its companion MULE-M-02-sampling-map-<time>ms.csv includes row and
 column indices. In this map, first_activation_ms stays blank until the
@@ -194,7 +194,7 @@ Archived beat data and methods | MULE-M Laboratory 1.9.1
 https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-beats.csv
 https://github.com/ajbermejov/MULE-M/blob/v1.9.1/ord-methods.md
 
-Website 1.14.4 supplement | Cardiac sodium identifiability
+Website 1.14.5 supplement | Cardiac sodium identifiability
 MULE-M-sodium-*.csv
 Each file describes one simulated experiment. Read the metadata and
 settings first. Subsequent tables have their own column headings.

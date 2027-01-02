@@ -21,7 +21,7 @@ const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" 
 const cta=(k,title,cls='primary',ex='')=>link(k,title+arrow,'cta '+cls,ex);
 const badge='ST–T and Gₓ';
 function shell(){
- const version='1.14.4';
+ const version='1.14.5';
  $('top').innerHTML=`<a href="#main" class="skip">Skip to content</a><div class="wrap head">
  <a class="brand" href="index.html" aria-label="MULE-M, Multiscale Laboratory for Electrocardiology – Modeling"><svg class="mxPulse" aria-hidden="true" width="43" height="25" viewBox="-1 -4 66 36"><path d="M2 23H11.6L15.2 29L20 -1L32 20.6L44 -1L48.8 29L52.4 23H62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MULE-M</b><span class="mxName" lang="en">Multiscale Laboratory for<br>Electrocardiology – Modeling</span></a>
  <div class="edition"><a href="${path('home')}">ST–T</a> Science <strong>${version}</strong></div>

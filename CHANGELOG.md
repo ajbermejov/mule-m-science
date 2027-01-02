@@ -4,6 +4,12 @@ The website and the laboratory follow independent release schedules. Website cha
 
 <a id="changes-after-1131"></a>
 
+## 1.14.5
+
+- Search recognizes module numbers with a number sign, citation formats and ZIP filenames.
+- Links to the module directory open in a new tab. The L-curve controls use consistent labels.
+- J-point sessions saved in website 1.14.4 remain readable. The numerical models and datasets are unchanged.
+
 ## 1.14.4
 
 - Search finds earlier software citations by version and format and accepts PubMed and DOI links for the STAFF III article.

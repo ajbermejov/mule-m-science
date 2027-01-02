@@ -36,14 +36,25 @@ function setup(key,style,read=false){
  get('forecast').hidden=mode==='free'
  for(const n of ['free','guided'])get(n).setAttribute('aria-pressed',mode===n)
  get('openlab').href=labUrl+lab
- get('openlab').textContent=key==='weight'?'Open these settings in Lab ↗':'Open the source experiment ↗'
+ const experimentLink=get('openlab')
+ if(key==='weight'){
+  experimentLink.removeAttribute('target')
+  experimentLink.removeAttribute('title')
+  experimentLink.removeAttribute('aria-description')
+ }else{
+  experimentLink.target='_blank'
+  experimentLink.rel='noopener noreferrer'
+  experimentLink.title='Opens in a new tab'
+  experimentLink.setAttribute('aria-description',experimentLink.title)
+ }
+ get('openlab').textContent=key==='weight'?'Open these settings in Lab':'Open the source experiment'
  if(get('weightTransfer'))get('weightTransfer').hidden=key!=='weight'
  get('review').textContent='Follow-up exercise. '+review
- get('resources').innerHTML='<a href="class/'+key+'-student.html" target="_blank" rel="noopener">Student worksheet</a><a href="class/'+key+'-instructor.html" target="_blank" rel="noopener">Instructor guide</a><a href="'+refRoot+ref+'">Source protocol ↗</a><a href="education.html#activities">All activities</a>'
+ get('resources').innerHTML='<a href="class/'+key+'-student.html" target="_blank" rel="noopener">Student worksheet</a><a href="class/'+key+'-instructor.html" target="_blank" rel="noopener">Instructor guide</a><a href="'+refRoot+ref+'">Source protocol</a><a href="education.html#activities">All activities</a>'
  get('choices').innerHTML=inputs[key]
  const srcLink=document.querySelector('.assets a')
- srcLink.href=refRoot+ref;srcLink.textContent='Source protocol ↗'
- get('resources').innerHTML=get('resources').innerHTML.replace(/<a [^>]+>Source protocol ↗<\/a>/,'')+'<a href="reproducibility.html">Reproducibility</a>'
+ srcLink.href=refRoot+ref;srcLink.textContent='Source protocol'
+ get('resources').innerHTML=get('resources').innerHTML.replace(/<a [^>]+>Source protocol<\/a>/,'')+'<a href="reproducibility.html">Reproducibility</a>'
  if(['brugada','vt'].includes(key))get('resources').innerHTML+='<a href="education.html#pilots">Chapters 25 and 26 and problems 55 to 60</a>'
  const initial={at:key==='brugada'?240:202,first:2068,last:2348,w:0,omit:0,digits:3,channel:'II',fraction:40,offset:20,metric:'APD90',pair:0}
  const invalid=new Set()
