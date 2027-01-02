@@ -1383,7 +1383,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute #labpaths :is(a,summary):is(:hover,:focus-visible){color:var(--mx-orange)}
 #mx-institute #labpaths a[aria-current=page]{color:var(--mx-red);font-weight:640}
 #mx-institute #labpaths a[aria-current=page]::before{display:none}
-#mx-institute #labpaths a[target="_blank"]::after{content:" ↗";font-size:.84em}
+#mx-institute #labpaths .tabNotice{display:block;color:var(--mx-muted);font-size:max(.86em,13px);line-height:1.35;margin:0 0 4px 17px}
 #mx-institute .frequent .allpaths{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding-block:13px}
 #mx-institute #mx-narrow .find,#mx-institute #mx-narrow .frequent{flex:none}
 @container mxhome (min-width:780px){

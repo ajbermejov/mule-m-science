@@ -4,6 +4,12 @@ The website and the laboratory follow independent release schedules. Website cha
 
 <a id="changes-after-1131"></a>
 
+## 1.14.4
+
+- Search finds earlier software citations by version and format and accepts PubMed and DOI links for the STAFF III article.
+- The Lab and All 20 modules links open in a new tab throughout the main navigation. Module lists, propagation and sodium exercises use fewer decorative elements.
+- J-point sessions saved in website 1.14.3 remain readable. The numerical models and datasets are unchanged.
+
 ## 1.14.3
 
 - The STAFF III references link to the PubMed abstract, the original DOI and the text notice. Search accepts the article author, PMID and DOI.

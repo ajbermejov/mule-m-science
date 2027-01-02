@@ -244,7 +244,7 @@ for(const [id,delta] of [['plus',5],['minus',-5]]){
 // The session stores only the inputs. All measurements are recalculated locally.
 const qualityModes={all:'todas',mixed:'dos',flat:'cuatro'};
 const settingsKeys=['shift','delta','a','b','quality','align'];
-const sessionInfo={format:'MULE-M/J-point/1',website:'1.14.3',laboratory:'1.9.0',sample_rate_Hz:1000};
+const sessionInfo={format:'MULE-M/J-point/1',website:'1.14.4',laboratory:'1.9.0',sample_rate_Hz:1000};
 const filename='MULE-M-'+sessionInfo.website+'-J-point';
 const variant=()=>Object.keys(qualityModes).find(k=>qualityModes[k]===control('quality').value);
 function settings(){
@@ -332,7 +332,7 @@ control('file').onchange=async e=>{
     if(file.size>4096)throw Error();
     const data=await readPointSession(file);
     if(!exactKeys(data,[...Object.keys(sessionInfo),'settings'])||
-      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&['1.3.0','1.3.1','1.4.0','1.4.1','1.4.2','1.5.0','1.6.0','1.7.0','1.7.1','1.7.2','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2','1.9.1','1.9.0','1.8.0','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(data[k])))||!valid(data.settings))throw Error();
+      !Object.keys(sessionInfo).every(k=>sessionInfo[k]===data[k]||(k==='website'&&['1.3.0','1.3.1','1.4.0','1.4.1','1.4.2','1.5.0','1.6.0','1.7.0','1.7.1','1.7.2','1.14.3','1.14.2','1.14.1','1.14.0','1.13.1','1.13.0','1.12.1','1.12.0','1.11.0','1.10.0','1.9.2','1.9.1','1.9.0','1.8.0','1.8.0-rc.3','1.8.0-rc.2','1.8.0-rc.1'].includes(data[k])))||!valid(data.settings))throw Error();
     applySettings(data.settings);
     update();
     write('status','Session restored. The exercise recalculated the measurements.');

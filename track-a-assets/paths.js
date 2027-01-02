@@ -47,7 +47,7 @@
     code+='<g id="dot'+letter+'"><circle r="31" fill="url(#halo'+letter+')"/><circle r="12" fill="none" stroke="'+c+'" stroke-width="1"/><circle r="6.8" fill="white" stroke="'+c+'" stroke-width="2.4"/></g>';
     return {code,at,letter};
   });
-  svg.innerHTML='<defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#99c3cb" opacity=".23"/></pattern></defs><rect width="600" height="312" fill="url(#dots)"/><path d="M66 14v280 M536 14v280" stroke="#90b4c4" opacity=".3" stroke-dasharray="3 5"/>'+paths.map(p=>p.code).join('');
+  svg.innerHTML='<path d="M66 14v280 M536 14v280" stroke="#90b4c4" opacity=".3" stroke-dasharray="3 5"/>'+paths.map(p=>p.code).join('');
   const play=document.querySelector('#play'), initial=play.innerHTML, paused='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>';
   let running=false, elapsed=86, frame=0, start=0;
   function show(t) {

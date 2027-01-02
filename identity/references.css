@@ -26,3 +26,6 @@
 .staff-links a{display:inline-block;max-width:100%;padding:.32rem 0;text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
 .staff-links a:first-child{font-weight:650}
 .staff-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+#earlier-citations li[id]{scroll-margin-top:7rem}
+#earlier-citations li:target{background:var(--mx-rail,#f0f3f5);outline:2px solid var(--mx-wine);outline-offset:3px}
