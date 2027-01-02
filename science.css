@@ -286,7 +286,7 @@ thead th:first-child{text-align:left}
 #forum .topics a,#forum .topics strong span{color:var(--blue)}
 #forum .topics a>span{color:var(--muted)}
 #forum .topics a:hover,#forum .topics a:hover strong span{color:var(--orange)}
-#forum .topics a:focus-visible{outline-color:var(--orange)}
+body.p-forum #forum a:focus-visible{outline-color:var(--mx-orange)}
 #forum .fine{color:var(--muted)}
 footer .feedback{color:white}
 footer textarea{color:var(--ink)}
@@ -516,7 +516,7 @@ footer textarea{color:var(--ink)}
  .sheetOnly main>:not(.reading),.sheetOnly .reading>:not(#sheet),.sheetOnly #sheet .row,.sheetOnly #sheet .actions{display:none!important}
  .sheetOnly #sheet{border:0;margin-top:0;padding-top:0}
  .sheetOnly #sheet h2{font-size:20pt}
- .sheetOnly #sheet:before{content:'MULE-M 1.8.0     Module 12     Website 1.14.2';font:600 11pt var(--sans)}
+ .sheetOnly #sheet:before{content:'MULE-M 1.8.0     Module 12     Website 1.14.3';font:600 11pt var(--sans)}
  .sheetOnly #sheet p,.sheetOnly #sheet li{font-size:11pt}
 }
 

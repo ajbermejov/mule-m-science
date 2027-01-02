@@ -1894,7 +1894,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Laboratory overview','https://ajbermejov.github.io/MULE-M/?view=overview#anatomy'],['Exercise guide','guia.html?lang=en#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.21.2 and downloads',repo+'/releases/tag/v1.21.2','MULE-M laboratory v1.21.2 zip checksum SHA-256 SHA256'],
+  ['MULE-M on GitHub',repo],['Release 1.21.3 and downloads',repo+'/releases/tag/v1.21.3','MULE-M laboratory v1.21.3 zip checksum SHA-256 SHA256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -2028,13 +2028,15 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
   ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
   ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
-  ["Laboratory software 1.21.2", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+  ["Laboratory software 1.21.3", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
   ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
-  ["Cite the scientific website 1.14.2", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["STAFF III references, Pettersson et al. (2000)", "publications.html#staff-iii", "PubMed PMID 10650310 DOI 10.1067/mhj.2000.101782 high-frequency QRS American Heart Journal abstract citation referencias resumen"],
+  ["Cite the scientific website 1.14.3", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
   ["Cite archived software 1.9.2", "publications.html#citation-archive", "laboratory software DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
   ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
-  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.2 citar programa laboratorio BibTeX RIS citation"],
-  ['MULE-M 1.21.2 and downloads','updates.html#lab-1-21-2','laboratory v1.21.2 release ZIP checksum SHA-256 SHA256'],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.3 citar programa laboratorio BibTeX RIS citation"],
+  ['MULE-M 1.21.3 and downloads','updates.html#lab-1-21-3','laboratory v1.21.3 release ZIP checksum SHA-256 SHA256'],
+  ['MULE-M 1.21.2 archive','updates.html#lab-1-21-2','laboratory v1.21.2 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.21.1 archive','updates.html#lab-1-21-1','laboratory v1.21.1 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.21.0 archive','updates.html#lab-1-21-0','laboratory v1.21.0 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.20.0 archive','updates.html#lab-1-20-0','laboratory v1.20.0 release downloads ZIP checksum SHA-256 SHA256'],
@@ -2047,7 +2049,8 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['MULE-M 1.15.0 archive','updates.html#lab-1-15-0','laboratory v1.15.0 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','laboratory v1.14.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
-  ['Scientific website 1.14.2','updates.html#website-1-14-2','website v1.14.2 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.14.3','updates.html#website-1-14-3','website v1.14.3 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.14.2 archive','updates.html#website-1-14-2','website v1.14.2 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.14.1 archive','updates.html#website-1-14-1','website v1.14.1 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.14.0 archive','updates.html#website-1-14-0','website v1.14.0 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.13.1 archive','updates.html#website-1-13-1','website v1.13.1 release downloads ZIP checksum SHA-256'],
@@ -2314,7 +2317,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2027). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.21.2) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.2',
+ 'Bermejo Valdés, A. J. (2027). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.21.3) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.3',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}

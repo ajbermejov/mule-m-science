@@ -4,6 +4,12 @@ The website and the laboratory follow independent release schedules. Website cha
 
 <a id="changes-after-1131"></a>
 
+## 1.14.3
+
+- The STAFF III references link to the PubMed abstract, the original DOI and the text notice. Search accepts the article author, PMID and DOI.
+- Internal links and section headings are shorter. The forum has a stronger keyboard focus outline, and the two ventricular gradient experiments have distinct accessible link names.
+- J-point sessions saved in website 1.14.2 remain readable. Numerical models and datasets are unchanged.
+
 ## 1.14.2
 
 - Research and Education show the original scientific illustrations if the interactive viewer cannot start.

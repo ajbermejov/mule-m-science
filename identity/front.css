@@ -663,7 +663,6 @@ html:has(#mx-institute .lightbox[open]){overflow:hidden}
 #mx-institute .arrange .frequent a[aria-current="page"]{color:var(--link-red);font-weight:680}
 #mx-institute #sections .experiment-heading{display:flex;align-items:baseline;gap:0 1.4em;justify-content:space-between;flex-wrap:wrap}
 #mx-institute #sections #originalstudy{margin-bottom:1em;font-size:.95em}
-#mx-institute #sections #originalstudy::after{content:" →"}
 #mx-institute #sections :is(button,a)[data-state="ok"],#mx-institute #sections #feedback[data-state="ok"]{color:var(--mx-green);font-weight:600;opacity:1}
 #mx-institute #sections #feedback[data-state="ok"]::before{content:"✓ ";font-weight:bold}
 #mx-institute #sections :is(input[type=range],select):is(:active,:focus-visible),#mx-institute input[type=range]:hover{accent-color:var(--link-orange)}
@@ -1384,9 +1383,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute #labpaths :is(a,summary):is(:hover,:focus-visible){color:var(--mx-orange)}
 #mx-institute #labpaths a[aria-current=page]{color:var(--mx-red);font-weight:640}
 #mx-institute #labpaths a[aria-current=page]::before{display:none}
-#mx-institute #labpaths a[href^="https:"]::after{content:" ↗";font-size:.84em}
+#mx-institute #labpaths a[target="_blank"]::after{content:" ↗";font-size:.84em}
 #mx-institute .frequent .allpaths{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding-block:13px}
-#mx-institute .allpaths svg{width:17px}
 #mx-institute #mx-narrow .find,#mx-institute #mx-narrow .frequent{flex:none}
 @container mxhome (min-width:780px){
  #mx-institute .cap{position:sticky;top:0;z-index:9}
@@ -1456,7 +1454,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 #mx-institute #sections .pathList p{color:#43484b;font-size:clamp(14px,1.04cqw,16px);line-height:1.38;margin:0 0 12px}
 #mx-institute #sections .pathList a{display:block;border-top:1px solid var(--mx-hair);font-size:clamp(14px,1.08cqw,16px);padding:.56em 0;line-height:1.32;color:var(--mx-blue);font-weight:490}
 #mx-institute #sections .pathList a:is(:hover,:focus-visible){color:var(--mx-orange)}
-#mx-institute #sections .areaIndex a[href^="https:"]::after{content:" ↗";font-size:.86em}
+#mx-institute #sections .areaIndex a[target="_blank"]::after{content:" ↗";font-size:.86em}
 #mx-institute #sections .areaIndex .refs{border-top:1px solid var(--mx-ink);margin-top:var(--g);padding-top:1em;gap:.7em 1.65em;font-size:clamp(14px,1.1cqw,17px)}
 @container mxhome (min-width:1110px){
  #mx-institute #lessonList{grid-template-columns:repeat(3,minmax(0,1fr))}

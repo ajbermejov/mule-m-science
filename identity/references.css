@@ -20,3 +20,9 @@
 .p-publications .reference-entry textarea{box-sizing:border-box;display:block;width:100%;min-height:7em;margin-top:.5rem}
 @media(max-width:29rem){.p-publications .reference-actions{gap:.25rem 1.15rem}.p-publications .reference-actions .copy{width:auto}}
 @media print{.reference-actions,.reference-index{display:none!important}.reference-entry{break-inside:avoid}}
+
+#staff-iii{scroll-margin-top:7rem;break-inside:avoid;overflow-wrap:anywhere}
+.staff-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.12rem 1.35rem;margin-top:.32rem}
+.staff-links a{display:inline-block;max-width:100%;padding:.32rem 0;text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.staff-links a:first-child{font-weight:650}
+.staff-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
