@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use the MULE-M scientific website, cite its version and identify the page or experiment you used."
 type: software
 title: "MULE-M scientific website"
-version: "1.14.5"
+version: "1.14.6"
 date-released: 2027-01-02
 repository-code: "https://github.com/ajbermejov/mule-m-science"
 url: "https://mule-m.org/"

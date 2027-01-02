@@ -1705,11 +1705,40 @@ for(const item of entries)item[1]=routes['lab.module'+item[0].slice(0,2)]||resol
  function externalLink(a){
  if(/^https?:/.test(a.getAttribute('href')||'')&&a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer';a.title='Opens in a new tab'}
 }
+function searchKeys(field,list,suggestions=false){
+ function navigate(e){
+  if(e.isComposing||e.altKey||e.shiftKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='Enter'&&e.target===field&&field.value.trim()){
+   const first=list.querySelector('a');
+   if(first){e.preventDefault();first.click()}
+   return
+  }
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+  const links=Array.from(list.querySelectorAll('a'));
+  if(!links.length||(!suggestions&&!field.value.trim()))return;
+  const index=links.indexOf(e.target);
+  if(e.target!==field&&index<0)return;
+  e.preventDefault();
+  const next=index+(e.key==='ArrowDown'?1:-1);
+  (next===-2?links.at(-1):links[next]||field).focus()
+ }
+ field.addEventListener('keydown',navigate);
+ list.addEventListener('keydown',navigate);
+}
+for(const row of entries){
+ if(row[1].endsWith('laboratorio.html?lang=en#ecg'))row[2]+=' precordial leads V1 V2 V3 V4 V5 V6 derivaciones precordiales';
+ if(row[1].endsWith('research.html#v3'))row[2]+=' T wave T waves';
+}
 function referenceQuery(text){
- const raw=text.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–‐‑]/g,'-');
+ const raw=text.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—‐‑−]/g,'-')
+  .replace(/\b(J|T|ST)\s*-\s*(point|waves?|segment)\b/gi,'$1 $2')
+  .replace(/\b(V[1-6])\s*-\s*(V[1-6])\b/gi,'$1 $2')
+  .replace(/[.,;:!?]+$/,'').trim();
+ const book=raw.match(/^computational[- ]electrocardiography[- ]v?(\d+\.\d+\.\d+)\.(bib|ris)$/i);
+ if(book)return 'book '+book[1]+' '+(book[2].toLowerCase()==='bib'?'BibTeX':'RIS');
  const name=raw.match(/^mule-m(-science)?-v?(\d+\.\d+\.\d+)\.(zip|bib|ris|cff)(?:\.sha256)?$/i);
  if(name)return (name[1]?'website ':'laboratory ')+name[2]+' '+(/^bib$/i.test(name[3])?'BibTeX':name[3]);
- if(/^mule-m-github-pages\.zip(?:\.sha256)?$/i.test(raw))return 'laboratory 1.21.5 ZIP';
+ if(/^mule-m-github-pages\.zip(?:\.sha256)?$/i.test(raw))return 'laboratory 1.21.6 ZIP';
  if(/^citation\.cff$/i.test(raw))return 'CFF';
  if(/^(?:version|mule-m)\s+1\.8\.0\s+archive$/i.test(raw))return 'laboratory 1.8.0 archive';
  const guide=raw.match(/^(?:(?:module|modulo)\s+)?(?:guide|guia)\s*(?:(?:module|modulo)\s*)?#?\s*(0?[1-9]|1\d|20)$/i);
@@ -1724,16 +1753,29 @@ function referenceQuery(text){
   .replace(/\bstaff[\s_-]*(?:iii|3)\b/gi,'STAFF III')
   .replace(/\bv(?=\d+\.\d+\.\d+\b)/gi,'')
   .replace(/\b(?:version|release)\s+(?=\d+\.\d+\.\d+\b)/gi,'')
+  .replace(/\bMULE-M[- ](?:scientific )?(?:science|website|web)\s+(?=\d+\.\d+\.\d+\b)/gi,'website ')
+  .replace(/\bMULE-M\s+(?=1\.9\.2\b)/gi,'laboratory ')
   .replace(/\bMULE-M\s+(?=\d+\.\d+\.\d+\b)/gi,'')
+  .replace(/\b(?:computational[- ]electrocardiography|textbook|libro)\s+(?=\d+\.\d+\.\d+\b)/gi,'book ')
+  .replace(/\b(?:lab|laboratorio)\s+(?=\d+\.\d+\.\d+\b)/gi,'laboratory ')
+  .replace(/\b(?:web|sitio)\s+(?=\d+\.\d+\.\d+\b)/gi,'website ')
   .replace(/(?:\barchive\s+)?\(\s*zip\s*\)/gi,' ZIP')
   .replace(/\bMULE-M-GitHub-Pages\.zip(?:\.sha256)?\b/gi,'laboratory ZIP')
   .replace(/\bbib\b/gi,'BibTeX')
   .trim();
 }
 function referencePriority(text,url){
+ if(/^(?:(?:lead|derivacion|precordial)\s*)?v[1-6]$/i.test(text)&&url.endsWith('laboratorio.html?lang=en#ecg'))return -8;
+ if(/^st(?: segment| elevation| depression)?$/i.test(text)&&/(?:^|\/)st\.html$/.test(url))return -8;
+ if(/^t waves?$/i.test(text)&&url.endsWith('research.html#v3'))return -8;
+ if(/^j point$/i.test(text)&&url.endsWith('#alignment'))return -8;
+ if(/\b1\.9\.2\b/.test(text)){
+  if(url.endsWith('#citation-archive')&&/\b(?:software|laboratory|ris|bibtex|citation)\b/i.test(text))return -8;
+  if(url.endsWith('#citation-textbook')&&/\bbook\b/i.test(text)&&/\b(?:ris|bibtex|citation|citar)\b/i.test(text))return -8;
+ }
  if(/^(?:zip|downloads?)$/i.test(text)){
-  if(url.endsWith('#lab-1-21-5'))return -2;
-  if(url.endsWith('#website-1-14-5'))return -1;
+  if(url.endsWith('#lab-1-21-6'))return -2;
+  if(url.endsWith('#website-1-14-6'))return -1;
  }
  if(/(?:\d+\.){2}\d+/.test(text)){
   if(url.includes('#archive-')||url.includes('updates.html#lab-'))return -6;
@@ -1768,7 +1810,7 @@ for(const v of ['1.9.0','1.8.0']){
 for(const v of ['1.8.0','1.7.0','1.6.0','1.5.2','1.5.1','1.5.0','1.4.2','1.4.1','1.4.0','1.3.5','1.3.4','1.3.3','1.3.2','1.3.1','1.3.0','1.2.3','1.2.2','1.2.1','1.2.0']){
  addPackage(v,'https://ajbermejov.github.io/MULE-M/index.html?view=overview#archive-'+v.replace(/\./g,'-'));
 }
-for(const [edition,title,keywords,versions] of [["lab", "Laboratory", "MULE-M software programa laboratorio", ["1.21.4", "1.21.3", "1.21.2", "1.21.1", "1.21.0", "1.20.0", "1.19.0", "1.18.1", "1.18.0", "1.17.1", "1.17.0", "1.16.0", "1.15.0", "1.14.1"]], ["website", "Scientific website", "mule-m-science web sitio", ["1.14.4", "1.14.3", "1.14.2", "1.14.1", "1.14.0", "1.13.1", "1.13.0", "1.12.1", "1.12.0", "1.11.0", "1.10.0", "1.9.2"]]]){
+for(const [edition,title,keywords,versions] of [["lab", "Laboratory", "MULE-M software programa laboratorio", ["1.21.5", "1.21.4", "1.21.3", "1.21.2", "1.21.1", "1.21.0", "1.20.0", "1.19.0", "1.18.1", "1.18.0", "1.17.1", "1.17.0", "1.16.0", "1.15.0", "1.14.1"]], ["website", "Scientific website", "mule-m-science web sitio", ["1.14.5", "1.14.4", "1.14.3", "1.14.2", "1.14.1", "1.14.0", "1.13.1", "1.13.0", "1.12.1", "1.12.0", "1.11.0", "1.10.0", "1.9.2"]]]){
  for(const v of versions){
   const anchor='cite-'+edition+'-'+v.replace(/\./g,'-');
   entries.push([title+' '+v+' citation files (BibTeX, RIS)','publications.html#'+anchor,keywords+' cite citar reference archive archivo']);
@@ -1780,7 +1822,7 @@ function find(){
  $('.clear').hidden=!query.value;
  $('#mx-results').hidden=!str;
  $('.frequent').hidden=!!str;
- if(!str)return;
+ if(!str){$('.list').replaceChildren();return}
  const version=str.match(/\bv?(\d+\.\d+\.\d+)\b/)?.[1];
  const hits=new Map();
  const guideTokens=terms.filter(t=>t!=='module'&&t!=='modulo');
@@ -1792,12 +1834,17 @@ function find(){
   const words=norm(label+' '+tags+' '+(label.includes('V3')?'onda T repolarización par Q':'')+' '+(addr.includes('lead-ii')?'derivación II electrodos pierna brazo':'')+' '+(addr.includes('130')?'estudio sonda':''));
  
   if(version&&![...words.matchAll(/\bv?(\d+\.\d+\.\d+)\b/g)].some(m=>m[1]===version))continue;
-  if(!terms.every(t=>t==='ris'?/\bris\b/.test(words):words.includes(t)))continue;
+  if(!terms.every(t=>{
+   if(t==='ris'||t==='st')return words.split(/[^a-z0-9]+/).includes(t);
+   if(/^v[1-6]$/.test(t))return words.replace(/\bv\d+\.\d+\.\d+\b/g,'').split(/[^a-z0-9]+/).includes(t);
+   return words.includes(t)
+  }))continue;
   const online=addr.startsWith('https://mule-m.org/')&&label.endsWith(' online');
   const resolved=resolvePath(addr);
   const remote=online&&terms.includes('online')&&location.protocol==='file:';
   const target=remote?addr:resolved;
-  const display=online&&!remote?label.slice(0,-7):label;
+  const display=/\bv[1-6]\b/.test(str)&&addr.endsWith('laboratorio.html?lang=en#ecg')
+   ?'Precordial leads V1–V6 (module 05)':online&&!remote?label.slice(0,-7):label;
   const key=new URL(online&&terms.includes('online')?target:resolved,location.href);
   if(key.protocol==='https:')key.pathname=key.pathname.replace(/\/index\.html$/,'/');
   // Keep the entire query and fragment. They can identify different experiments.
@@ -1822,7 +1869,7 @@ function find(){
 }
 query.addEventListener('input',find);
 $('.clear').onclick=()=>{query.value='';find();query.focus()};
-query.onkeydown=e=>{if(e.key==='Enter'&&query.value.trim()&&$('.list a')){e.preventDefault();$('.list a').click()}};
+searchKeys(query,$('.list'));
 $('.inmenu').innerHTML=$('.major').innerHTML;
 all('a').forEach(externalLink);
 function menu(open){
@@ -1969,7 +2016,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['Laboratory overview','https://ajbermejov.github.io/MULE-M/?view=overview#anatomy'],['Exercise guide','guia.html?lang=en#reading-en'],
   ['Books and downloads','index.html?lang=en#books'],['Methods','index.html?lang=en#method'],
   ['References','index.html?lang=en#sources'],['Privacy and licenses','index.html?lang=en#privacy'],
-  ['MULE-M on GitHub',repo],['Release 1.21.5 and downloads',repo+'/releases/tag/v1.21.5','MULE-M laboratory v1.21.5 zip checksum SHA-256 SHA256'],
+  ['MULE-M on GitHub',repo],['Release 1.21.6 and downloads',repo+'/releases/tag/v1.21.6','MULE-M laboratory v1.21.6 zip checksum SHA-256 SHA256'],
   ['Release notes',web+'updates.html'],['Discussion forum',web+'forum.html']
  ];
  const add=(parent,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;parent.append(el);return el};
@@ -2115,14 +2162,15 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ["Module 18 guide · Simulated centers","https://ajbermejov.github.io/MULE-M/modules/18/","Guide module 18 18 guía módulo 18 18 multicenter centers weights study sites centros multicéntrico ponderación"],
   ["Module 19 guide · Simulated registry","https://ajbermejov.github.io/MULE-M/modules/19/","Guide module 19 19 guía módulo 19 19 registry prospective cutoff coverage follow up registro prospectivo seguimiento"],
   ["Module 20 guide · Simulated countries","https://ajbermejov.github.io/MULE-M/modules/20/","Guide module 20 20 guía módulo 20 20 countries international study weighting sites países internacional estudios"],
-  ["Laboratory software 1.21.5", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
+  ["Laboratory software 1.21.6", "https://ajbermejov.github.io/MULE-M/software.html", "MULE-M citation cite software BibTeX RIS CFF reference laboratory release citar programa laboratorio"],
   ["Computational Electrocardiography", "https://ajbermejov.github.io/MULE-M/manual/en/textbook.html", "book 1.9.2 textbook abstract Biophysical Foundations and Numerical Methods DOI 10.5281/zenodo.25729586 citing citation BibTeX RIS citar resumen libro manual Alejandro Jesús Bermejo Valdés"],
   ["STAFF III references, Pettersson et al. (2000)", "publications.html#staff-iii", "PubMed PMID 10650310 DOI 10.1067/mhj.2000.101782 high-frequency QRS American Heart Journal abstract citation referencias resumen"],
-  ["Cite the scientific website 1.14.5", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
+  ["Cite the scientific website 1.14.6", "publications.html#citation-website", "MULE-M website citation reference BibTeX RIS CFF mule-m-science citar web sitio"],
   ["Cite archived software 1.9.2", "publications.html#citation-archive", "MULE-M laboratory software citation citar reference DOI 10.5281/zenodo.25729477 BibTeX RIS cita archivo programa laboratorio"],
   ["Textbook citation files", "publications.html#citation-textbook", "book 1.9.2 manual libro citar BibTeX RIS citation"],
-  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.5 citar programa laboratorio BibTeX RIS citation"],
-  ['MULE-M 1.21.5 and downloads','updates.html#lab-1-21-5','laboratory v1.21.5 release ZIP checksum SHA-256 SHA256'],
+  ["Laboratory citation files", "publications.html#citation-software", "software 1.21.6 citar programa laboratorio BibTeX RIS citation"],
+  ['MULE-M 1.21.6 and downloads','updates.html#lab-1-21-6','laboratory v1.21.6 release ZIP checksum SHA-256 SHA256'],
+  ['MULE-M 1.21.5 archive','updates.html#lab-1-21-5','laboratory v1.21.5 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.21.4 archive','updates.html#lab-1-21-4','laboratory v1.21.4 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.21.3 archive','updates.html#lab-1-21-3','laboratory v1.21.3 release downloads ZIP checksum SHA-256 SHA256'],
   ['MULE-M 1.21.2 archive','updates.html#lab-1-21-2','laboratory v1.21.2 release downloads ZIP checksum SHA-256 SHA256'],
@@ -2138,7 +2186,8 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ['MULE-M 1.15.0 archive','updates.html#lab-1-15-0','laboratory v1.15.0 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.1 archive','updates.html#lab-1-14-1','laboratory v1.14.1 release downloads ZIP checksum SHA-256'],
   ['MULE-M 1.14.0 archive','updates.html#lab-1-14-0','laboratory v1.14.0 release downloads ZIP checksum SHA-256'],
-  ['Scientific website 1.14.5','updates.html#website-1-14-5','website v1.14.5 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.14.6','updates.html#website-1-14-6','website v1.14.6 release notes downloads ZIP checksum SHA-256'],
+  ['Scientific website 1.14.5 archive','updates.html#website-1-14-5','website v1.14.5 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.14.4 archive','updates.html#website-1-14-4','website v1.14.4 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.14.3 archive','updates.html#website-1-14-3','website v1.14.3 release downloads ZIP checksum SHA-256'],
   ['Scientific website 1.14.2 archive','updates.html#website-1-14-2','website v1.14.2 release downloads ZIP checksum SHA-256'],
@@ -2166,7 +2215,7 @@ const indexSections=['Foundations','Heart and torso','Fitting and assessment','S
   ["Compare T waves", "cell.html#profiles", "cell profiles"],
   ["Move electrodes", "electrodes.html", "electrode placement"],
   ["View the 3D mesh", "signals.html#model10?lead=V6&ms=229", "V6 229 ms heart model"],
-  ["Measure ST", "st.html", "ST segment"],
+  ["Measure ST", "st.html", "ST segment elevation depression"],
   ["Compare models", "experiment.html", "KCL 01 Gerach"]
  );
  // Native disclosures provide Enter and Space. Escape backs up one level.
@@ -2408,7 +2457,7 @@ async function copyItem(b,value){
 }
 $('#copyaddress').onclick=e=>copyItem(e.currentTarget,'bermejo@mule-m.org');
 all('.citecopy').forEach((b,i)=>b.onclick=()=>copyItem(b,[
- 'Bermejo Valdés, A. J. (2027). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.21.5) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.5',
+ 'Bermejo Valdés, A. J. (2027). MULE-M — Multiscale Laboratory for Electrocardiology – Modeling (Version 1.21.6) [Software]. GitHub. https://github.com/ajbermejov/MULE-M/releases/tag/v1.21.6',
  'Bermejo Valdés, A. J. (2026). Computational Electrocardiography: Biophysical Foundations and Numerical Methods (Version 1.9.2). Zenodo. https://doi.org/10.5281/zenodo.25729586'
 ][i]));
 function feedback(s,state='hint'){$('#feedback').dataset.state=state;$('#feedback').hidden=false;showText('#feedback',s)}

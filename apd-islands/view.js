@@ -33,7 +33,7 @@ function sync(){
 function translate(){
  $('domain').textContent=(app?'Laboratory':'Research')+(preview?' / Preview':'');
  $('intro').textContent=app?'Inspect how the mesh and the measurement window affect the difference between two simulated T waves.':'If the same volume of tissue has a longer action potential duration (APD), which lead best distinguishes the two distributions?';
- $('short').textContent='Recovery'+' · '+f(duration,2)+' ms';
+ $('short').textContent='Recovery ('+f(duration,2)+' ms)';
  $('pair').value=state.pair;
  $('level').replaceChildren(...levels().map((_,i)=>new Option(fmtL(i),i)));
  $('level').value=state.level;

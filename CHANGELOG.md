@@ -4,6 +4,12 @@ The website and the laboratory follow independent release schedules. Website cha
 
 <a id="changes-after-1131"></a>
 
+## 1.14.6
+
+- Search recognizes ECG lead names, hyphenated terms and pasted references. Software, website and textbook citations have separate results.
+- Press Enter to open the first result or use the arrow keys to choose a different one. The thorax exercise restores viewing settings when you return from module 08.
+- J-point sessions saved in website 1.14.5 remain readable. The numerical models and datasets are unchanged.
+
 ## 1.14.5
 
 - Search recognizes module numbers with a number sign, citation formats and ZIP filenames.
